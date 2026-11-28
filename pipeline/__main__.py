@@ -9,7 +9,18 @@ import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
-from . import analyze, checkin, diagnose, fetch, metrics, mistakes, plan, publish_study, site
+from . import (
+    analyze,
+    checkin,
+    diagnose,
+    fetch,
+    focus,
+    metrics,
+    mistakes,
+    plan,
+    publish_study,
+    site,
+)
 from .config import load_config, load_token
 from .lichess_client import LichessClient
 from .state import load_state, now_ms, save_state
@@ -61,8 +72,11 @@ def cmd_mistakes() -> int:
 
 
 def cmd_metrics() -> int:
-    stats = metrics.run(load_config())
+    cfg = load_config()
+    stats = metrics.run(cfg)
     print("metrics:", ", ".join(f"{k} {v}" for k, v in sorted(stats.items())))
+    stats = focus.run(cfg)  # focus measures of plan/current.md → data/derived/focus.json
+    print("focus:", ", ".join(f"{k} {v}" for k, v in sorted(stats.items())))
     return 0
 
 
@@ -153,7 +167,7 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--limit", type=int, help="max games to run through the engine")
     a.add_argument("--threads", type=int, help="override engine.threads for this run")
     sub.add_parser("mistakes", help="extract critical positions into data/mistakes.jsonl")
-    sub.add_parser("metrics", help="weekly + rolling aggregates into data/derived/")
+    sub.add_parser("metrics", help="weekly + rolling aggregates and focus status")
     sub.add_parser("diagnose", help="ranked weaknesses into data/derived/diagnosis.json")
     c = sub.add_parser("compare", help="our analysis vs Lichess server analysis for a game")
     c.add_argument("game_id")

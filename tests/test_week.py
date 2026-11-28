@@ -139,7 +139,7 @@ def test_build_gives_every_coached_week_a_verdict():
         [],
         {"n": 0},
         raw_games=raw,
-        plan_focus={"2026-W48": ["tactics.fork"]},
+        plans={"2026-W48": {"focus": ["tactics.fork"], "done_when": {}}},
     )
     assert set(weekly) == {"2026-W47", "2026-W48"}  # W47 had no activity at all
     assert weekly["2026-W47"]["done"]["verdict"] == "Missed"
@@ -162,15 +162,35 @@ def test_build_without_start_week_has_no_verdicts():
     assert m["weekVerdicts"] == [] and weekly == {}
 
 
-def test_load_plan_focus(tmp_path):
+def test_load_plans(tmp_path):
     (tmp_path / "history").mkdir()
     (tmp_path / "history" / "2026-W49.md").write_text(
         "---\nweek: 2026-W49\nfocus: [tactics.fork]\n---\nтекст\n", encoding="utf-8"
     )
     (tmp_path / "current.md").write_text(
-        "---\nweek: 2026-W50\nfocus: [tactics.pin, middlegame.conversion]\n---\n", encoding="utf-8"
+        "---\nweek: 2026-W50\nfocus: [tactics.pin, middlegame.conversion]\n"
+        "done_when: {min_focus_puzzles: 30}\n---\n",
+        encoding="utf-8",
     )
-    assert week.load_plan_focus(tmp_path) == {
-        "2026-W49": ["tactics.fork"],
-        "2026-W50": ["tactics.pin", "middlegame.conversion"],
+    assert week.load_plans(tmp_path) == {
+        "2026-W49": {"focus": ["tactics.fork"], "done_when": {}},
+        "2026-W50": {
+            "focus": ["tactics.pin", "middlegame.conversion"],
+            "done_when": {"min_focus_puzzles": 30},
+        },
     }
+
+
+def test_done_when_overrides_config_thresholds():
+    kw = dict(games=[raw_game(MON_W48)] * 2, puzzles=[puzzle(MON_W48)] * 30, reviews=[])
+    base = week.week_done("2026-W48", CFG, date(2026, 12, 7), focus=None, **kw)
+    assert base["criteria"]["focusPuzzles"] | {"themes": None} == {
+        "value": 30,
+        "target": 60,
+        "met": False,
+        "themes": None,
+    }
+    lower = week.week_done(
+        "2026-W48", CFG, date(2026, 12, 7), focus=None, done_when={"min_focus_puzzles": 30}, **kw
+    )
+    assert lower["criteria"]["focusPuzzles"]["met"] is True
