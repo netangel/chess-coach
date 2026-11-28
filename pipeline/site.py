@@ -12,11 +12,11 @@ from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
 import markdown
-import yaml
 
 from .config import ROOT, Config
 from .diagnose import DIAGNOSIS_PATH
 from .fetch import GAMES_PATH, PUZZLES_PATH, iter_ndjson
+from .frontmatter import split_front_matter
 from .metrics import METRICS_PATH, REVIEWS_PATH, to_date
 from .mistakes import MISTAKES_PATH, load_mistakes
 from .publish_study import study_url
@@ -31,13 +31,6 @@ STREAK_LOOKBACK = 120
 
 def render_md(text: str) -> str:
     return markdown.markdown(text, extensions=["tables", "fenced_code", "sane_lists"])
-
-
-def split_front_matter(text: str) -> tuple[dict, str]:
-    if text.startswith("---"):
-        _, fm, body = text.split("---", 2)
-        return yaml.safe_load(fm) or {}, body.lstrip()
-    return {}, text
 
 
 def latest_journal(directory: Path = JOURNAL_DIR) -> Path | None:

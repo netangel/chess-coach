@@ -12,9 +12,10 @@ from collections.abc import Iterable
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
+from . import week
 from .analyze import ANALYSIS_DIR
 from .config import Config
-from .fetch import PUZZLES_PATH, RATINGS_PATH, SNAPSHOTS, iter_ndjson
+from .fetch import GAMES_PATH, PUZZLES_PATH, RATINGS_PATH, SNAPSHOTS, iter_ndjson
 from .state import DATA
 
 DERIVED = DATA / "derived"
@@ -37,7 +38,11 @@ def to_date(ms: int) -> date:
 
 
 def week_of(ms: int) -> str:
-    y, w, _ = to_date(ms).isocalendar()
+    return week_of_date(to_date(ms))
+
+
+def week_of_date(d: date) -> str:
+    y, w, _ = d.isocalendar()
     return f"{y}-W{w:02d}"
 
 
@@ -77,6 +82,8 @@ def game_metrics(analyses: list[dict]) -> dict:
     acpl, acc = [], []
     openings: dict[tuple[str, str], Counter] = defaultdict(Counter)
 
+    games_with_blunder = errors_while_winning = 0
+
     for a in analyses:
         color = a["playerColor"]
         s = a["summary"]
@@ -85,9 +92,14 @@ def game_metrics(analyses: list[dict]) -> dict:
         if s["accuracy"] is not None:
             acc.append(s["accuracy"])
         missed += s["missedWins"]
+        mine = [p for p in a["plies"] if p["byPlayer"]]
+        games_with_blunder += any(p["class"] == "blunder" for p in mine)
         if s["maxAdvantageWin"] >= WINNING:
             conv_n += 1
             conv_k += s["result"] == "win"
+            errors_while_winning += sum(
+                p["class"] in ERRORS and p["winBefore"] >= WINNING for p in mine
+            )
         if s["minWin"] <= LOSING:
             save_n += 1
             save_k += s["result"] != "loss"
@@ -134,6 +146,11 @@ def game_metrics(analyses: list[dict]) -> dict:
         "mistakesPerGame": per_game("mistake"),
         "inaccuraciesPerGame": per_game("inaccuracy"),
         "errorsByPhase": {ph: sum(per_phase[ph][c] for c in ERRORS) for ph in PHASES},
+        # share of games with ≥ 1 blunder; robust to one game with many blunders
+        "gamesWithBlunderShare": rate(games_with_blunder, n),
+        # mistakes + blunders made at win% ≥ 75, per game that reached a winning position
+        # (k = errors, n = winning games); several data points per winning game
+        "errorsWhileWinning": rate(errors_while_winning, conv_n),
         "timePressureErrorShare": rate(errors_tp, errors_with_clock),
         "clockShareAtMove": {str(m): mean(v, 3) for m, v in clock_at.items()},
         "conversionRate": rate(conv_k, conv_n),
@@ -203,9 +220,14 @@ def storm_metrics(snapshot_dir: Path = SNAPSHOTS) -> dict:
     }
 
 
-def review_metrics(reviews: list[dict]) -> dict:
+def review_metrics(reviews: list[dict], retries: list[tuple[dict, bool]] | None = None) -> dict:
+    """Review study success; `retries` = attempts on positions missed before (week.py)."""
     attempted = [r for r in reviews if r.get("result") in ("correct", "wrong")]
-    return {"successRate": rate(sum(r["result"] == "correct" for r in attempted), len(attempted))}
+    retries = week.retry_attempts(reviews) if retries is None else retries
+    return {
+        "successRate": rate(sum(r["result"] == "correct" for r in attempted), len(attempted)),
+        "retrySuccessRate": rate(sum(ok for _, ok in retries), len(retries)),
+    }
 
 
 # -- windows & orchestration ------------------------------------------------------
@@ -231,6 +253,9 @@ def build(
     ratings: list[dict],
     reviews: list[dict],
     storm: dict,
+    *,
+    raw_games: Iterable[dict] = (),
+    plan_focus: dict[str, list[str]] | None = None,
 ) -> tuple[dict, dict[str, dict]]:
     perfs = sorted(
         {a["perf"] for a in analyses},
@@ -261,9 +286,23 @@ def build(
     by_week_reviews: dict[str, list[dict]] = defaultdict(list)
     for r in reviews:
         by_week_reviews[r.get("week") or week_of(r["at"])].append(r)
+    # retries need the whole history (was this position missed before?), grouped afterwards
+    by_week_retries: dict[str, list[tuple[dict, bool]]] = defaultdict(list)
+    for r, ok in week.retry_attempts(reviews):
+        by_week_retries[r.get("week") or week_of(r["at"])].append((r, ok))
+    by_week_counted: dict[str, list[dict]] = defaultdict(list)
+    for g in week.counted_games(raw_games, cfg):
+        by_week_counted[week_of(g["createdAt"])].append(g)
+
+    # coached weeks get a verdict even without any activity (a missed week must show up)
+    start = cfg.coach.start_week
+    this_week = week_of_date(today)
+    coached = week.weeks_between(start, this_week) if start and start <= this_week else []
+    plan_focus = plan_focus or {}
 
     weekly: dict[str, dict] = {}
-    for wk in sorted(set(by_week_games) | set(by_week_puzzles) | set(by_week_reviews)):
+    active = set(by_week_games) | set(by_week_puzzles) | set(by_week_reviews) | set(coached)
+    for wk in sorted(active):
         wg = by_week_games.get(wk, [])
         weekly[wk] = {
             "week": wk,
@@ -273,8 +312,23 @@ def build(
                 if any(a["perf"] == perf for a in wg)
             },
             "puzzles": puzzle_metrics(by_week_puzzles.get(wk, [])),
-            "reviews": review_metrics(by_week_reviews.get(wk, [])),
+            "reviews": review_metrics(by_week_reviews.get(wk, []), by_week_retries.get(wk, [])),
         }
+    done = {
+        wk: week.week_done(
+            wk,
+            cfg,
+            today,
+            games=by_week_counted.get(wk, []),
+            puzzles=by_week_puzzles.get(wk, []),
+            reviews=by_week_reviews.get(wk, []),
+            focus=plan_focus.get(wk),
+        )
+        for wk in coached
+    }
+    week.add_streaks(done)
+    for wk, d in done.items():
+        weekly[wk]["done"] = d
 
     series = [
         {
@@ -306,6 +360,10 @@ def build(
         "storm": storm,
         "reviews": review_metrics(reviews),
         "weeklySeries": series,
+        "weekVerdicts": [
+            {"week": wk, "verdict": d["verdict"], "status": d["status"], "streak": d["streak"]}
+            for wk, d in sorted(done.items())
+        ],
     }
     return metrics, weekly
 
@@ -330,6 +388,8 @@ def run(cfg: Config, today: date | None = None) -> dict[str, int]:
         ratings,
         list(iter_ndjson(REVIEWS_PATH)),
         storm_metrics(),
+        raw_games=iter_ndjson(GAMES_PATH),
+        plan_focus=week.load_plan_focus(),
     )
     written = int(_write_json_if_changed(METRICS_PATH, metrics))
     for wk, w in weekly.items():

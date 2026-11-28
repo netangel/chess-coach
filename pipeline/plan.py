@@ -8,7 +8,7 @@ from pathlib import Path
 from pydantic import BaseModel, Field, ValidationError, field_validator
 
 from .config import ROOT, Config
-from .site import split_front_matter
+from .frontmatter import split_front_matter
 from .taxonomy import load_taxonomy
 
 PLAN_PATH = ROOT / "plan" / "current.md"

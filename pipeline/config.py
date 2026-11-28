@@ -56,6 +56,17 @@ class ReviewCfg(BaseModel):
 
 class CoachCfg(BaseModel):
     language: str = "ru"
+    start_week: str | None = None  # first coached ISO week; week verdicts start here
+
+
+class WeekDoneCfg(BaseModel):
+    """Week definition of done (process criteria), judged per ISO week."""
+
+    min_games: int = 2  # main-perf games
+    min_training_days: int = 5
+    min_focus_puzzles: int = 60
+    missed_below_games: int = 2  # fewer games than this → Missed
+    missed_below_training_days: int = 3  # fewer training days than this → Missed
 
 
 class DashboardCfg(BaseModel):
@@ -69,6 +80,7 @@ class Config(BaseModel):
     analysis: AnalysisCfg = Field(default_factory=AnalysisCfg)
     review: ReviewCfg = Field(default_factory=ReviewCfg)
     coach: CoachCfg = Field(default_factory=CoachCfg)
+    week_done: WeekDoneCfg = Field(default_factory=WeekDoneCfg)
     dashboard: DashboardCfg = Field(default_factory=DashboardCfg)
 
 

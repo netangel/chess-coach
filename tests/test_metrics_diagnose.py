@@ -11,7 +11,7 @@ TODAY = date(2026, 11, 27)
 NOW_MS = 1_795_737_600_000  # 2026-11-27 UTC
 
 
-def ply(n, by, cls="good", phase="middlegame", clock=None, tp=False):
+def ply(n, by, cls="good", phase="middlegame", clock=None, tp=False, win=50.0):
     return {
         "ply": n,
         "byPlayer": by,
@@ -19,6 +19,7 @@ def ply(n, by, cls="good", phase="middlegame", clock=None, tp=False):
         "phase": phase,
         "clockLeft": clock,
         "timePressure": tp,
+        "winBefore": win,
     }
 
 
@@ -73,6 +74,21 @@ def test_game_metrics_counts_rates_and_clock():
     assert m["conversionRate"] == {"value": 0.5, "k": 1, "n": 2}
     assert m["saveRate"] == {"value": 1.0, "k": 1, "n": 1}
     assert m["byOpening"][0]["family"] == "Sicilian Defense" and m["byOpening"][0]["n"] == 3
+    assert m["gamesWithBlunderShare"] == {"value": 0.333, "k": 1, "n": 3}
+
+
+def test_errors_while_winning_counts_only_winning_positions():
+    plies = [
+        ply(1, True, "blunder", win=80),  # counts: made while winning
+        ply(3, True, "mistake", win=90),  # counts
+        ply(5, True, "inaccuracy", win=85),  # not an error class
+        ply(7, True, "blunder", win=60),  # not winning any more
+        ply(8, False, "blunder", win=80),  # opponent's move
+    ]
+    gs = [game("w", plies=plies, max_win=90), game("e", max_win=60)]
+    m = metrics.game_metrics(gs)
+    assert m["errorsWhileWinning"] == {"value": 2.0, "k": 2, "n": 1}
+    assert metrics.game_metrics([game("e")])["errorsWhileWinning"]["value"] is None
 
 
 def test_game_metrics_empty_and_no_clock():
