@@ -2,7 +2,8 @@
 
 A week is judged on process (what the player controls), not on outcome: with ~3 games a week
 any outcome metric is mostly noise. Criteria and thresholds come from `week_done` in
-config.yaml. Everything here is a pure function of raw data, reviews and the plan files.
+config.yaml. Everything here is a pure function of raw data, reviews, the check-in week log
+(data/weeks.jsonl) and the plan files.
 
 The per-game "reviewed" criterion is not tracked yet: it waits for the self-analysis study
 (issue #7), which will provide `reviewedGames`.
@@ -133,27 +134,35 @@ def week_done(
     reviews: list[dict],
     focus: list[str] | None,
     done_when: dict | None = None,
+    log: dict | None = None,
 ) -> dict:
     """Process criteria and verdict for one week. Inputs are already limited to that week.
 
-    `done_when` (from that week's plan) overrides the thresholds in config.yaml.
+    `done_when` (from that week's plan) overrides the thresholds in config.yaml. `log` is the
+    week's row from weeks.jsonl (closed check-in): self-reported training days, energy, note.
     """
     overrides = {k: v for k, v in (done_when or {}).items() if v is not None}
     wd = cfg.week_done.model_copy(update=overrides)
-    days = {_date(g["createdAt"]) for g in games} | {_date(p["date"]) for p in puzzles}
+    monday = week_start(week)
+    in_week = {(monday + timedelta(days=i)).isoformat() for i in range(7)}
+    reported = {date.fromisoformat(d) for d in (log or {}).get("trainingDays", []) if d in in_week}
+    days = {_date(g["createdAt"]) for g in games} | {_date(p["date"]) for p in puzzles} | reported
     themes = focus_themes(focus) if focus else None
     answered = [r for r in reviews if r.get("result") in ("correct", "wrong")]
     skipped = [r for r in reviews if r.get("result") == "skipped"]
 
     games_c = criterion(len(games), wd.min_games) | {"planned": cfg.training.budget.games_per_week}
-    days_c = criterion(len(days), wd.min_training_days)
+    days_c = criterion(len(days), wd.min_training_days) | {"selfReported": len(reported)}
     puzzles_c = criterion(sum(is_focus_puzzle(p, themes) for p in puzzles), wd.min_focus_puzzles)
     puzzles_c["themes"] = sorted(themes) if themes is not None else "all"
-    # a closed check-in leaves rows in reviews.jsonl; every position must be answered
+    # closed = a weeks.jsonl row (written on every close, even with no positions); check-ins
+    # opened before that row existed are recognised by their review rows
+    closed = log is not None or bool(answered)
     checkin_c = {
+        "closed": closed,
         "answered": len(answered),
         "skipped": len(skipped),
-        "met": bool(answered) and not skipped,
+        "met": closed and not skipped,
     }
     criteria = {
         "games": games_c,
@@ -176,6 +185,9 @@ def week_done(
         "status": "complete" if over else "in_progress",
         "focus": focus,
         "criteria": criteria,
+        # explains the verdict, never changes it
+        "energy": (log or {}).get("energy"),
+        "note": (log or {}).get("note") or None,
     }
 
 
