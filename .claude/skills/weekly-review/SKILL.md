@@ -42,7 +42,7 @@ files, discard them with `git restore data/` before committing. Use them only fo
 Sections:
 1. **План vs факт:** open with the verdict from the `done` block in Russian («Неделя: Частично.»;
    Done / Partial / Missed = «Выполнено» / «Частично» / «Пропущено») and the criteria that failed,
-   with numbers. Don't mix languages in the journal: no English words except skill keys and URLs. Then games played vs planned, puzzles, review results.
+   with numbers. Don't mix languages in the journal: no English words except skill keys and URLs. Then games played vs planned, puzzles, review results. State adherence honestly.
 2. **Что изменилось:** the leading indicators against last week and the 4-week window. Show `n`
    for every number, and don't draw conclusions below n = 5 games / 30 puzzles per theme.
 3. **Примеры:** 2–3 critical moments from this week's games, with lichess links and the idea that was missed.
