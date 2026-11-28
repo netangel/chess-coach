@@ -125,10 +125,74 @@ function renderWeek(d) {
     <div class="stats">
       <div class="stat"><div class="v">${main} / ${gamesPlanned}</div><div class="l">партий (${PERF_RU[d.mainPerf] || d.mainPerf})</div>${others ? `<div class="t">ещё ${esc(others)}</div>` : ""}</div>
       <div class="stat"><div class="v">${a.puzzles}</div><div class="l">задач решено</div><div class="t">${a.puzzles ? `верно ${pct(a.puzzleWins / a.puzzles)}` : "&nbsp;"}</div></div>
-      <div class="stat"><div class="v">${rev ? `${a.reviews.correct} / ${rev}` : "—"}</div><div class="l">разбор: верно</div><div class="t">по итогам check-in</div></div>
+      <div class="stat"><div class="v">${rev ? `${a.reviews.correct} / ${rev}` : "—"}</div><div class="l">разбор: верно</div><div class="t">по итогам проверки</div></div>
     </div>
+    ${verdictBlock(d.weekDone?.current, "Неделя")}
+    ${verdictBlock(d.weekDone?.previous, "Прошлая неделя")}
+    ${focusBlock(d.focus)}
     ${weekly.length ? `<ul class="tasks" style="margin-top:10px">${weekly.map((w) => taskItem({ ...w, note: w.rule })).join("")}</ul>` : ""}
     <p class="small muted">Неделя ${esc(a.week)}${d.plan?.week && d.plan.week !== a.week ? ` · план составлен на ${esc(d.plan.week)}` : ""}</p>`;
+}
+
+// Week definition of done (issue #5): data keeps English tokens, the page shows Russian.
+const VERDICT_RU = { Done: "Выполнено", Partial: "Частично", Missed: "Пропущено" };
+const CRIT_RU = {
+  games: "партии",
+  trainingDays: "дни с тренировкой",
+  focusPuzzles: "задачи по фокусу",
+  checkin: "проверка разбора закрыта",
+};
+const METRIC_RU = {
+  gamesWithBlunderShare: "доля партий с зевком",
+  blundersPerGame: "зевков за партию",
+  errorsWhileWinning: "ошибок при перевесе, на партию",
+  conversionRate: "реализация перевеса",
+  timePressureErrorShare: "доля ошибок в цейтноте",
+  retrySuccessRate: "повторное решение позиций разбора",
+};
+const MEASURE_STATUS_RU = {
+  measuring: "собираю базу",
+  insufficient: "мало новых данных",
+  met: "цель достигнута",
+  improving: "улучшение, цель не достигнута",
+  "no-change": "без изменений",
+};
+const SHARE_METRICS = new Set(["gamesWithBlunderShare", "conversionRate", "timePressureErrorShare", "retrySuccessRate"]);
+
+function criterionChip(key, c) {
+  if (c.tracked === false) return `<span class="chip off">разбор партий — пока не учитывается</span>`;
+  const label = CRIT_RU[key] || key;
+  const value = key === "checkin" ? (c.closed ? (c.skipped ? `${c.skipped} без ответа` : "да") : "нет") : `${c.value} / ${c.target}`;
+  return `<span class="chip ${c.met ? "ok" : "miss"}">${c.met ? "✓" : "✗"} ${esc(label)}: ${esc(value)}</span>`;
+}
+
+function verdictBlock(done, title) {
+  if (!done) return "";
+  const progress = done.status === "in_progress" ? ' <span class="muted small">(неделя идёт)</span>' : "";
+  const streak = done.streak && done.streak.weeks > 1 ? ` · ${done.streak.weeks}-я неделя подряд` : "";
+  const energy = done.energy ? ` · энергия ${esc(done.energy)}/5` : "";
+  const chips = Object.entries(done.criteria).map(([k, c]) => criterionChip(k, c)).join(" ");
+  return `<div class="verdict"><p><b>${esc(title)} ${esc(done.week)}:</b> <span class="v-${esc(done.verdict.toLowerCase())}">${esc(VERDICT_RU[done.verdict] || done.verdict)}</span>${progress}<span class="small muted">${streak}${energy}</span></p>
+    <p class="chips">${chips}</p></div>`;
+}
+
+function measureValue(metric, v) {
+  if (v == null) return "—";
+  const name = metric.split(".").pop();
+  return SHARE_METRICS.has(name) ? pct(v) : Number(v).toFixed(2);
+}
+
+function focusBlock(focus) {
+  if (!focus?.measures?.length) return "";
+  const rows = focus.measures.map((m) => {
+    const name = m.metric.split(".").pop();
+    const base = `${measureValue(m.metric, m.baseline.value)} <span class="muted">(n=${esc(m.baseline.n)})</span>`;
+    const cur = `${measureValue(m.metric, m.current.value)} <span class="muted">(n=${esc(m.current.n)})</span>`;
+    const target = measureValue(m.metric, m.target.resolved);
+    return `<li><b>${esc(skillName(m.skill))}</b> — ${esc(METRIC_RU[name] || name)}<br>
+      <span class="small">база ${base} → сейчас ${cur} → цель ${esc(target)} · <span class="m-${esc(m.status)}">${esc(MEASURE_STATUS_RU[m.status] || m.status)}</span> · решение ${esc(m.evaluate)}${m.due ? " (пора решать)" : ""}</span></li>`;
+  }).join("");
+  return `<h3 class="small">Фокус: измерения</h3><ul class="measures">${rows}</ul>`;
 }
 
 function lineChart(title, points, { fmt = (v) => v, note = "" } = {}) {

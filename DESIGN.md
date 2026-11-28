@@ -163,6 +163,15 @@ review:
   boxes_days: [1, 3, 7, 14, 30]    # Leitner intervals
   max_due_per_day: 5
   max_chapters: 60                 # below Lichess 64 limit
+coach:
+  language: ru
+  start_week: 2026-W49             # first coached week; week verdicts start here
+week_done:                         # week definition of done (§8.4)
+  min_games: 2                     # main-perf games
+  min_training_days: 5
+  min_focus_puzzles: 60
+  missed_below_games: 2
+  missed_below_training_days: 3
 dashboard:
   public: true                     # open question (public repo vs private artifact)
 ```
@@ -213,6 +222,34 @@ dashboard:
  ]}
 ```
 
+### 6.4 Check-in week log — `data/weeks.jsonl`
+One row per closed check-in issue (latest row per week wins; re-closing appends only on change).
+```json
+{"week": "2026-W49", "issue": 12, "energy": 3, "trainingDays": ["2026-12-01", "2026-12-03"],
+ "note": "…", "at": 1796860800000}
+```
+
+### 6.5 Week verdict — `done` in `data/derived/weekly/{week}.json`
+```json
+{"verdict": "Partial", "status": "complete", "focus": ["calculation.candidate-moves"],
+ "criteria": {"games": {"value": 2, "target": 2, "met": true, "planned": 3},
+              "trainingDays": {"value": 4, "target": 5, "met": false, "selfReported": 1},
+              "focusPuzzles": {"value": 41, "target": 60, "met": false, "themes": "all"},
+              "checkin": {"closed": true, "answered": 5, "skipped": 0, "met": true},
+              "gameReviews": {"tracked": false}},
+ "energy": 3, "note": "…", "streak": {"verdict": "Partial", "weeks": 1}}
+```
+
+### 6.6 Focus status — `data/derived/focus.json`
+```json
+{"week": "2026-W49", "focus": ["calculation.candidate-moves"], "invalid": [],
+ "measures": [{"skill": "calculation.candidate-moves", "metric": "rapid.gamesWithBlunderShare",
+   "better": "lower", "since": "2026-W49", "evaluate": "2026-W51", "due": false,
+   "minN": {"games": 6}, "baseline": {"value": 0.833, "n": 6, "items": 6},
+   "current": {"value": 0.5, "n": 6, "items": 6},
+   "target": {"op": "sub", "value": 0.15, "resolved": 0.683}, "status": "met"}]}
+```
+
 ---
 
 ## 7. Pipeline
@@ -246,7 +283,12 @@ dashboard:
 Weekly and rolling-4-week aggregates per perf:
 - **Leading**: blunders/game and mistakes/game per phase; % of errors under time pressure; avg clock at move 20/30/40; conversion rate (games with max win ≥ 75 that were won); save rate (games with min win ≤ 25 not lost); missed-win count; puzzle win rate per theme (from activity and dashboard); puzzle rating; Storm best/avg; review-position success rate.
 - **Lagging**: rating (main perf), score by opening (ECO family, per colour, min n=3).
+- **Focus measures** (issue #5): `gamesWithBlunderShare` (share of games with ≥ 1 blunder),
+  `errorsWhileWinning` (mistakes + blunders made at win% ≥ 75, per game that reached a winning
+  position), `retrySuccessRate` (review attempts on positions missed before).
 - Each metric stores `n` so the coach and dashboard can show confidence.
+- The same step computes the week verdict (`week.py`, §8.4) and the focus status
+  (`focus.py`, §8.5), so `pipeline metrics` writes `weekly/*.json`, `metrics.json` and `focus.json`.
 
 ### 7.5 Diagnosis (`diagnose.py`)
 Rule-based, transparent scoring per taxonomy skill, combining normalized signals (e.g. theme win rate gap vs overall, share of errors in a phase vs expected, time-pressure share). Output ranked list with `score`, `confidence` (by sample size) and human-readable `evidence`. The diagnosis proposes; Claude decides the plan.
@@ -293,9 +335,45 @@ weekly:
   - {title: "Rapid 15+10 games", count: 3, rule: "use ≥ 30s on every capture/check"}
   - {title: "Rook endgames (Practice)", minutes: 30, url: "https://lichess.org/practice"}
 minimum_day: "1 Storm run or 3 review positions"
+done_when: {min_focus_puzzles: 30}      # optional override of week_done (§5)
+measures:                               # §8.5
+  - {skill: tactics.fork, metric: rapid.gamesWithBlunderShare, since: 2026-W49,
+     target: {op: sub, value: 0.15}, min_n: {games: 6}, evaluate: 2026-W51}
 ---
 Why this week: …
 ```
+
+### 8.4 Week definition of done (process) — `week.py`
+"Done" works on two timescales: a **week is judged on process** (what the player controls),
+a **focus is judged on outcome** over its 2–3 week window (§8.5). With ~3 games a week, any
+outcome metric over one week is noise.
+
+Criteria per ISO week from `coach.start_week` (every week gets a verdict, empty weeks too):
+main-perf games ≥ `min_games`; training days (main-perf game, puzzle, or a day ticked in the
+check-in) ≥ `min_training_days`; puzzles on the focus themes ≥ `min_focus_puzzles` (a focus
+without a Lichess theme counts every puzzle); check-in closed with every position answered.
+Per-game reviews are not tracked until the self-analysis study (#7) provides `reviewedGames`.
+
+- **Done:** all tracked criteria met. **Missed:** fewer than `missed_below_games` games or
+  `missed_below_training_days` training days. **Partial:** everything else. Russian texts
+  (dashboard, journal) show them as «Выполнено» / «Частично» / «Пропущено».
+- A week is `complete` from its Sunday (the weekly review needs the streak); Monday's nightly
+  run recomputes it. `streak` counts consecutive complete weeks with the same verdict:
+  Missed ×2 → cut the load by a third; Done ×3 → one item may be added.
+- Energy (1–5) and the note from the check-in (§6.4) explain the verdict, never change it.
+
+### 8.5 Focus measures (outcome) — `focus.py`, `measures.py`
+Each focus gets `measures` in the plan, written when the focus is chosen and copied forward
+while it lasts; `since` stays fixed, `evaluate` moves forward when the decision is to extend. `target` is structured (`{op: sub|add|mul|abs, value}`), never evaluated as
+code; `min_n` uses the metric's unit (`games`, `winning_games`, `errors`, `attempts`; ≥ 5 games).
+`plan-check` validates them; the nightly step skips (and lists as `invalid`) any that fail.
+
+The baseline is never written into `plan/`: it is the first `min_n` sample from `since`; the
+current value is everything after it, judged once it also reaches `min_n`. Status:
+`measuring` → `insufficient` → `met` / `improving` / `no-change`; `due` from the Sunday of the
+`evaluate` week. Decision at `due`: met → graduate (maintenance dose); improving → extend 2
+weeks; no-change → keep the skill, change the method; measuring/insufficient → extend, don't
+decide; a clearly bigger weakness → switch.
 
 ---
 
@@ -320,8 +398,10 @@ Each node may carry `lichess_theme`, `lichess_url`, and (Stage 2) `resources: [{
 ## 10. Dashboard (GitHub Pages)
 
 Single page, mobile-first (training happens on the phone):
-1. **Today** — plan items with links and minutes, review-study link, "minimum day" fallback; streak of active days.
-2. **This week** — planned vs done (games played, puzzles solved, review results).
+1. **Today** — plan items with links and minutes, review-study link, "minimum day" fallback; streak of active days (same definition as training days, §8.4).
+2. **This week** — planned vs done (games played, puzzles solved, review results); the week
+   verdict with one chip per criterion, last week's verdict and streak; each focus measure as
+   baseline → current → target with `n`. The check-in note is not shown.
 3. **Trends** — main-perf rating, blunders/game by phase, time-pressure share, puzzle win rate for focus themes, Storm best.
 4. **Diagnosis** — current top weaknesses with evidence and confidence.
 5. **Journal** — latest weekly review (rendered Markdown).

@@ -1,5 +1,5 @@
 import json
-from datetime import date
+from datetime import UTC, date, datetime
 
 from pipeline import site
 from pipeline.config import load_config
@@ -59,3 +59,41 @@ def test_latest_game(tmp_path, monkeypatch):
     g = site.latest_game(load_config())
     assert g["id"] == "lriJnjHt" and g["notAnalysed"] == "short" and g["analysis"] is None
     assert g["opponent"] == "Ser-russ" and g["opponentRating"] == 1500
+
+
+def test_week_done_hides_the_note(tmp_path, monkeypatch):
+    weekly = tmp_path / "weekly"
+    weekly.mkdir()
+    done = {"verdict": "Partial", "status": "complete", "energy": 3, "note": "личное"}
+    (weekly / "2026-W49.json").write_text(json.dumps({"week": "2026-W49", "done": done}))
+    (weekly / "2026-W48.json").write_text(json.dumps({"week": "2026-W48"}))  # before start_week
+    monkeypatch.setattr(site, "WEEKLY_DIR", weekly)
+    shown = site.week_done("2026-W49")
+    assert shown["verdict"] == "Partial" and shown["energy"] == 3 and shown["week"] == "2026-W49"
+    assert "note" not in shown
+    assert site.week_done("2026-W48") is None and site.week_done("2026-W50") is None
+
+
+def test_active_days_match_the_week_verdict(tmp_path, monkeypatch):
+    def g(day, perf):
+        return {
+            "id": f"{perf}{day}",
+            "perf": perf,
+            "status": "resign",
+            "moves": " ".join(["e4"] * 30),
+            "createdAt": int(datetime(2026, 11, day, 12, tzinfo=UTC).timestamp() * 1000),
+            "players": {"white": {"user": {"id": "netangel"}}, "black": {"user": {"id": "x"}}},
+        }
+
+    games = tmp_path / "games.ndjson"
+    games.write_text("\n".join(json.dumps(x) for x in [g(26, "rapid"), g(27, "blitz")]))
+    weeks = tmp_path / "weeks.jsonl"
+    weeks.write_text(json.dumps({"week": "2026-W48", "trainingDays": ["2026-11-25"], "at": 1}))
+    monkeypatch.setattr(site, "GAMES_PATH", games)
+    monkeypatch.setattr(site, "WEEKS_PATH", weeks)
+    monkeypatch.setattr(site, "PUZZLES_PATH", tmp_path / "none.ndjson")
+    monkeypatch.setattr(site, "REVIEWS_PATH", tmp_path / "none.jsonl")
+    a = site.activity(load_config(), date(2026, 11, 27))
+    # the blitz game on the 27th counts for the week, but doesn't make the day active
+    assert a["gamesByPerf"] == {"rapid": 1, "blitz": 1}
+    assert a["activeToday"] is False and a["streak"] == 2  # 26 (rapid) + 25 (self-reported)
