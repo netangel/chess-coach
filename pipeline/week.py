@@ -63,15 +63,18 @@ def counted_games(raw_games: Iterable[dict], cfg: Config) -> list[dict]:
     ]
 
 
-def load_plan_focus(plan_dir: Path = PLAN_DIR) -> dict[str, list[str]]:
-    """{week: focus keys} from plan/current.md and plan/history/*.md."""
+def load_plans(plan_dir: Path = PLAN_DIR) -> dict[str, dict]:
+    """{week: {focus, done_when}} from plan/current.md and plan/history/*.md."""
     out = {}
     for path in [*sorted((plan_dir / "history").glob("*.md")), plan_dir / "current.md"]:
         if not path.exists():
             continue
         fm, _ = split_front_matter(path.read_text(encoding="utf-8"))
         if fm.get("week"):
-            out[str(fm["week"])] = list(fm.get("focus") or [])
+            out[str(fm["week"])] = {
+                "focus": list(fm.get("focus") or []),
+                "done_when": dict(fm.get("done_when") or {}),
+            }
     return out
 
 
@@ -129,9 +132,14 @@ def week_done(
     puzzles: list[dict],
     reviews: list[dict],
     focus: list[str] | None,
+    done_when: dict | None = None,
 ) -> dict:
-    """Process criteria and verdict for one week. Inputs are already limited to that week."""
-    wd = cfg.week_done
+    """Process criteria and verdict for one week. Inputs are already limited to that week.
+
+    `done_when` (from that week's plan) overrides the thresholds in config.yaml.
+    """
+    overrides = {k: v for k, v in (done_when or {}).items() if v is not None}
+    wd = cfg.week_done.model_copy(update=overrides)
     days = {_date(g["createdAt"]) for g in games} | {_date(p["date"]) for p in puzzles}
     themes = focus_themes(focus) if focus else None
     answered = [r for r in reviews if r.get("result") in ("correct", "wrong")]

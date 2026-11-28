@@ -255,7 +255,7 @@ def build(
     storm: dict,
     *,
     raw_games: Iterable[dict] = (),
-    plan_focus: dict[str, list[str]] | None = None,
+    plans: dict[str, dict] | None = None,
 ) -> tuple[dict, dict[str, dict]]:
     perfs = sorted(
         {a["perf"] for a in analyses},
@@ -298,7 +298,7 @@ def build(
     start = cfg.coach.start_week
     this_week = week_of_date(today)
     coached = week.weeks_between(start, this_week) if start and start <= this_week else []
-    plan_focus = plan_focus or {}
+    plans = plans or {}
 
     weekly: dict[str, dict] = {}
     active = set(by_week_games) | set(by_week_puzzles) | set(by_week_reviews) | set(coached)
@@ -322,7 +322,8 @@ def build(
             games=by_week_counted.get(wk, []),
             puzzles=by_week_puzzles.get(wk, []),
             reviews=by_week_reviews.get(wk, []),
-            focus=plan_focus.get(wk),
+            focus=plans.get(wk, {}).get("focus"),
+            done_when=plans.get(wk, {}).get("done_when"),
         )
         for wk in coached
     }
@@ -389,7 +390,7 @@ def run(cfg: Config, today: date | None = None) -> dict[str, int]:
         list(iter_ndjson(REVIEWS_PATH)),
         storm_metrics(),
         raw_games=iter_ndjson(GAMES_PATH),
-        plan_focus=week.load_plan_focus(),
+        plans=week.load_plans(),
     )
     written = int(_write_json_if_changed(METRICS_PATH, metrics))
     for wk, w in weekly.items():
