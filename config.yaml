@@ -31,5 +31,12 @@ review:
   max_chapters: 60                 # below Lichess 64 limit
 coach:
   language: ru                     # plans and journal are written in Russian
+  start_week: 2026-W49             # first coached week; week verdicts are computed from here
+week_done:                         # week definition of done (process), issue #5
+  min_games: 2                     # main-perf games played (3 planned)
+  min_training_days: 5             # days with a main-perf game or a puzzle
+  min_focus_puzzles: 60            # puzzles on the focus themes
+  missed_below_games: 2            # Missed: fewer games than this …
+  missed_below_training_days: 3    # … or fewer training days than this
 dashboard:
   public: true

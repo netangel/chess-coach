@@ -1,0 +1,176 @@
+from datetime import UTC, date, datetime
+
+from pipeline import metrics, week
+from pipeline.config import Config
+
+CFG = Config.model_validate({"lichess": {"username": "me"}, "coach": {"start_week": "2026-W47"}})
+MON_W48 = date(2026, 11, 23)
+MOVES = " ".join(["e4"] * 30)
+
+
+def ms(d: date, hour: int = 12) -> int:
+    return int(datetime(d.year, d.month, d.day, hour, tzinfo=UTC).timestamp() * 1000)
+
+
+def raw_game(d, *, perf="rapid", status="resign", moves=MOVES, user="me"):
+    return {
+        "id": f"g{d.day}{perf}{status}",
+        "perf": perf,
+        "status": status,
+        "moves": moves,
+        "createdAt": ms(d),
+        "players": {"white": {"user": {"id": user}}, "black": {"user": {"id": "opp"}}},
+    }
+
+
+def puzzle(d, themes=("fork",), win=True):
+    return {"date": ms(d), "win": win, "puzzle": {"themes": list(themes)}}
+
+
+def review(mid, result, at, wk="2026-W48"):
+    return {"id": mid, "result": result, "week": wk, "at": at, "issue": 1}
+
+
+def test_weeks_between_crosses_year():
+    # 2026 has 53 ISO weeks
+    assert week.weeks_between("2026-W52", "2027-W02") == [
+        "2026-W52",
+        "2026-W53",
+        "2027-W01",
+        "2027-W02",
+    ]
+    assert week.weeks_between("2026-W48", "2026-W50") == ["2026-W48", "2026-W49", "2026-W50"]
+    assert week.week_start("2026-W49") == date(2026, 11, 30)
+
+
+def test_counted_games_main_perf_finished_and_long_enough():
+    games = [
+        raw_game(MON_W48),
+        raw_game(MON_W48, perf="blitz"),
+        raw_game(MON_W48, perf="correspondence"),
+        raw_game(MON_W48, status="aborted"),
+        raw_game(MON_W48, status="outoftime", moves="e4 e5"),
+        raw_game(MON_W48, user="someone"),
+    ]
+    assert [g["id"] for g in week.counted_games(games, CFG)] == ["g23rapidresign"]
+
+
+def test_focus_themes_from_taxonomy():
+    assert week.focus_themes(["middlegame.conversion"]) == {"advantage"}
+    # a focus without a puzzle theme is trained with mixed puzzles: every puzzle counts
+    assert week.focus_themes(["calculation.candidate-moves", "middlegame.conversion"]) is None
+    assert week.is_focus_puzzle(puzzle(MON_W48, ["advantage"]), {"advantage"})
+    assert not week.is_focus_puzzle(puzzle(MON_W48, ["fork"]), {"advantage"})
+
+
+def test_retry_attempts_only_after_a_miss():
+    rows = [
+        review("a", "wrong", 1),
+        review("a", "skipped", 2),
+        review("a", "correct", 3),  # retry, solved
+        review("a", "correct", 4),  # retry again (was missed once), solved
+        review("b", "correct", 1),  # never missed: not a retry
+        review("c", "wrong", 1),
+        review("c", "wrong", 2),  # retry, missed again
+    ]
+    got = [(r["id"], r["at"], ok) for r, ok in week.retry_attempts(rows)]
+    assert got == [("c", 2, False), ("a", 3, True), ("a", 4, True)]
+    assert metrics.review_metrics(rows)["retrySuccessRate"] == {"value": 0.667, "k": 2, "n": 3}
+
+
+def _done(games=0, days=0, puzzles_per_day=0, reviews=(), today=date(2026, 12, 7)):
+    day_list = [date(2026, 11, 23 + i) for i in range(days)]
+    return week.week_done(
+        "2026-W48",
+        CFG,
+        today,
+        games=[raw_game(MON_W48) for _ in range(games)],
+        puzzles=[puzzle(d) for d in day_list for _ in range(puzzles_per_day)],
+        reviews=list(reviews),
+        focus=["tactics.fork"],
+    )
+
+
+def test_week_verdicts():
+    answered = [review("a", "correct", 1), review("b", "wrong", 2)]
+    done = _done(games=3, days=6, puzzles_per_day=10, reviews=answered)
+    assert done["verdict"] == "Done" and done["status"] == "complete"
+    assert done["criteria"]["games"] == {"value": 3, "target": 2, "met": True, "planned": 3}
+    assert done["criteria"]["focusPuzzles"]["themes"] == ["fork"]
+    assert done["criteria"]["gameReviews"]["tracked"] is False
+
+    # games done, puzzles short and one position skipped → Partial, not a failure
+    partial = _done(
+        games=2, days=4, puzzles_per_day=5, reviews=[*answered, review("c", "skipped", 3)]
+    )
+    assert partial["verdict"] == "Partial"
+    assert partial["criteria"]["checkin"] == {"answered": 2, "skipped": 1, "met": False}
+
+    assert _done(games=1, days=7, puzzles_per_day=10, reviews=answered)["verdict"] == "Missed"
+    assert _done(games=3, days=2, puzzles_per_day=40, reviews=answered)["verdict"] == "Missed"
+    # the game day counts as a training day too
+    assert _done(games=2, days=0)["criteria"]["trainingDays"]["value"] == 1
+    assert _done(today=date(2026, 11, 28))["status"] == "in_progress"  # Saturday
+    assert _done(today=date(2026, 11, 29))["status"] == "complete"  # Sunday: review day
+
+
+def test_streaks_skip_in_progress_weeks():
+    weeks = {
+        "2026-W47": {"verdict": "Missed", "status": "complete"},
+        "2026-W48": {"verdict": "Missed", "status": "complete"},
+        "2026-W49": {"verdict": "Done", "status": "complete"},
+        "2026-W50": {"verdict": "Missed", "status": "in_progress"},
+    }
+    week.add_streaks(weeks)
+    assert weeks["2026-W48"]["streak"] == {"verdict": "Missed", "weeks": 2}
+    assert weeks["2026-W49"]["streak"] == {"verdict": "Done", "weeks": 1}
+    assert weeks["2026-W50"]["streak"] is None
+
+
+def test_build_gives_every_coached_week_a_verdict():
+    today = date(2026, 11, 27)  # Friday of W48
+    raw = [raw_game(MON_W48), raw_game(MON_W48, perf="blitz")]
+    m, weekly = metrics.build(
+        CFG,
+        today,
+        [],
+        [puzzle(MON_W48)],
+        [],
+        [],
+        {"n": 0},
+        raw_games=raw,
+        plan_focus={"2026-W48": ["tactics.fork"]},
+    )
+    assert set(weekly) == {"2026-W47", "2026-W48"}  # W47 had no activity at all
+    assert weekly["2026-W47"]["done"]["verdict"] == "Missed"
+    w48 = weekly["2026-W48"]["done"]
+    assert w48["status"] == "in_progress" and w48["focus"] == ["tactics.fork"]
+    assert w48["criteria"]["games"]["value"] == 1  # blitz doesn't count
+    assert [v["week"] for v in m["weekVerdicts"]] == ["2026-W47", "2026-W48"]
+
+
+def test_sunday_review_sees_the_streak_of_the_week_under_review():
+    sunday = date(2026, 11, 29)  # Sunday of W48, no games in W47 or W48
+    m, weekly = metrics.build(CFG, sunday, [], [], [], [], {"n": 0})
+    assert weekly["2026-W48"]["done"]["streak"] == {"verdict": "Missed", "weeks": 2}
+    assert m["weekVerdicts"][-1]["status"] == "complete"
+
+
+def test_build_without_start_week_has_no_verdicts():
+    cfg = Config.model_validate({"lichess": {"username": "me"}})
+    m, weekly = metrics.build(cfg, date(2026, 11, 27), [], [], [], [], {"n": 0})
+    assert m["weekVerdicts"] == [] and weekly == {}
+
+
+def test_load_plan_focus(tmp_path):
+    (tmp_path / "history").mkdir()
+    (tmp_path / "history" / "2026-W49.md").write_text(
+        "---\nweek: 2026-W49\nfocus: [tactics.fork]\n---\nтекст\n", encoding="utf-8"
+    )
+    (tmp_path / "current.md").write_text(
+        "---\nweek: 2026-W50\nfocus: [tactics.pin, middlegame.conversion]\n---\n", encoding="utf-8"
+    )
+    assert week.load_plan_focus(tmp_path) == {
+        "2026-W49": ["tactics.fork"],
+        "2026-W50": ["tactics.pin", "middlegame.conversion"],
+    }

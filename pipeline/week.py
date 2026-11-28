@@ -1,0 +1,188 @@
+"""Week definition of done: process criteria and the Done / Partial / Missed verdict (issue #5).
+
+A week is judged on process (what the player controls), not on outcome: with ~3 games a week
+any outcome metric is mostly noise. Criteria and thresholds come from `week_done` in
+config.yaml. Everything here is a pure function of raw data, reviews and the plan files.
+
+The per-game "reviewed" criterion is not tracked yet: it waits for the self-analysis study
+(issue #7), which will provide `reviewedGames`.
+"""
+
+from __future__ import annotations
+
+from collections import defaultdict
+from collections.abc import Iterable
+from datetime import UTC, date, datetime, timedelta
+from pathlib import Path
+
+from .analyze import player_color
+from .config import ROOT, Config
+from .frontmatter import split_front_matter
+from .taxonomy import load_taxonomy
+
+PLAN_DIR = ROOT / "plan"
+UNFINISHED = {"created", "started", "aborted", "noStart"}
+DONE, PARTIAL, MISSED = "Done", "Partial", "Missed"
+
+
+def _date(ms: int) -> date:
+    return datetime.fromtimestamp(ms / 1000, UTC).date()
+
+
+def _week(d: date) -> str:
+    y, w, _ = d.isocalendar()
+    return f"{y}-W{w:02d}"
+
+
+def week_start(week: str) -> date:
+    year, w = week.split("-W")
+    return date.fromisocalendar(int(year), int(w), 1)
+
+
+def weeks_between(first: str, last: str) -> list[str]:
+    """ISO weeks from `first` to `last`, inclusive."""
+    out, d, end = [], week_start(first), week_start(last)
+    while d <= end:
+        out.append(_week(d))
+        d += timedelta(days=7)
+    return out
+
+
+# -- inputs ---------------------------------------------------------------------
+
+
+def counted_games(raw_games: Iterable[dict], cfg: Config) -> list[dict]:
+    """Finished main-perf games of the player (aborted and very short games don't count)."""
+    return [
+        g
+        for g in raw_games
+        if g.get("perf") == cfg.training.main_perf
+        and g.get("status") not in UNFINISHED
+        and len(g.get("moves", "").split()) >= cfg.analysis.min_plies
+        and player_color(g, cfg.lichess.username) is not None
+    ]
+
+
+def load_plan_focus(plan_dir: Path = PLAN_DIR) -> dict[str, list[str]]:
+    """{week: focus keys} from plan/current.md and plan/history/*.md."""
+    out = {}
+    for path in [*sorted((plan_dir / "history").glob("*.md")), plan_dir / "current.md"]:
+        if not path.exists():
+            continue
+        fm, _ = split_front_matter(path.read_text(encoding="utf-8"))
+        if fm.get("week"):
+            out[str(fm["week"])] = list(fm.get("focus") or [])
+    return out
+
+
+def focus_themes(focus: list[str]) -> set[str] | None:
+    """Lichess puzzle themes that count as focus volume; None = every puzzle counts.
+
+    A focus without a puzzle theme (e.g. calculation.candidate-moves) is trained with mixed
+    puzzles, so then every puzzle counts toward the focus volume.
+    """
+    taxonomy = load_taxonomy()
+    themes = set()
+    for key in focus:
+        skill = taxonomy.get(key)
+        if skill is None or skill.lichess_theme is None:
+            return None
+        themes.add(skill.lichess_theme)
+    return themes
+
+
+def is_focus_puzzle(puzzle: dict, themes: set[str] | None) -> bool:
+    return themes is None or bool(themes & set(puzzle["puzzle"].get("themes", [])))
+
+
+def retry_attempts(reviews: Iterable[dict]) -> list[tuple[dict, bool]]:
+    """Review attempts on positions missed before: (row, solved this time).
+
+    The fast signal for "do patterns stick": a position answered wrong once comes back;
+    did the next attempt succeed? Skipped rows are not attempts.
+    """
+    missed_before: dict[str, bool] = defaultdict(bool)
+    out = []
+    for r in sorted(reviews, key=lambda r: r["at"]):
+        if r.get("result") not in ("correct", "wrong"):
+            continue
+        if missed_before[r["id"]]:
+            out.append((r, r["result"] == "correct"))
+        if r["result"] == "wrong":
+            missed_before[r["id"]] = True
+    return out
+
+
+# -- verdict --------------------------------------------------------------------
+
+
+def criterion(value: int, target: int) -> dict:
+    return {"value": value, "target": target, "met": value >= target}
+
+
+def week_done(
+    week: str,
+    cfg: Config,
+    today: date,
+    *,
+    games: list[dict],
+    puzzles: list[dict],
+    reviews: list[dict],
+    focus: list[str] | None,
+) -> dict:
+    """Process criteria and verdict for one week. Inputs are already limited to that week."""
+    wd = cfg.week_done
+    days = {_date(g["createdAt"]) for g in games} | {_date(p["date"]) for p in puzzles}
+    themes = focus_themes(focus) if focus else None
+    answered = [r for r in reviews if r.get("result") in ("correct", "wrong")]
+    skipped = [r for r in reviews if r.get("result") == "skipped"]
+
+    games_c = criterion(len(games), wd.min_games) | {"planned": cfg.training.budget.games_per_week}
+    days_c = criterion(len(days), wd.min_training_days)
+    puzzles_c = criterion(sum(is_focus_puzzle(p, themes) for p in puzzles), wd.min_focus_puzzles)
+    puzzles_c["themes"] = sorted(themes) if themes is not None else "all"
+    # a closed check-in leaves rows in reviews.jsonl; every position must be answered
+    checkin_c = {
+        "answered": len(answered),
+        "skipped": len(skipped),
+        "met": bool(answered) and not skipped,
+    }
+    criteria = {
+        "games": games_c,
+        "trainingDays": days_c,
+        "focusPuzzles": puzzles_c,
+        "checkin": checkin_c,
+        "gameReviews": {"tracked": False, "note": "waits for issue #7 (reviewedGames)"},
+    }
+    if len(games) < wd.missed_below_games or len(days) < wd.missed_below_training_days:
+        verdict = MISSED
+    elif all(c["met"] for c in criteria.values() if c.get("tracked", True)):
+        verdict = DONE
+    else:
+        verdict = PARTIAL
+    # complete from the week's Sunday: the weekly review runs then and needs the streaks;
+    # the next nightly run (Monday) recomputes it with the last hours of Sunday included
+    over = today >= week_start(week) + timedelta(days=6)
+    return {
+        "verdict": verdict,
+        "status": "complete" if over else "in_progress",
+        "focus": focus,
+        "criteria": criteria,
+    }
+
+
+def add_streaks(done_by_week: dict[str, dict]) -> None:
+    """Annotate each week with how many weeks in a row (ending here) had the same verdict.
+
+    Triggers the load rules: Missed twice in a row → cut load; Done three in a row → may add.
+    In-progress weeks don't extend or break a streak.
+    """
+    prev_verdict, run = None, 0
+    for week in sorted(done_by_week):
+        d = done_by_week[week]
+        if d["status"] != "complete":
+            d["streak"] = None
+            continue
+        run = run + 1 if d["verdict"] == prev_verdict else 1
+        prev_verdict = d["verdict"]
+        d["streak"] = {"verdict": d["verdict"], "weeks": run}
