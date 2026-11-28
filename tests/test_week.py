@@ -104,7 +104,12 @@ def test_week_verdicts():
         games=2, days=4, puzzles_per_day=5, reviews=[*answered, review("c", "skipped", 3)]
     )
     assert partial["verdict"] == "Partial"
-    assert partial["criteria"]["checkin"] == {"answered": 2, "skipped": 1, "met": False}
+    assert partial["criteria"]["checkin"] == {
+        "closed": True,
+        "answered": 2,
+        "skipped": 1,
+        "met": False,
+    }
 
     assert _done(games=1, days=7, puzzles_per_day=10, reviews=answered)["verdict"] == "Missed"
     assert _done(games=3, days=2, puzzles_per_day=40, reviews=answered)["verdict"] == "Missed"
@@ -194,3 +199,37 @@ def test_done_when_overrides_config_thresholds():
         "2026-W48", CFG, date(2026, 12, 7), focus=None, done_when={"min_focus_puzzles": 30}, **kw
     )
     assert lower["criteria"]["focusPuzzles"]["met"] is True
+
+
+def test_week_log_adds_days_closes_checkin_and_explains():
+    log = {
+        "week": "2026-W48",
+        "energy": 2,
+        "note": "болел",
+        # Mon is already a game day; Sat is new; a date from another week is ignored
+        "trainingDays": ["2026-11-23", "2026-11-28", "2026-12-01"],
+    }
+    kw = dict(games=[raw_game(MON_W48)] * 2, puzzles=[], reviews=[], focus=None)
+    d = week.week_done("2026-W48", CFG, date(2026, 12, 7), log=log, **kw)
+    assert d["criteria"]["trainingDays"] | {} == {
+        "value": 2,
+        "target": 5,
+        "met": False,
+        "selfReported": 2,
+    }
+    # a closed check-in with no positions counts as done
+    assert d["criteria"]["checkin"] == {"closed": True, "answered": 0, "skipped": 0, "met": True}
+    assert d["energy"] == 2 and d["note"] == "болел" and d["verdict"] == "Missed"
+    without = week.week_done("2026-W48", CFG, date(2026, 12, 7), **kw)
+    assert without["criteria"]["checkin"]["closed"] is False and without["energy"] is None
+
+
+def test_build_uses_the_latest_log_row_per_week():
+    rows = [
+        {"week": "2026-W48", "issue": 3, "energy": 1, "trainingDays": [], "note": "", "at": 1},
+        {"week": "2026-W48", "issue": 3, "energy": 4, "trainingDays": [], "note": "", "at": 2},
+    ]
+    _, weekly = metrics.build(
+        CFG, date(2026, 11, 29), [], [], [], [], {"n": 0}, week_log=reversed(rows)
+    )
+    assert weekly["2026-W48"]["done"]["energy"] == 4

@@ -22,6 +22,7 @@ DERIVED = DATA / "derived"
 METRICS_PATH = DERIVED / "metrics.json"
 WEEKLY_DIR = DERIVED / "weekly"
 REVIEWS_PATH = DATA / "reviews.jsonl"
+WEEKS_PATH = DATA / "weeks.jsonl"  # one row per closed check-in (checkin.py)
 
 PHASES = ("opening", "middlegame", "endgame")
 ERRORS = ("mistake", "blunder")
@@ -256,6 +257,7 @@ def build(
     *,
     raw_games: Iterable[dict] = (),
     plans: dict[str, dict] | None = None,
+    week_log: Iterable[dict] = (),
 ) -> tuple[dict, dict[str, dict]]:
     perfs = sorted(
         {a["perf"] for a in analyses},
@@ -299,6 +301,8 @@ def build(
     this_week = week_of_date(today)
     coached = week.weeks_between(start, this_week) if start and start <= this_week else []
     plans = plans or {}
+    # latest closed check-in per week wins (an issue may be re-closed after edits)
+    logs = {r["week"]: r for r in sorted(week_log, key=lambda r: r["at"])}
 
     weekly: dict[str, dict] = {}
     active = set(by_week_games) | set(by_week_puzzles) | set(by_week_reviews) | set(coached)
@@ -324,6 +328,7 @@ def build(
             reviews=by_week_reviews.get(wk, []),
             focus=plans.get(wk, {}).get("focus"),
             done_when=plans.get(wk, {}).get("done_when"),
+            log=logs.get(wk),
         )
         for wk in coached
     }
@@ -391,6 +396,7 @@ def run(cfg: Config, today: date | None = None) -> dict[str, int]:
         storm_metrics(),
         raw_games=iter_ndjson(GAMES_PATH),
         plans=week.load_plans(),
+        week_log=iter_ndjson(WEEKS_PATH),
     )
     written = int(_write_json_if_changed(METRICS_PATH, metrics))
     for wk, w in weekly.items():

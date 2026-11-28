@@ -152,18 +152,57 @@ def test_checkin_render_parse_apply(tmp_path):
         "qrstuvwx-9": "skipped",
     }
 
-    res = checkin.apply(body, 7, CFG, TODAY, mistakes_path=path, reviews_path=reviews)
-    assert res == {"recorded": 3, "correct": 1, "wrong": 1, "skipped": 1}
+    weeks = tmp_path / "weeks.jsonl"
+    paths = dict(mistakes_path=path, reviews_path=reviews, weeks_path=weeks)
+    res = checkin.apply(body, 7, CFG, TODAY, **paths)
+    assert res == {"recorded": 3, "correct": 1, "wrong": 1, "skipped": 1, "week": 1}
     rows = {json.loads(line)["id"]: json.loads(line) for line in path.read_text().splitlines()}
     assert rows["abcdefgh-37"]["review"]["box"] == 1
     assert rows["ijklmnop-6"]["review"]["box"] == 0
     assert rows["qrstuvwx-9"]["review"]["due"] == TODAY.isoformat()
     assert json.loads(reviews.read_text().splitlines()[0])["week"] == "2026-W48"
     # applying the same issue again changes nothing
-    assert (
-        checkin.apply(body, 7, CFG, TODAY, mistakes_path=path, reviews_path=reviews)["recorded"]
-        == 0
+    again = checkin.apply(body, 7, CFG, TODAY, **paths)
+    assert again["recorded"] == 0 and again["week"] == 0
+    (row,) = [json.loads(line) for line in weeks.read_text().splitlines()]
+    assert row | {"at": 0} == {
+        "week": "2026-W48",
+        "issue": 7,
+        "energy": None,
+        "trainingDays": [],
+        "note": "",
+        "at": 0,
+    }
+
+
+def test_week_fields_render_and_parse(tmp_path):
+    body = checkin.render(CFG, State(), TODAY, mistakes_path=tmp_path / "none.jsonl")
+    assert "нет позиций" in body and "- [ ] пн 2026-11-23" in body and "- [ ] вс 2026-11-29" in body
+    assert checkin.parse_week_fields(body) == {"energy": None, "trainingDays": [], "note": ""}
+    filled = (
+        body.replace("- [ ] 2", "- [x] 2")
+        .replace("- [ ] 4", "- [X] 4")  # two ticked: the first counts
+        .replace("- [ ] вт 2026-11-24", "- [x] вт 2026-11-24")
+        .replace("- [ ] сб 2026-11-28", "- [x] сб 2026-11-28")
+        .replace(checkin.NOTE_PLACEHOLDER, "Простудился, играл мало.")
     )
+    assert checkin.parse_week_fields(filled) == {
+        "energy": 2,
+        "trainingDays": ["2026-11-24", "2026-11-28"],
+        "note": "Простудился, играл мало.",
+    }
+    assert checkin.parse(filled) == {}  # week fields never look like review positions
+    two_lines = filled.replace("Простудился, играл мало.", "Простудился.\nИграл мало.")
+    crlf = checkin.parse_week_fields(two_lines.replace("\n", "\r\n"))
+    assert crlf["note"] == "Простудился.\nИграл мало." and crlf["energy"] == 2
+    assert crlf["trainingDays"] == ["2026-11-24", "2026-11-28"]
+
+    weeks = tmp_path / "weeks.jsonl"
+    assert checkin.record_week(filled, 9, "2026-W48", weeks) is True
+    assert checkin.record_week(filled, 9, "2026-W48", weeks) is False  # unchanged re-close
+    edited = filled.replace("- [ ] пт 2026-11-27", "- [x] пт 2026-11-27")
+    assert checkin.record_week(edited, 9, "2026-W48", weeks) is True  # latest row wins
+    assert len(weeks.read_text().splitlines()) == 2
 
 
 def test_board_side_matches_player_color():
