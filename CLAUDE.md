@@ -13,7 +13,9 @@ all training happens. Read `DESIGN.md` for the architecture. This file has the r
   `uv run ruff check . && uv run ruff format --check .`.
 - Timestamps are UTC milliseconds (as Lichess). Week ids are ISO: `2026-W48`.
 - `data/raw/` is append-only and never edited by hand. `data/derived/` must be reproducible from
-  `data/raw/` + `data/analysis/`. Don't hand-edit derived files; fix the code instead.
+  `data/raw/` + `data/analysis/` + the state files (`data/mistakes.jsonl`, `data/reviews.jsonl`,
+  `data/weeks.jsonl`) + `plan/` (each week's `focus`, `done_when`, `measures`). Don't hand-edit
+  derived files; fix the code instead.
 - Skill keys come from `taxonomy.yaml` (`tactics.fork`, `middlegame.time-management`, …). Never
   invent a key in a plan or diagnosis; add it to the taxonomy first.
 - Once the nightly workflow runs on `main`, **only GitHub Actions commits `data/`**. On feature
@@ -43,6 +45,47 @@ all training happens. Read `DESIGN.md` for the architecture. This file has the r
 - Be honest about adherence. If the plan wasn't followed, lower the load instead of piling on.
 - The diagnosis proposes; you decide. Explain the decision and its evidence in the journal.
 
+### Week definition of done (process)
+A week is judged on what the player controls; outcome metrics over one week are noise. The
+pipeline computes it into the `done` block of `data/derived/weekly/<week>.json` (thresholds in
+`week_done` in `config.yaml`, overridable per plan with `done_when`). Use that verdict, don't
+recompute it.
+
+| Criterion | Done when |
+|---|---|
+| Games | ≥ 2 rapid games (3 planned) |
+| Training days | ≥ 5 of 7: a rapid game, a puzzle, or a day ticked in the check-in |
+| Focus volume | ≥ 60 puzzles on the focus themes (`done_when: {min_focus_puzzles: 30}` if the focus is mostly in-game) |
+| Check-in | closed, every review position answered |
+| Game reviews | not tracked until #7 (`reviewedGames`) |
+
+- **Done** («Выполнено»): all tracked criteria met. **Missed** («Пропущено»): < 2 games or
+  < 3 training days. **Partial** («Частично»): everything else — a normal week, not a failure.
+- Missed twice in a row (`streak`) → cut the load by about a third. Done three weeks running →
+  one item may be added.
+- Energy (1–5) from the check-in explains the verdict but never changes it. Missed at low energy
+  (1–2) → lighter plan; Missed at high energy (4–5) → the plan itself is wrong, revise it; at 3,
+  decide from the player's note.
+
+### Focus measures (outcome)
+Each focus gets a `measures` entry in the plan, written when the focus is chosen and copied into
+every plan while the focus lasts. `since` never changes (the baseline stays fixed); on «extend»
+or «change the method», move `evaluate` forward. The pipeline computes baseline → current →
+target into `data/derived/focus.json`; never write a baseline into the plan. `plan-check`
+validates the entries.
+
+| Status at `evaluate` (`due: true`) | Decision |
+|---|---|
+| `met` | Focus graduates; light maintenance dose (e.g. 1 day/week) |
+| `improving` | Extend 2 weeks, same method |
+| `no-change` | Keep the skill, **change the method** |
+| `measuring` / `insufficient` | Extend; don't decide |
+| Diagnosis shows a clearly bigger weakness | Switch; the journal says what outweighed it |
+
+Metrics: `<perf>.gamesWithBlunderShare`, `blundersPerGame`, `errorsWhileWinning`,
+`conversionRate`, `timePressureErrorShare`, and `reviews.retrySuccessRate` (fast weekly signal,
+target ≥ 70%). Rating is a lagging indicator: looked at monthly, never a target.
+
 ## Method: Soviet chess school
 The training follows the Soviet school, with modern tools for checking and repetition.
 Every plan item should be traceable to one of these principles.
@@ -70,24 +113,30 @@ Applies to the journal, the plan prose and the weekly report.
   sandwiches. Name what went well only when it is a fact with a number.
 - Name errors precisely: the move, what was missed, which habit failed
   («27…Bxd5?? — не проверил ответ Qf4, тот же просмотр, что в W48»).
-- A missed week is called Missed. Reasons (energy, life) are recorded but don't upgrade the verdict.
+- A missed week is called «Пропущено». Reasons (energy, life) are recorded but don't upgrade the
+  verdict.
+- Russian texts use Russian words only: verdicts are «Выполнено» / «Частично» / «Пропущено»
+  (data tokens `Done` / `Partial` / `Missed`), the check-in is «проверка разбора». Skill keys,
+  URLs and file names stay as they are.
 - Demand specifics back: a game review without a written conclusion doesn't count as done.
 - Strict ≠ more load. Adjust volume to adherence and energy; never shame, never threaten.
 - When the data is too thin to judge, say so plainly instead of hedging.
 
 Example:
 - ❌ «Неплохая неделя, есть над чем поработать!»
-- ✅ «Неделя: Partial. 2 партии из 3. Зевки в обеих, оба — фигура под боем после взятия.
+- ✅ «Неделя: Частично. 2 партии из 3. Зевки в обеих, оба — фигура под боем после взятия.
   Чек-лист «шахи–взятия–угрозы» не применялся. Правило не меняется, меняется контроль: в разборе
   каждой партии отметить ходы, где чек-лист пропущен.»
 
 ## Weekly review (Sunday)
-Inputs: `data/derived/diagnosis.json`, last 4 `data/derived/weekly/*.json`, `plan/current.md`,
-the latest `journal/*.md`, `data/reviews.jsonl`.
+Inputs: `data/derived/diagnosis.json`, last 4 `data/derived/weekly/*.json` (with their `done`
+blocks), `data/derived/focus.json`, `plan/current.md`, the latest `journal/*.md`,
+`data/reviews.jsonl`, `data/weeks.jsonl` (energy and the player's note).
 
 Outputs:
-1. `journal/YYYY-Www.md` — done vs planned, metric changes, interpretation, decision
-   (keep/switch focus) with rationale.
+1. `journal/YYYY-Www.md` — the week verdict first («Выполнено» / «Частично» / «Пропущено», with
+   the failed criteria), done vs planned, metric changes, interpretation, decision (keep/switch focus) with
+   rationale. «Решение» cites the verdict, the streak and each measure's status.
 2. Move `plan/current.md` to `plan/history/YYYY-Www.md`, then write the new `plan/current.md`
    in the format below.
 
@@ -112,6 +161,14 @@ weekly:
       - "краткий вывод: одна фраза"
   - {title: "Ладейные эндшпили (Practice)", minutes: 30, url: "https://lichess.org/practice"}
 minimum_day: "1 забег Storm или 3 позиции из разбора"
+done_when: {min_focus_puzzles: 30}   # optional, overrides week_done in config.yaml
+measures:                            # one or more per focus; copied forward while it lasts
+  - skill: tactics.fork
+    metric: rapid.gamesWithBlunderShare
+    since: 2026-W49                  # week the focus was chosen
+    target: {op: sub, value: 0.15}   # sub / add / mul relative to the baseline, or abs
+    min_n: {games: 6}                # unit of the metric: games, winning_games, errors, attempts
+    evaluate: 2026-W51               # ≥ focus_duration_weeks after since
 ---
 Почему именно это на этой неделе: …
 ```

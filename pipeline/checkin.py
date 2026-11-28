@@ -44,7 +44,8 @@ def render(cfg: Config, state: State, today: date, mistakes_path: Path = MISTAKE
     lines = [
         f"Позиции недели **{week}** из [учебного разбора]({study_link}).",
         "",
-        f"Отметьте для каждой позиции «{SOLVED}» или «{MISSED}» и закройте issue.",
+        f"Отметьте для каждой позиции «{SOLVED}» или «{MISSED}» "
+        "и закройте проверку кнопкой «Close issue».",
         "Если ничего не отмечено — позиция считается непросмотренной и вернётся снова.",
         "",
         f"<!-- chess-coach checkin week={week} -->",
@@ -87,7 +88,7 @@ def week_fields(week: str) -> list[str]:
         "- [ ] 4",
         "- [ ] 5 — полные силы",
         "",
-        "**Дни с тренировкой**, отметьте все (включая разбор, Practice, книгу — "
+        "**Дни с тренировкой**, отметьте все (включая разбор, «Практику» Lichess, книгу — "
         "то, чего Lichess не видит):",
         "",
         *[f"- [ ] {WEEKDAYS[i]} {(monday + timedelta(days=i)).isoformat()}" for i in range(7)],

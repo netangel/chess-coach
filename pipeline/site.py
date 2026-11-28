@@ -13,11 +13,13 @@ from pathlib import Path
 
 import markdown
 
+from . import week as week_
 from .config import ROOT, Config
 from .diagnose import DIAGNOSIS_PATH
 from .fetch import GAMES_PATH, PUZZLES_PATH, iter_ndjson
+from .focus import FOCUS_PATH
 from .frontmatter import split_front_matter
-from .metrics import METRICS_PATH, REVIEWS_PATH, to_date
+from .metrics import METRICS_PATH, REVIEWS_PATH, WEEKLY_DIR, WEEKS_PATH, to_date
 from .mistakes import MISTAKES_PATH, load_mistakes
 from .publish_study import study_url
 from .state import State, iso_week
@@ -42,16 +44,22 @@ def latest_journal(directory: Path = JOURNAL_DIR) -> Path | None:
     return baseline if baseline.exists() else None
 
 
-def activity(today: date) -> dict:
-    """Active days (a game or a puzzle) → current streak, plus this week's counts."""
-    days: set[date] = set()
+def activity(cfg: Config, today: date) -> dict:
+    """Active days → current streak, plus this week's counts.
+
+    A day is active on the same terms as the week verdict's training days (week.py): a
+    main-perf game, a puzzle, or a day ticked in a closed check-in. Games of other perfs are
+    still counted for the week, but don't make a day active.
+    """
+    games = list(iter_ndjson(GAMES_PATH))
+    days: set[date] = {to_date(g["createdAt"]) for g in week_.counted_games(games, cfg)}
     week = iso_week(today)
     games_week: dict[str, int] = {}
-    for g in iter_ndjson(GAMES_PATH):
-        d = to_date(g["createdAt"])
-        days.add(d)
-        if iso_week(d) == week:
+    for g in games:
+        if iso_week(to_date(g["createdAt"])) == week:
             games_week[g["perf"]] = games_week.get(g["perf"], 0) + 1
+    for row in iter_ndjson(WEEKS_PATH):
+        days |= {date.fromisoformat(d) for d in row.get("trainingDays", [])}
     puzzles_week = puzzle_wins = 0
     for p in iter_ndjson(PUZZLES_PATH):
         d = to_date(p["date"])
@@ -133,6 +141,17 @@ def latest_game(cfg: Config) -> dict | None:
     }
 
 
+def week_done(wk: str) -> dict | None:
+    """The week's verdict block (week.py). The free-text note stays out of the dashboard."""
+    path = WEEKLY_DIR / f"{wk}.json"
+    if not path.exists():
+        return None
+    done = json.loads(path.read_text(encoding="utf-8")).get("done")
+    if done is None:
+        return None
+    return {k: v for k, v in done.items() if k != "note"} | {"week": wk}
+
+
 def build_dashboard(cfg: Config, state: State, today: date) -> dict:
     metrics = json.loads(METRICS_PATH.read_text()) if METRICS_PATH.exists() else {}
     diagnosis = json.loads(DIAGNOSIS_PATH.read_text()) if DIAGNOSIS_PATH.exists() else None
@@ -164,7 +183,12 @@ def build_dashboard(cfg: Config, state: State, today: date) -> dict:
             "dueToday": due_today,
             "perDay": cfg.review.max_due_per_day,
         },
-        "activity": activity(today),
+        "activity": activity(cfg, today),
+        "weekDone": {
+            "current": week_done(iso_week(today)),
+            "previous": week_done(iso_week(today - timedelta(days=7))),
+        },
+        "focus": json.loads(FOCUS_PATH.read_text()) if FOCUS_PATH.exists() else None,
         "latestGame": latest_game(cfg),
         "games": metrics.get("games", {}),
         "puzzles": metrics.get("puzzles", {}),
