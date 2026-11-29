@@ -1,6 +1,6 @@
 {
  "week": "2026-W48",
- "takenAt": 1795984126769,
+ "takenAt": 1795991878751,
  "storm": {
   "high": {
    "day": 0,
@@ -16,8 +16,8 @@
    "nb": 22,
    "firstWins": 11,
    "replayWins": 2,
-   "puzzleRatingAvg": 1698,
-   "performance": 1698
+   "puzzleRatingAvg": 1701,
+   "performance": 1701
   },
   "themes": {
    "middlegame": {
@@ -26,8 +26,8 @@
      "nb": 11,
      "firstWins": 5,
      "replayWins": 1,
-     "puzzleRatingAvg": 1722,
-     "performance": 1677
+     "puzzleRatingAvg": 1727,
+     "performance": 1682
     }
    },
    "endgame": {
@@ -36,8 +36,8 @@
      "nb": 9,
      "firstWins": 5,
      "replayWins": 1,
-     "puzzleRatingAvg": 1677,
-     "performance": 1733
+     "puzzleRatingAvg": 1676,
+     "performance": 1732
     }
    },
    "fork": {
@@ -46,8 +46,8 @@
      "nb": 5,
      "firstWins": 2,
      "replayWins": 0,
-     "puzzleRatingAvg": 1756,
-     "performance": 1656
+     "puzzleRatingAvg": 1753,
+     "performance": 1653
     }
    },
    "sacrifice": {
@@ -56,8 +56,8 @@
      "nb": 5,
      "firstWins": 2,
      "replayWins": 1,
-     "puzzleRatingAvg": 1725,
-     "performance": 1625
+     "puzzleRatingAvg": 1742,
+     "performance": 1642
     }
    },
    "mate": {
@@ -66,8 +66,8 @@
      "nb": 5,
      "firstWins": 2,
      "replayWins": 1,
-     "puzzleRatingAvg": 1698,
-     "performance": 1598
+     "puzzleRatingAvg": 1715,
+     "performance": 1615
     }
    },
    "discoveredAttack": {
@@ -76,8 +76,8 @@
      "nb": 4,
      "firstWins": 2,
      "replayWins": 0,
-     "puzzleRatingAvg": 1676,
-     "performance": 1676
+     "puzzleRatingAvg": 1686,
+     "performance": 1686
     }
    },
    "deflection": {
@@ -96,8 +96,8 @@
      "nb": 3,
      "firstWins": 1,
      "replayWins": 0,
-     "puzzleRatingAvg": 1721,
-     "performance": 1554
+     "puzzleRatingAvg": 1736,
+     "performance": 1569
     }
    },
    "exposedKing": {
@@ -106,8 +106,8 @@
      "nb": 2,
      "firstWins": 1,
      "replayWins": 0,
-     "puzzleRatingAvg": 1790,
-     "performance": 1790
+     "puzzleRatingAvg": 1792,
+     "performance": 1792
     }
    },
    "opening": {
@@ -116,8 +116,8 @@
      "nb": 2,
      "firstWins": 1,
      "replayWins": 0,
-     "puzzleRatingAvg": 1665,
-     "performance": 1665
+     "puzzleRatingAvg": 1670,
+     "performance": 1670
     }
    },
    "kingsideAttack": {
@@ -126,8 +126,8 @@
      "nb": 2,
      "firstWins": 1,
      "replayWins": 0,
-     "puzzleRatingAvg": 1691,
-     "performance": 1691
+     "puzzleRatingAvg": 1702,
+     "performance": 1702
     }
    },
    "pin": {
@@ -136,8 +136,8 @@
      "nb": 2,
      "firstWins": 1,
      "replayWins": 0,
-     "puzzleRatingAvg": 1692,
-     "performance": 1692
+     "puzzleRatingAvg": 1686,
+     "performance": 1686
     }
    },
    "queensideAttack": {
@@ -146,8 +146,8 @@
      "nb": 2,
      "firstWins": 1,
      "replayWins": 0,
-     "puzzleRatingAvg": 1649,
-     "performance": 1649
+     "puzzleRatingAvg": 1664,
+     "performance": 1664
     }
    },
    "clearance": {
@@ -176,8 +176,8 @@
      "nb": 1,
      "firstWins": 0,
      "replayWins": 0,
-     "puzzleRatingAvg": 1704,
-     "performance": 1204
+     "puzzleRatingAvg": 1717,
+     "performance": 1217
     }
    },
    "queenRookEndgame": {
@@ -206,8 +206,8 @@
      "nb": 1,
      "firstWins": 0,
      "replayWins": 0,
-     "puzzleRatingAvg": 1679,
-     "performance": 1179
+     "puzzleRatingAvg": 1709,
+     "performance": 1209
     }
    },
    "collinearMove": {
@@ -216,8 +216,8 @@
      "nb": 1,
      "firstWins": 0,
      "replayWins": 1,
-     "puzzleRatingAvg": 1613,
-     "performance": 1113
+     "puzzleRatingAvg": 1587,
+     "performance": 1087
     }
    },
    "operaMate": {
@@ -226,8 +226,8 @@
      "nb": 1,
      "firstWins": 0,
      "replayWins": 1,
-     "puzzleRatingAvg": 1780,
-     "performance": 1280
+     "puzzleRatingAvg": 1804,
+     "performance": 1304
     }
    },
    "rookEndgame": {
@@ -236,8 +236,8 @@
      "nb": 1,
      "firstWins": 1,
      "replayWins": 0,
-     "puzzleRatingAvg": 1732,
-     "performance": 2232
+     "puzzleRatingAvg": 1716,
+     "performance": 2216
     }
    },
    "skewer": {
@@ -246,8 +246,8 @@
      "nb": 1,
      "firstWins": 1,
      "replayWins": 0,
-     "puzzleRatingAvg": 1572,
-     "performance": 2072
+     "puzzleRatingAvg": 1574,
+     "performance": 2074
     }
    },
    "capturingDefender": {
@@ -256,8 +256,8 @@
      "nb": 1,
      "firstWins": 0,
      "replayWins": 0,
-     "puzzleRatingAvg": 1704,
-     "performance": 1204
+     "puzzleRatingAvg": 1717,
+     "performance": 1217
     }
    }
   }
