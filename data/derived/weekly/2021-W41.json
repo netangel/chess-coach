@@ -85,6 +85,11 @@
    "value": null,
    "k": 0,
    "n": 0
+  },
+  "retrySuccessRate": {
+   "value": null,
+   "k": 0,
+   "n": 0
   }
  }
 }

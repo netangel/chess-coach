@@ -36,6 +36,16 @@
     "middlegame": 0,
     "endgame": 0
    },
+   "gamesWithBlunderShare": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "errorsWhileWinning": {
+    "value": null,
+    "k": 0,
+    "n": 0
+   },
    "timePressureErrorShare": {
     "value": null,
     "k": 0,
@@ -95,6 +105,11 @@
  },
  "reviews": {
   "successRate": {
+   "value": null,
+   "k": 0,
+   "n": 0
+  },
+  "retrySuccessRate": {
    "value": null,
    "k": 0,
    "n": 0

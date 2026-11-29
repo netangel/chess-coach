@@ -2,49 +2,59 @@
  "week": "2026-W48",
  "games": {
   "rapid": {
-   "n": 1,
+   "n": 2,
    "results": {
     "win": 0,
     "draw": 0,
-    "loss": 1
+    "loss": 2
    },
    "score": {
     "value": 0.0,
     "k": 0,
-    "n": 2
+    "n": 4
    },
    "blundersPerGame": {
-    "opening": 2.0,
+    "opening": 1.5,
     "middlegame": 0.0,
     "endgame": 0.0,
-    "total": 2.0
+    "total": 1.5
    },
    "mistakesPerGame": {
-    "opening": 2.0,
+    "opening": 1.0,
     "middlegame": 0.0,
     "endgame": 0.0,
-    "total": 2.0
+    "total": 1.0
    },
    "inaccuraciesPerGame": {
-    "opening": 2.0,
+    "opening": 1.5,
     "middlegame": 0.0,
     "endgame": 0.0,
-    "total": 2.0
+    "total": 1.5
    },
    "errorsByPhase": {
-    "opening": 4,
+    "opening": 5,
     "middlegame": 0,
     "endgame": 0
+   },
+   "gamesWithBlunderShare": {
+    "value": 1.0,
+    "k": 2,
+    "n": 2
+   },
+   "errorsWhileWinning": {
+    "value": null,
+    "k": 0,
+    "n": 0
    },
    "timePressureErrorShare": {
     "value": 0.0,
     "k": 0,
-    "n": 4
+    "n": 5
    },
    "clockShareAtMove": {
     "20": {
-     "value": 0.543,
-     "n": 1
+     "value": 0.279,
+     "n": 2
     },
     "30": {
      "value": null,
@@ -63,86 +73,111 @@
    "saveRate": {
     "value": 0.0,
     "k": 0,
-    "n": 1
+    "n": 2
    },
    "missedWins": {
     "value": 0,
-    "n": 1
+    "n": 2
    },
    "acpl": {
-    "value": 94.0,
-    "n": 1
+    "value": 76.0,
+    "n": 2
    },
    "accuracy": {
-    "value": 74.4,
-    "n": 1
+    "value": 74.0,
+    "n": 2
    },
    "byOpening": []
   }
  },
  "puzzles": {
-  "n": 8,
+  "n": 14,
   "winRate": {
-   "value": 0.5,
-   "k": 4,
-   "n": 8
+   "value": 0.571,
+   "k": 8,
+   "n": 14
   },
   "avgPuzzleRating": {
-   "value": 1687.0,
-   "n": 8
+   "value": 1664.0,
+   "n": 14
   },
   "themes": {
    "short": {
+    "value": 0.625,
+    "k": 5,
+    "n": 8
+   },
+   "endgame": {
+    "value": 0.667,
+    "k": 4,
+    "n": 6
+   },
+   "crushing": {
+    "value": 0.667,
+    "k": 4,
+    "n": 6
+   },
+   "middlegame": {
+    "value": 0.5,
+    "k": 3,
+    "n": 6
+   },
+   "long": {
     "value": 0.6,
     "k": 3,
     "n": 5
    },
-   "middlegame": {
+   "sacrifice": {
+    "value": 0.4,
+    "k": 2,
+    "n": 5
+   },
+   "discoveredAttack": {
     "value": 0.5,
     "k": 2,
     "n": 4
-   },
-   "endgame": {
-    "value": 0.667,
-    "k": 2,
-    "n": 3
    },
    "advantage": {
     "value": 0.667,
     "k": 2,
     "n": 3
    },
-   "sacrifice": {
+   "mateIn2": {
     "value": 0.333,
     "k": 1,
     "n": 3
    },
-   "long": {
-    "value": 0.5,
-    "k": 1,
-    "n": 2
-   },
-   "crushing": {
-    "value": 0.5,
-    "k": 1,
-    "n": 2
-   },
-   "discoveredAttack": {
-    "value": 0.5,
-    "k": 1,
-    "n": 2
-   },
-   "mateIn2": {
-    "value": 0.5,
-    "k": 1,
-    "n": 2
-   },
    "attraction": {
+    "value": 0.333,
+    "k": 1,
+    "n": 3
+   },
+   "kingsideAttack": {
     "value": 0.5,
     "k": 1,
     "n": 2
    },
    "fork": {
+    "value": 0.5,
+    "k": 1,
+    "n": 2
+   },
+   "master": {
+    "value": 0.5,
+    "k": 1,
+    "n": 2
+   },
+   "opening": {
+    "value": 0.5,
+    "k": 1,
+    "n": 2
+   },
+   "deflection": {
+    "value": 1.0,
+    "k": 2,
+    "n": 2
+   },
+   "queensideAttack": {
     "value": 0.5,
     "k": 1,
     "n": 2
@@ -162,32 +197,12 @@
     "k": 0,
     "n": 1
    },
-   "kingsideAttack": {
-    "value": 0.0,
-    "k": 0,
-    "n": 1
-   },
    "mateIn4": {
     "value": 0.0,
     "k": 0,
     "n": 1
    },
    "exposedKing": {
-    "value": 1.0,
-    "k": 1,
-    "n": 1
-   },
-   "master": {
-    "value": 1.0,
-    "k": 1,
-    "n": 1
-   },
-   "opening": {
-    "value": 0.0,
-    "k": 0,
-    "n": 1
-   },
-   "deflection": {
     "value": 1.0,
     "k": 1,
     "n": 1
@@ -201,11 +216,36 @@
     "value": 1.0,
     "k": 1,
     "n": 1
+   },
+   "mateIn3": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "queenEndgame": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   },
+   "skewer": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "queenRookEndgame": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
    }
   }
  },
  "reviews": {
   "successRate": {
+   "value": null,
+   "k": 0,
+   "n": 0
+  },
+  "retrySuccessRate": {
    "value": null,
    "k": 0,
    "n": 0
