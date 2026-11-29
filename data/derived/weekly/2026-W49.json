@@ -1,0 +1,29 @@
+{
+ "week": "2026-W49",
+ "games": {},
+ "puzzles": {
+  "n": 0,
+  "winRate": {
+   "value": null,
+   "k": 0,
+   "n": 0
+  },
+  "avgPuzzleRating": {
+   "value": null,
+   "n": 0
+  },
+  "themes": {}
+ },
+ "reviews": {
+  "successRate": {
+   "value": 1.0,
+   "k": 2,
+   "n": 2
+  },
+  "retrySuccessRate": {
+   "value": null,
+   "k": 0,
+   "n": 0
+  }
+ }
+}

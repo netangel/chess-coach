@@ -1169,9 +1169,9 @@
  },
  "reviews": {
   "successRate": {
-   "value": null,
-   "k": 0,
-   "n": 0
+   "value": 1.0,
+   "k": 2,
+   "n": 2
   },
   "retrySuccessRate": {
    "value": null,
@@ -1297,6 +1297,11 @@
    "rapid.accuracy": 74.0,
    "puzzles.n": 22,
    "puzzles.winRate": 0.5
+  },
+  {
+   "week": "2026-W49",
+   "puzzles.n": 0,
+   "puzzles.winRate": null
   }
  ],
  "weekVerdicts": []
