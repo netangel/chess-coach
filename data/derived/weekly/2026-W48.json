@@ -91,41 +91,46 @@
   }
  },
  "puzzles": {
-  "n": 14,
+  "n": 17,
   "winRate": {
-   "value": 0.571,
+   "value": 0.471,
    "k": 8,
-   "n": 14
+   "n": 17
   },
   "avgPuzzleRating": {
-   "value": 1664.0,
-   "n": 14
+   "value": 1680.0,
+   "n": 17
   },
   "themes": {
    "short": {
-    "value": 0.625,
+    "value": 0.556,
     "k": 5,
+    "n": 9
+   },
+   "middlegame": {
+    "value": 0.375,
+    "k": 3,
     "n": 8
    },
    "endgame": {
-    "value": 0.667,
+    "value": 0.571,
     "k": 4,
-    "n": 6
+    "n": 7
+   },
+   "long": {
+    "value": 0.429,
+    "k": 3,
+    "n": 7
    },
    "crushing": {
     "value": 0.667,
     "k": 4,
     "n": 6
    },
-   "middlegame": {
-    "value": 0.5,
-    "k": 3,
+   "advantage": {
+    "value": 0.333,
+    "k": 2,
     "n": 6
-   },
-   "long": {
-    "value": 0.6,
-    "k": 3,
-    "n": 5
    },
    "sacrifice": {
     "value": 0.4,
@@ -137,10 +142,10 @@
     "k": 2,
     "n": 4
    },
-   "advantage": {
-    "value": 0.667,
-    "k": 2,
-    "n": 3
+   "fork": {
+    "value": 0.25,
+    "k": 1,
+    "n": 4
    },
    "mateIn2": {
     "value": 0.333,
@@ -152,17 +157,12 @@
     "k": 1,
     "n": 3
    },
-   "kingsideAttack": {
-    "value": 0.5,
-    "k": 1,
-    "n": 2
-   },
-   "fork": {
-    "value": 0.5,
-    "k": 1,
-    "n": 2
-   },
    "master": {
+    "value": 0.333,
+    "k": 1,
+    "n": 3
+   },
+   "kingsideAttack": {
     "value": 0.5,
     "k": 1,
     "n": 2
@@ -235,6 +235,11 @@
    "queenRookEndgame": {
     "value": 1.0,
     "k": 1,
+    "n": 1
+   },
+   "advancedPawn": {
+    "value": 0.0,
+    "k": 0,
     "n": 1
    }
   }
