@@ -5,7 +5,7 @@ daily:
   - {title: "Смешанные задачи", minutes: 10, url: "https://lichess.org/training/mix", rule: "до хода назовите все шахи, взятия и угрозы"}
   - {title: "Разбор своих ошибок (5 позиций)", minutes: 7, url: "https://lichess.org/study/ubCwtsu5"}
 weekly:
-  - {title: "Рапид 15+10", count: 3, url: "https://lichess.org/", rule: "перед каждым ходом: что он бьёт / чем шахует / что я могу взять"}
+  - {title: "Рапид 15+10", count: 3, url: "https://lichess.org/", rule: "только 15+10; перед каждым ходом: что он бьёт / чем шахует / что я могу взять; после своей ошибки — пауза и чек-лист заново"}
   - title: "Разбор последней сыгранной партии"
     minutes: 10
     count: 3
@@ -18,6 +18,25 @@ weekly:
       - "краткий вывод: одна фраза о том, что проверять в следующих партиях"
   - {title: "Выходные: задачи на реализацию преимущества", minutes: 30, url: "https://lichess.org/training/advantage"}
 minimum_day: "3 позиции из разбора или 1 забег Storm"
+measures:
+  - skill: calculation.candidate-moves
+    metric: rapid.blundersPerGame
+    since: 2026-W49
+    target: {op: mul, value: 0.7}
+    min_n: {games: 6}
+    evaluate: 2026-W51
+  - skill: calculation.candidate-moves
+    metric: reviews.retrySuccessRate
+    since: 2026-W49
+    target: {op: abs, value: 0.7}
+    min_n: {attempts: 15}
+    evaluate: 2026-W51
+  - skill: middlegame.conversion
+    metric: rapid.conversionRate
+    since: 2026-W49
+    target: {op: add, value: 0.2}
+    min_n: {winning_games: 3}
+    evaluate: 2026-W51
 ---
 ## Почему именно это на этой неделе
 
@@ -35,3 +54,9 @@ minimum_day: "3 позиции из разбора или 1 забег Storm"
 Главная задача недели — **сыграть первые 3 партии рапида 15+10.** Только после них появятся
 настоящие цифры: время на ход, цейтнот, зевки в рапиде. Если не получится всё — партии
 важнее задач. В конце недели сравню результаты со стартовым отчётом.
+
+**Уточнение после W48** ([журнал](https://github.com/netangel/chess-coach/blob/main/journal/2026-W48.md)):
+2 первые партии рапида проиграны тактикой на 10–13-м ходу — фигура под боем (10.Be3??) и
+серия из 4 ошибок за 4 хода. n=2, фокусы не меняются. Два уточнения правила партий: играть
+только 15+10 (одна партия была 10+5) и после своей ошибки не продолжать в том же темпе, а
+пройти чек-лист заново. Добавлены меры с оценкой в W51.
