@@ -16,6 +16,7 @@ from . import week
 from .analyze import ANALYSIS_DIR
 from .config import Config
 from .fetch import GAMES_PATH, PUZZLES_PATH, RATINGS_PATH, SNAPSHOTS, iter_ndjson
+from .review import latest_reviews
 from .state import DATA
 
 DERIVED = DATA / "derived"
@@ -259,6 +260,7 @@ def build(
     plans: dict[str, dict] | None = None,
     week_log: Iterable[dict] = (),
 ) -> tuple[dict, dict[str, dict]]:
+    reviews = latest_reviews(reviews)  # re-closed check-ins: latest row per position wins
     perfs = sorted(
         {a["perf"] for a in analyses},
         key=lambda p: (

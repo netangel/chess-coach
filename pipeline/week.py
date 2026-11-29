@@ -99,6 +99,17 @@ def is_focus_puzzle(puzzle: dict, themes: set[str] | None) -> bool:
     return themes is None or bool(themes & set(puzzle["puzzle"].get("themes", [])))
 
 
+def reported_days(log: dict) -> set[date]:
+    """Self-reported training days of a weeks.jsonl row, minus days after it was closed.
+
+    A check-in closed early (issue #14 for 2026-W49 was closed the day it was opened) could
+    tick days that hadn't happened yet; those don't count.
+    """
+    closed_on = _date(log["at"]) if log.get("at") else None
+    days = {date.fromisoformat(d) for d in log.get("trainingDays", [])}
+    return {d for d in days if closed_on is None or d <= closed_on}
+
+
 def retry_attempts(reviews: Iterable[dict]) -> list[tuple[dict, bool]]:
     """Review attempts on positions missed before: (row, solved this time).
 
@@ -145,7 +156,7 @@ def week_done(
     wd = cfg.week_done.model_copy(update=overrides)
     monday = week_start(week)
     in_week = {(monday + timedelta(days=i)).isoformat() for i in range(7)}
-    reported = {date.fromisoformat(d) for d in (log or {}).get("trainingDays", []) if d in in_week}
+    reported = {d for d in reported_days(log or {}) if d.isoformat() in in_week}
     days = {_date(g["createdAt"]) for g in games} | {_date(p["date"]) for p in puzzles} | reported
     themes = focus_themes(focus) if focus else None
     answered = [r for r in reviews if r.get("result") in ("correct", "wrong")]

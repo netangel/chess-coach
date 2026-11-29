@@ -7,7 +7,7 @@ on:
 
 permissions:
   contents: write
-  issues: read
+  issues: write # reopen a check-in closed before its week starts
 
 concurrency:
   group: pipeline
@@ -28,9 +28,18 @@ jobs:
         env:
           LICHESS_TOKEN: ${{ secrets.LICHESS_TOKEN }}
           ISSUE_BODY: ${{ github.event.issue.body }}
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
         run: |
           printf '%s' "$ISSUE_BODY" > "$RUNNER_TEMP/body.md"
-          uv run python -m pipeline checkin apply --issue ${{ github.event.issue.number }} --body-file "$RUNNER_TEMP/body.md"
+          status=0
+          uv run python -m pipeline checkin apply --issue ${{ github.event.issue.number }} --body-file "$RUNNER_TEMP/body.md" || status=$?
+          if [ "$status" -eq 3 ]; then
+            # closed before its week started: nothing recorded, the check-in stays open
+            gh issue reopen ${{ github.event.issue.number }} --comment "Проверка закрыта до начала недели — ничего не записано. Отметьте позиции и итоги в конце недели и закройте снова."
+            exit 0
+          fi
+          [ "$status" -eq 0 ] || exit "$status"
           uv run python -m pipeline study
           uv run python -m pipeline metrics
 

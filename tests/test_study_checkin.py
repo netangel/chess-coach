@@ -3,12 +3,13 @@ from datetime import date
 
 import chess
 import httpx
+import pytest
 
 from pipeline import checkin, publish_study
 from pipeline.config import Config
 from pipeline.lichess_client import LichessClient
 from pipeline.models import Mistake
-from pipeline.review import ReviewState
+from pipeline.review import ReviewState, latest_reviews
 from pipeline.state import State
 
 CFG = Config.model_validate({"lichess": {"username": "me", "review_study_id": "STUDY001"}})
@@ -207,3 +208,108 @@ def test_week_fields_render_and_parse(tmp_path):
 
 def test_board_side_matches_player_color():
     assert chess.Board(M1.fen).turn == chess.WHITE and chess.Board(M2.fen).turn == chess.BLACK
+
+
+def _checkin_fixture(tmp_path, today=TODAY):
+    path = tmp_path / "mistakes.jsonl"
+    write_mistakes(path, M1, M2, M3)
+    state = State()
+    state.study.studyId = "STUDY001"
+    state.study.chapters = {"abcdefgh-37": "ch1", "ijklmnop-6": "ch2", "qrstuvwx-9": "ch3"}
+    body = checkin.render(CFG, state, today, mistakes_path=path)
+    paths = dict(
+        mistakes_path=path,
+        reviews_path=tmp_path / "reviews.jsonl",
+        weeks_path=tmp_path / "weeks.jsonl",
+    )
+    return body, paths
+
+
+def _tick(body, mid, label):
+    lines = body.splitlines()
+    i = lines.index(next(line for line in lines if f"`{mid}`" in line))
+    j = next(k for k in range(i + 1, i + 3) if label in lines[k])
+    lines[j] = lines[j].replace("[ ]", "[x]")
+    return "\n".join(lines) + "\n"
+
+
+def _boxes(paths):
+    return {
+        json.loads(line)["id"]: json.loads(line)["review"]
+        for line in paths["mistakes_path"].read_text().splitlines()
+    }
+
+
+def test_re_close_records_changed_results_and_moves_leitner_once(tmp_path):
+    body, paths = _checkin_fixture(tmp_path)
+    first = _tick(body, "abcdefgh-37", checkin.SOLVED)  # the other two: skipped
+    assert checkin.apply(first, 7, CFG, TODAY, **paths)["recorded"] == 3
+    assert _boxes(paths)["ijklmnop-6"]["attempts"] == 0
+
+    # end of the week: the skipped ones are answered, the first is unchanged
+    later = date(2026, 11, 29)
+    second = _tick(_tick(first, "ijklmnop-6", checkin.SOLVED), "qrstuvwx-9", checkin.MISSED)
+    res = checkin.apply(second, 7, CFG, later, **paths)
+    assert res | {"week": 0} == {"recorded": 2, "correct": 1, "wrong": 1, "skipped": 0, "week": 0}
+    boxes = _boxes(paths)
+    assert boxes["abcdefgh-37"]["attempts"] == 1 and boxes["abcdefgh-37"]["box"] == 1
+    assert boxes["ijklmnop-6"]["attempts"] == 1 and boxes["ijklmnop-6"]["box"] == 1
+    assert boxes["qrstuvwx-9"]["attempts"] == 1 and boxes["qrstuvwx-9"]["box"] == 0
+
+    # a correction after an answer: new row (latest wins), but no second Leitner move
+    third = second.replace(
+        f"- [x] {checkin.SOLVED}", f"- [ ] {checkin.SOLVED}", 1
+    )  # untick the first position's "solved" …
+    third = _tick(third, "abcdefgh-37", checkin.MISSED)  # … and mark it missed
+    res = checkin.apply(third, 7, CFG, later, **paths)
+    assert res["recorded"] == 1 and res["wrong"] == 1
+    assert _boxes(paths)["abcdefgh-37"] == boxes["abcdefgh-37"]
+
+    # unticking everything doesn't downgrade answered positions to skipped
+    blank = third.replace("- [x]", "- [ ]")
+    assert checkin.apply(blank, 7, CFG, later, **paths)["recorded"] == 0
+    # the same body again is a no-op
+    assert checkin.apply(third, 7, CFG, later, **paths)["recorded"] == 0
+
+    rows = [json.loads(line) for line in paths["reviews_path"].read_text().splitlines()]
+    assert len(rows) == 6
+    latest = {r["id"]: r["result"] for r in latest_reviews(rows)}
+    assert latest == {"abcdefgh-37": "wrong", "ijklmnop-6": "correct", "qrstuvwx-9": "wrong"}
+
+
+def test_latest_reviews_keeps_one_row_per_issue_and_position():
+    rows = [
+        {"id": "a", "issue": 1, "result": "skipped", "at": 1},
+        {"id": "a", "issue": 2, "result": "wrong", "at": 2},  # another week's check-in
+        {"id": "a", "issue": 1, "result": "correct", "at": 3},
+    ]
+    assert [(r["issue"], r["result"]) for r in latest_reviews(reversed(rows))] == [
+        (2, "wrong"),
+        (1, "correct"),
+    ]
+
+
+def test_close_before_the_week_starts_is_refused(tmp_path):
+    sunday = date(2026, 11, 29)  # issue #14: rendered and closed the same Sunday
+    body, paths = _checkin_fixture(tmp_path, today=sunday)
+    assert "week=2026-W49" in body
+    body = _tick(body, "abcdefgh-37", checkin.SOLVED).replace(
+        "- [ ] пт 2026-12-04", "- [x] пт 2026-12-04"
+    )
+    before = paths["mistakes_path"].read_text()
+    with pytest.raises(checkin.CheckinTooEarly) as e:
+        checkin.apply(body, 14, CFG, sunday, **paths)
+    assert e.value.starts == date(2026, 11, 30)
+    assert not paths["reviews_path"].exists() and not paths["weeks_path"].exists()
+    assert paths["mistakes_path"].read_text() == before
+    # from Monday on it is accepted
+    assert checkin.apply(body, 14, CFG, date(2026, 11, 30), **paths)["recorded"] == 3
+
+
+def test_future_training_days_are_not_recorded(tmp_path):
+    body, paths = _checkin_fixture(tmp_path)  # W48, closed on Friday 2026-11-27
+    for d in ("ср 2026-11-25", "пт 2026-11-27", "сб 2026-11-28"):
+        body = body.replace(f"- [ ] {d}", f"- [x] {d}")
+    checkin.apply(body, 7, CFG, TODAY, **paths)
+    (row,) = [json.loads(line) for line in paths["weeks_path"].read_text().splitlines()]
+    assert row["trainingDays"] == ["2026-11-25", "2026-11-27"]

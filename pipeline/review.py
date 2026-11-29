@@ -6,6 +6,7 @@ Correct → next box (capped at the last); wrong → box 0; not attempted → sa
 
 from __future__ import annotations
 
+from collections.abc import Iterable
 from datetime import date, timedelta
 from typing import Literal
 
@@ -51,3 +52,18 @@ def select_due(
     due = [(rs.due, -drop, item_id) for item_id, rs, drop in items if rs.due <= today]
     due.sort()
     return [item_id for _, _, item_id in due[:limit]]
+
+
+def latest_reviews(rows: Iterable[dict]) -> list[dict]:
+    """One row per (issue, position): the latest wins.
+
+    reviews.jsonl is append-only, and re-closing a check-in appends a new row when a result
+    changed (e.g. skipped → correct), so every reader must collapse the history first. Rows
+    without an issue (none today) are kept as they are. Order: by `at`, then file order.
+    """
+    latest: dict[tuple, dict] = {}
+    for i, r in enumerate(sorted(rows, key=lambda r: r.get("at", 0))):
+        key = (r["issue"], r["id"]) if r.get("issue") is not None else ("row", i)
+        latest.pop(key, None)  # re-insert: the dict keeps the order of the latest rows
+        latest[key] = r
+    return list(latest.values())

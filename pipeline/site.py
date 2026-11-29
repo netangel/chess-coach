@@ -22,6 +22,7 @@ from .frontmatter import split_front_matter
 from .metrics import METRICS_PATH, REVIEWS_PATH, WEEKLY_DIR, WEEKS_PATH, to_date
 from .mistakes import MISTAKES_PATH, load_mistakes
 from .publish_study import study_url
+from .review import latest_reviews
 from .state import State, iso_week
 
 SITE = ROOT / "site"
@@ -59,7 +60,7 @@ def activity(cfg: Config, today: date) -> dict:
         if iso_week(to_date(g["createdAt"])) == week:
             games_week[g["perf"]] = games_week.get(g["perf"], 0) + 1
     for row in iter_ndjson(WEEKS_PATH):
-        days |= {date.fromisoformat(d) for d in row.get("trainingDays", [])}
+        days |= week_.reported_days(row)
     puzzles_week = puzzle_wins = 0
     for p in iter_ndjson(PUZZLES_PATH):
         d = to_date(p["date"])
@@ -67,7 +68,7 @@ def activity(cfg: Config, today: date) -> dict:
         if iso_week(d) == week:
             puzzles_week += 1
             puzzle_wins += p["win"]
-    reviews_week = [r for r in iter_ndjson(REVIEWS_PATH) if r.get("week") == week]
+    reviews_week = [r for r in latest_reviews(iter_ndjson(REVIEWS_PATH)) if r.get("week") == week]
     streak = 0
     d = today if today in days else today - timedelta(days=1)  # today may still come
     while d in days and streak < STREAK_LOOKBACK:
