@@ -91,48 +91,53 @@
   }
  },
  "puzzles": {
-  "n": 17,
+  "n": 22,
   "winRate": {
-   "value": 0.471,
-   "k": 8,
-   "n": 17
+   "value": 0.5,
+   "k": 11,
+   "n": 22
   },
   "avgPuzzleRating": {
-   "value": 1680.0,
-   "n": 17
+   "value": 1690.0,
+   "n": 22
   },
   "themes": {
    "short": {
+    "value": 0.667,
+    "k": 8,
+    "n": 12
+   },
+   "middlegame": {
+    "value": 0.455,
+    "k": 5,
+    "n": 11
+   },
+   "advantage": {
+    "value": 0.455,
+    "k": 5,
+    "n": 11
+   },
+   "endgame": {
     "value": 0.556,
     "k": 5,
     "n": 9
    },
-   "middlegame": {
+   "long": {
     "value": 0.375,
     "k": 3,
     "n": 8
-   },
-   "endgame": {
-    "value": 0.571,
-    "k": 4,
-    "n": 7
-   },
-   "long": {
-    "value": 0.429,
-    "k": 3,
-    "n": 7
    },
    "crushing": {
     "value": 0.667,
     "k": 4,
     "n": 6
    },
-   "advantage": {
-    "value": 0.333,
-    "k": 2,
-    "n": 6
-   },
    "sacrifice": {
+    "value": 0.4,
+    "k": 2,
+    "n": 5
+   },
+   "fork": {
     "value": 0.4,
     "k": 2,
     "n": 5
@@ -142,9 +147,9 @@
     "k": 2,
     "n": 4
    },
-   "fork": {
-    "value": 0.25,
-    "k": 1,
+   "master": {
+    "value": 0.5,
+    "k": 2,
     "n": 4
    },
    "mateIn2": {
@@ -157,12 +162,22 @@
     "k": 1,
     "n": 3
    },
-   "master": {
-    "value": 0.333,
-    "k": 1,
+   "deflection": {
+    "value": 1.0,
+    "k": 3,
     "n": 3
    },
+   "veryLong": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2
+   },
    "kingsideAttack": {
+    "value": 0.5,
+    "k": 1,
+    "n": 2
+   },
+   "exposedKing": {
     "value": 0.5,
     "k": 1,
     "n": 2
@@ -172,9 +187,9 @@
     "k": 1,
     "n": 2
    },
-   "deflection": {
-    "value": 1.0,
-    "k": 2,
+   "pin": {
+    "value": 0.5,
+    "k": 1,
     "n": 2
    },
    "queensideAttack": {
@@ -192,27 +207,12 @@
     "k": 0,
     "n": 1
    },
-   "veryLong": {
-    "value": 0.0,
-    "k": 0,
-    "n": 1
-   },
    "mateIn4": {
     "value": 0.0,
     "k": 0,
     "n": 1
    },
-   "exposedKing": {
-    "value": 1.0,
-    "k": 1,
-    "n": 1
-   },
    "rookEndgame": {
-    "value": 1.0,
-    "k": 1,
-    "n": 1
-   },
-   "pin": {
     "value": 1.0,
     "k": 1,
     "n": 1
@@ -238,6 +238,26 @@
     "n": 1
    },
    "advancedPawn": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   },
+   "clearance": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "interference": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "capturingDefender": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   },
+   "intermezzo": {
     "value": 0.0,
     "k": 0,
     "n": 1
