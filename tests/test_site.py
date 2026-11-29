@@ -88,7 +88,9 @@ def test_active_days_match_the_week_verdict(tmp_path, monkeypatch):
     games = tmp_path / "games.ndjson"
     games.write_text("\n".join(json.dumps(x) for x in [g(26, "rapid"), g(27, "blitz")]))
     weeks = tmp_path / "weeks.jsonl"
-    weeks.write_text(json.dumps({"week": "2026-W48", "trainingDays": ["2026-11-25"], "at": 1}))
+    closed = int(datetime(2026, 11, 27, 9, tzinfo=UTC).timestamp() * 1000)
+    row = {"week": "2026-W48", "trainingDays": ["2026-11-25"], "at": closed}
+    weeks.write_text(json.dumps(row))
     monkeypatch.setattr(site, "GAMES_PATH", games)
     monkeypatch.setattr(site, "WEEKS_PATH", weeks)
     monkeypatch.setattr(site, "PUZZLES_PATH", tmp_path / "none.ndjson")

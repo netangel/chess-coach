@@ -224,6 +224,13 @@ dashboard:
 
 ### 6.4 Check-in week log — `data/weeks.jsonl`
 One row per closed check-in issue (latest row per week wins; re-closing appends only on change).
+Training days later than the row's `at` don't count. A check-in closed before its week starts is
+refused: nothing is recorded and the workflow reopens the issue.
+
+Review rows in `data/reviews.jsonl` work the same way: re-closing appends a row only for a
+position whose result changed, and readers take the latest row per `(issue, id)`
+(`review.latest_reviews`). The Leitner box moves once per check-in and position (the first row,
+or the first answer after a skip); an unticked box never turns an answer back into a skip.
 ```json
 {"week": "2026-W49", "issue": 12, "energy": 3, "trainingDays": ["2026-12-01", "2026-12-03"],
  "note": "…", "at": 1796860800000}

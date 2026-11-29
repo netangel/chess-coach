@@ -32,6 +32,7 @@ from .metrics import (
     review_metrics,
 )
 from .plan import PLAN_PATH, Measure, Plan, measure_problems
+from .review import latest_reviews
 
 FOCUS_PATH = DERIVED / "focus.json"
 
@@ -140,6 +141,7 @@ def build(
     """Status of every valid measure. Never raises on a bad plan: this runs inside the bot's
     `metrics` step, and a crash there would drop that run's data commit. Measures that fail
     plan-check are listed under `invalid` instead."""
+    reviews = latest_reviews(reviews)  # re-closed check-ins: latest row per position wins
     fm, _ = split_front_matter(plan_text)
     try:
         plan = Plan.model_validate(fm)

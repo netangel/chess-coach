@@ -118,6 +118,9 @@ def cmd_study(dry_run: bool, init: bool, force: bool) -> int:
     return 0
 
 
+EXIT_TOO_EARLY = 3  # .github/workflows/checkin.yml checks for it
+
+
 def cmd_checkin(action: str, issue: int | None, body_file: str | None) -> int:
     cfg = load_config()
     if action == "render":
@@ -127,7 +130,12 @@ def cmd_checkin(action: str, issue: int | None, body_file: str | None) -> int:
         print("checkin apply needs --issue and --body-file", file=sys.stderr)
         return 2
     body = Path(body_file).read_text(encoding="utf-8")
-    res = checkin.apply(body, issue, cfg, today())
+    try:
+        res = checkin.apply(body, issue, cfg, today())
+    except checkin.CheckinTooEarly as e:
+        # nothing recorded; the workflow reopens the issue on this exit code
+        print(f"checkin: refused, {e}", file=sys.stderr)
+        return EXIT_TOO_EARLY
     print("checkin:", ", ".join(f"{k} {v}" for k, v in res.items()))
     return 0
 

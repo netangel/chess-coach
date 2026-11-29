@@ -5,7 +5,8 @@ checkboxes ("solved" / "missed"), then the week fields (issue #5): energy 1–5,
 training that Lichess can't see, and a free-text note. `apply` parses a closed issue back into
 reviews.jsonl (moving positions between Leitner boxes) and weeks.jsonl (one row per close,
 which also marks the check-in as done). Neither box ticked = not attempted (stays due).
-Applying the same issue twice is a no-op.
+Applying the same issue twice is a no-op; re-closing it after edits records what changed.
+A check-in closed before its week starts is refused (the workflow reopens the issue).
 """
 
 from __future__ import annotations
@@ -23,7 +24,7 @@ from .fetch import iter_ndjson
 from .metrics import REVIEWS_PATH, WEEKS_PATH
 from .mistakes import MISTAKES_PATH, dump_line, load_mistakes
 from .publish_study import COLOR_ACC, study_url
-from .review import apply_result
+from .review import apply_result, latest_reviews
 from .state import State, iso_week, now_ms
 
 WEEKDAYS = ("пн", "вт", "ср", "чт", "пт", "сб", "вс")
@@ -144,6 +145,19 @@ def week_from_body(body: str) -> str | None:
     return m[1] if m else None
 
 
+class CheckinTooEarly(Exception):
+    """The check-in was closed before its week began: nothing about that week can be known."""
+
+    def __init__(self, week: str, starts: date):
+        super().__init__(f"check-in for {week} closed before the week starts ({starts})")
+        self.week, self.starts = week, starts
+
+
+def week_monday(week: str) -> date:
+    year, w = week.split("-W")
+    return date.fromisocalendar(int(year), int(w), 1)
+
+
 def apply(
     body: str,
     issue: int,
@@ -154,18 +168,36 @@ def apply(
     reviews_path: Path = REVIEWS_PATH,
     weeks_path: Path = WEEKS_PATH,
 ) -> dict[str, int]:
-    done = {(r["issue"], r["id"]) for r in iter_ndjson(reviews_path)}
-    results = parse(body)
+    """Record a closed check-in. Re-closing the same issue is safe:
+
+    - a position whose result changed gets a new row (readers take the latest per
+      (issue, id), see `review.latest_reviews`); an unchanged result is a no-op;
+    - the Leitner box moves once per (issue, position): on the first row, and on the first
+      answered result after a skip, never again on a later correction;
+    - a position answered before is not downgraded back to skipped by an unticked box.
+
+    Raises CheckinTooEarly (records nothing) if the issue is closed before its week starts.
+    """
     week = week_from_body(body) or iso_week(today)
+    if today < (monday := week_monday(week)):
+        raise CheckinTooEarly(week, monday)
+    history = [r for r in iter_ndjson(reviews_path) if r.get("issue") == issue]
+    previous = {r["id"]: r["result"] for r in latest_reviews(history)}
+    answered_before = {r["id"] for r in history if r["result"] in ("correct", "wrong")}
+    results = parse(body)
     mistakes = load_mistakes(mistakes_path)
     rows = []
     for mid, result in results.items():
-        if (issue, mid) in done or mid not in mistakes:
+        prev = previous.get(mid)
+        if mid not in mistakes or result == prev:
             continue
-        m = mistakes[mid]
-        mistakes[mid] = m.model_copy(
-            update={"review": apply_result(m.review, result, today, cfg.review.boxes_days)}
-        )
+        if result == "skipped" and prev is not None:
+            continue  # answered (or skipped) before; an unticked box doesn't undo that
+        if prev is None or mid not in answered_before:
+            m = mistakes[mid]
+            mistakes[mid] = m.model_copy(
+                update={"review": apply_result(m.review, result, today, cfg.review.boxes_days)}
+            )
         rows.append({"id": mid, "result": result, "week": week, "issue": issue, "at": now_ms()})
     if rows:
         reviews_path.parent.mkdir(parents=True, exist_ok=True)
@@ -176,16 +208,26 @@ def apply(
     counts = {"correct": 0, "wrong": 0, "skipped": 0}
     for r in rows:
         counts[r["result"]] += 1
-    week_row = record_week(body, issue, week, weeks_path)
+    week_row = record_week(body, issue, week, weeks_path, today=today)
     return {"recorded": len(rows), **counts, "week": int(week_row)}
 
 
-def record_week(body: str, issue: int, week: str, weeks_path: Path = WEEKS_PATH) -> bool:
+def record_week(
+    body: str,
+    issue: int,
+    week: str,
+    weeks_path: Path = WEEKS_PATH,
+    *,
+    today: date | None = None,
+) -> bool:
     """Append the week fields of a closed check-in; the row itself marks the check-in done.
 
     Re-closing the same issue appends a new row only if the fields changed (latest row wins).
+    Training days after `today` are dropped: a day that hasn't happened can't be reported.
     """
     fields = parse_week_fields(body)
+    if today is not None:
+        fields["trainingDays"] = [d for d in fields["trainingDays"] if d <= today.isoformat()]
     previous = [r for r in iter_ndjson(weeks_path) if r["issue"] == issue]
     if previous and {k: previous[-1].get(k) for k in fields} == fields:
         return False

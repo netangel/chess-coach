@@ -233,3 +233,41 @@ def test_build_uses_the_latest_log_row_per_week():
         CFG, date(2026, 11, 29), [], [], [], [], {"n": 0}, week_log=reversed(rows)
     )
     assert weekly["2026-W48"]["done"]["energy"] == 4
+
+
+def test_reported_days_after_the_close_are_ignored():
+    # issue #14: closed on Sunday 2026-11-29 with Fri–Sun of the coming week ticked
+    log = {
+        "week": "2026-W49",
+        "trainingDays": ["2026-11-30", "2026-12-04"],
+        "at": ms(date(2026, 11, 29)),
+    }
+    assert week.reported_days(log) == set()
+    log["at"] = ms(date(2026, 12, 4), hour=20)
+    assert week.reported_days(log) == {date(2026, 11, 30), date(2026, 12, 4)}
+    assert week.reported_days({"trainingDays": ["2026-12-04"]}) == {date(2026, 12, 4)}  # no `at`
+
+
+def test_build_takes_the_latest_review_row_after_a_re_close():
+    # first close: one position skipped → check-in not met; re-close: now solved → met
+    rows = [
+        review("a-1", "correct", ms(MON_W48)),
+        review("b-2", "skipped", ms(MON_W48)),
+        review("b-2", "correct", ms(date(2026, 11, 29))),
+    ]
+    _, weekly = metrics.build(CFG, date(2026, 11, 30), [], [], [], rows, {"n": 0})
+    checkin = weekly["2026-W48"]["done"]["criteria"]["checkin"]
+    assert checkin == {"closed": True, "answered": 2, "skipped": 0, "met": True}
+    assert weekly["2026-W48"]["reviews"]["successRate"]["n"] == 2
+
+
+def test_a_corrected_answer_is_one_retry_not_two():
+    # missed in W47; in W48 first ticked "wrong" by mistake, then corrected to "correct"
+    rows = [
+        review("a-1", "wrong", ms(date(2026, 11, 16)), wk="2026-W47") | {"issue": 0},
+        review("a-1", "wrong", ms(MON_W48)),
+        review("a-1", "correct", ms(date(2026, 11, 29))),
+    ]
+    metrics_, _ = metrics.build(CFG, date(2026, 11, 30), [], [], [], rows, {"n": 0})
+    assert metrics_["reviews"]["retrySuccessRate"]["n"] == 1
+    assert metrics_["reviews"]["retrySuccessRate"]["value"] == 1.0
