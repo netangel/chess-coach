@@ -1,5 +1,5 @@
 {
- "asOf": "2026-11-29",
+ "asOf": "2026-11-30",
  "latestDataAt": 1795981735491,
  "mainPerf": "rapid",
  "games": {
@@ -1304,5 +1304,12 @@
    "puzzles.winRate": null
   }
  ],
- "weekVerdicts": []
+ "weekVerdicts": [
+  {
+   "week": "2026-W49",
+   "verdict": "Missed",
+   "status": "in_progress",
+   "streak": null
+  }
+ ]
 }

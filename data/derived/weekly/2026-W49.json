@@ -25,5 +25,46 @@
    "k": 0,
    "n": 0
   }
+ },
+ "done": {
+  "verdict": "Missed",
+  "status": "in_progress",
+  "focus": [
+   "calculation.candidate-moves",
+   "middlegame.conversion"
+  ],
+  "criteria": {
+   "games": {
+    "value": 0,
+    "target": 2,
+    "met": false,
+    "planned": 3
+   },
+   "trainingDays": {
+    "value": 0,
+    "target": 5,
+    "met": false,
+    "selfReported": 0
+   },
+   "focusPuzzles": {
+    "value": 0,
+    "target": 60,
+    "met": false,
+    "themes": "all"
+   },
+   "checkin": {
+    "closed": true,
+    "answered": 2,
+    "skipped": 33,
+    "met": false
+   },
+   "gameReviews": {
+    "tracked": false,
+    "note": "waits for issue #7 (reviewedGames)"
+   }
+  },
+  "energy": 4,
+  "note": "Начало на оптимизме. Понял, что за много лет забыл – какая вообще стратегия у черных и белых. Играл блицы в основном по инерции, \"вторым\" номером, без особого представления что именно я хочу сделать",
+  "streak": null
  }
 }
