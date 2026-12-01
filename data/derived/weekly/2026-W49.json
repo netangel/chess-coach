@@ -2,17 +2,93 @@
  "week": "2026-W49",
  "games": {},
  "puzzles": {
-  "n": 0,
+  "n": 7,
   "winRate": {
-   "value": null,
-   "k": 0,
-   "n": 0
+   "value": 0.143,
+   "k": 1,
+   "n": 7
   },
   "avgPuzzleRating": {
-   "value": null,
-   "n": 0
+   "value": 1622.0,
+   "n": 7
   },
-  "themes": {}
+  "themes": {
+   "endgame": {
+    "value": 0.2,
+    "k": 1,
+    "n": 5
+   },
+   "crushing": {
+    "value": 0.25,
+    "k": 1,
+    "n": 4
+   },
+   "long": {
+    "value": 0.25,
+    "k": 1,
+    "n": 4
+   },
+   "short": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2
+   },
+   "advantage": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2
+   },
+   "defensiveMove": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2
+   },
+   "middlegame": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2
+   },
+   "pin": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   },
+   "master": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   },
+   "rookEndgame": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   },
+   "zugzwang": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   },
+   "quietMove": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   },
+   "pawnEndgame": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   },
+   "exposedKing": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "skewer": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   }
+  }
  },
  "reviews": {
   "successRate": {
@@ -41,13 +117,13 @@
     "planned": 3
    },
    "trainingDays": {
-    "value": 0,
+    "value": 1,
     "target": 5,
     "met": false,
     "selfReported": 0
    },
    "focusPuzzles": {
-    "value": 0,
+    "value": 7,
     "target": 60,
     "met": false,
     "themes": "all"
