@@ -2,66 +2,66 @@
  "week": "2026-W49",
  "games": {},
  "puzzles": {
-  "n": 7,
+  "n": 12,
   "winRate": {
-   "value": 0.143,
-   "k": 1,
-   "n": 7
+   "value": 0.25,
+   "k": 3,
+   "n": 12
   },
   "avgPuzzleRating": {
-   "value": 1622.0,
-   "n": 7
+   "value": 1615.0,
+   "n": 12
   },
   "themes": {
    "endgame": {
-    "value": 0.2,
-    "k": 1,
-    "n": 5
+    "value": 0.286,
+    "k": 2,
+    "n": 7
    },
    "crushing": {
-    "value": 0.25,
-    "k": 1,
-    "n": 4
+    "value": 0.5,
+    "k": 3,
+    "n": 6
    },
    "long": {
+    "value": 0.167,
+    "k": 1,
+    "n": 6
+   },
+   "short": {
     "value": 0.25,
     "k": 1,
     "n": 4
    },
-   "short": {
-    "value": 0.0,
-    "k": 0,
-    "n": 2
+   "master": {
+    "value": 0.5,
+    "k": 2,
+    "n": 4
+   },
+   "middlegame": {
+    "value": 0.25,
+    "k": 1,
+    "n": 4
    },
    "advantage": {
     "value": 0.0,
     "k": 0,
+    "n": 3
+   },
+   "pin": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2
+   },
+   "rookEndgame": {
+    "value": 0.5,
+    "k": 1,
     "n": 2
    },
    "defensiveMove": {
     "value": 0.0,
     "k": 0,
     "n": 2
-   },
-   "middlegame": {
-    "value": 0.0,
-    "k": 0,
-    "n": 2
-   },
-   "pin": {
-    "value": 0.0,
-    "k": 0,
-    "n": 1
-   },
-   "master": {
-    "value": 0.0,
-    "k": 0,
-    "n": 1
-   },
-   "rookEndgame": {
-    "value": 0.0,
-    "k": 0,
-    "n": 1
    },
    "zugzwang": {
     "value": 0.0,
@@ -84,6 +84,56 @@
     "n": 1
    },
    "skewer": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   },
+   "mateIn3": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   },
+   "backRankMate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   },
+   "deflection": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   },
+   "masterVsMaster": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "veryLong": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "kingsideAttack": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "clearance": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   },
+   "mateIn2": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   },
+   "sacrifice": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   },
+   "opening": {
     "value": 0.0,
     "k": 0,
     "n": 1
@@ -123,7 +173,7 @@
     "selfReported": 0
    },
    "focusPuzzles": {
-    "value": 7,
+    "value": 12,
     "target": 60,
     "met": false,
     "themes": "all"
