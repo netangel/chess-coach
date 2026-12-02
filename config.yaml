@@ -2,6 +2,7 @@
 lichess:
   username: netangel
   review_study_id: ubCwtsu5       # private review study, created by `study --init` (2026-11-27)
+  self_analysis_study_id: IElg3khy  # «Мои разборы», the player's own game analysis (issue #7)
 training:
   main_perf: rapid            # rapid 15+10 (decided 2026-11-26)
   tracked_perfs: [rapid, classical, blitz, correspondence]
@@ -32,6 +33,7 @@ review:
   perfs: [rapid, classical]        # drill only real-time games, not the legacy correspondence
   since: 2026-11-23                # recent games only (decided 2026-12-02); fixed, not rolling,
                                    # so a position stays until Leitner is done with it
+  hold_unreviewed_days: 3          # a game's positions wait for its «Вывод:» (≤ 3 days)
 coach:
   language: ru                     # plans and journal are written in Russian
   start_week: 2026-W49             # first coached week; week verdicts are computed from here

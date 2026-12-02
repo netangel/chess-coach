@@ -12,7 +12,7 @@ from collections.abc import Iterable
 from datetime import UTC, date, datetime, timedelta
 from pathlib import Path
 
-from . import week
+from . import selfanalysis, week
 from .analyze import ANALYSIS_DIR
 from .config import Config
 from .fetch import GAMES_PATH, PUZZLES_PATH, RATINGS_PATH, SNAPSHOTS, iter_ndjson
@@ -223,6 +223,31 @@ def review_metrics(reviews: list[dict], retries: list[tuple[dict, bool]] | None 
     }
 
 
+def self_analysis_metrics(records: list[dict], games: list[dict]) -> dict:
+    """Self-analysis (issue #7) of the counted games `games` (main perf, one week or window).
+
+    `reviewedGames`: games with ≥ 1 mark and a «Вывод:». `criticalMomentsFoundShare`: the
+    engine's critical moments the player marked (n = moments, analysed games only).
+    `unconfirmedMarkShare`: marks with no engine error nearby (information, not a target).
+    """
+    ids = {g["id"] for g in games}
+    mine = [r for r in records if r["gameId"] in ids]
+    analysed = [r for r in mine if r.get("engine")]
+    critical = sum(r["engine"]["critical"] for r in analysed)
+    found = sum(r["engine"]["found"] for r in analysed)
+    missed = [m for r in analysed for m in r["engine"]["missed"]]
+    marks = sum(len(r["marks"]) for r in analysed)
+    unconfirmed = sum(len(r["engine"]["unconfirmedMarks"]) for r in analysed)
+    return {
+        "games": len(ids),
+        "reviewedGames": sum(r["reviewed"] for r in mine),
+        "criticalMomentsFoundShare": rate(found, critical),
+        "missedTactical": sum(m["tactical"] for m in missed),
+        "missedOther": sum(not m["tactical"] for m in missed),
+        "unconfirmedMarkShare": rate(unconfirmed, marks),
+    }
+
+
 # -- windows & orchestration ------------------------------------------------------
 
 
@@ -250,6 +275,7 @@ def build(
     raw_games: Iterable[dict] = (),
     plans: dict[str, dict] | None = None,
     week_log: Iterable[dict] = (),
+    self_analysis: list[dict] = (),
 ) -> tuple[dict, dict[str, dict]]:
     reviews = latest_reviews(reviews)  # re-closed check-ins: latest row per position wins
     perfs = sorted(
@@ -285,8 +311,9 @@ def build(
     by_week_retries: dict[str, list[tuple[dict, bool]]] = defaultdict(list)
     for r, ok in week.retry_attempts(reviews):
         by_week_retries[r.get("week") or week_of(r["at"])].append((r, ok))
+    counted = week.counted_games(raw_games, cfg)
     by_week_counted: dict[str, list[dict]] = defaultdict(list)
-    for g in week.counted_games(raw_games, cfg):
+    for g in counted:
         by_week_counted[week_of(g["createdAt"])].append(g)
 
     # coached weeks get a verdict even without any activity (a missed week must show up)
@@ -309,6 +336,7 @@ def build(
             },
             "puzzles": puzzle_metrics(by_week_puzzles.get(wk, [])),
             "reviews": review_metrics(by_week_reviews.get(wk, []), by_week_retries.get(wk, [])),
+            "selfAnalysis": self_analysis_metrics(self_analysis, by_week_counted.get(wk, [])),
         }
     done = {
         wk: week.week_done(
@@ -357,6 +385,12 @@ def build(
         "ratings": rating_series(ratings),
         "storm": storm,
         "reviews": review_metrics(reviews),
+        "selfAnalysis": {
+            name: self_analysis_metrics(
+                self_analysis, [g for g in counted if _in_window(g["createdAt"], s, e)]
+            )
+            for name, (s, e) in win.items()
+        },
         "weeklySeries": series,
         "weekVerdicts": [
             {"week": wk, "verdict": d["verdict"], "status": d["status"], "streak": d["streak"]}
@@ -389,6 +423,7 @@ def run(cfg: Config, today: date | None = None) -> dict[str, int]:
         raw_games=iter_ndjson(GAMES_PATH),
         plans=week.load_plans(),
         week_log=iter_ndjson(WEEKS_PATH),
+        self_analysis=selfanalysis.build_records(cfg),
     )
     written = int(_write_json_if_changed(METRICS_PATH, metrics))
     for wk, w in weekly.items():

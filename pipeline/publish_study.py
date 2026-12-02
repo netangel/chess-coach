@@ -18,6 +18,7 @@ from datetime import UTC, date, datetime, timedelta
 import chess
 import chess.pgn
 
+from . import selfanalysis
 from .config import ROOT, Config
 from .lichess_client import LichessClient
 from .mistakes import MISTAKES_PATH, load_mistakes
@@ -51,10 +52,26 @@ def in_scope(m: Mistake, cfg: Config) -> bool:
     return True
 
 
-def select_week(mistakes: dict[str, Mistake], cfg: Config, today: date) -> list[Mistake]:
+def select_week(
+    mistakes: dict[str, Mistake],
+    cfg: Config,
+    today: date,
+    reviewed: set[str] | None = None,
+) -> list[Mistake]:
+    """`reviewed`: self-analysed game ids; None = don't hold any game back."""
     limit = min(cfg.review.max_due_per_day * WEEK_DAYS, cfg.review.max_chapters)
     horizon = today + timedelta(days=WEEK_DAYS - 1)
-    items = [(m.id, m.review, m.winDrop) for m in mistakes.values() if in_scope(m, cfg)]
+    hold = cfg.review.hold_unreviewed_days
+    items = [
+        (m.id, m.review, m.winDrop)
+        for m in mistakes.values()
+        if in_scope(m, cfg)
+        and (
+            reviewed is None
+            or hold is None
+            or selfanalysis.released(m.gameCreatedAt, m.gameId, reviewed, today, hold)
+        )
+    ]
     return [mistakes[i] for i in select_due(items, horizon, limit)]
 
 
@@ -157,9 +174,13 @@ def publish(
     dry_run: bool = False,
     force: bool = False,
     mistakes_path=MISTAKES_PATH,
+    self_dir=selfanalysis.SELF_DIR,
 ) -> dict:
     mistakes = load_mistakes(mistakes_path)
-    selected = select_week(mistakes, cfg, today)
+    reviewed = None
+    if cfg.lichess.self_analysis_study_id:
+        reviewed = selfanalysis.reviewed_game_ids(self_dir, cfg.lichess.username)
+    selected = select_week(mistakes, cfg, today, reviewed)
     chapters_pgn = build_pgns(selected)
     if dry_run:
         for m, name, pgn in chapters_pgn:
