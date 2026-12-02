@@ -15,9 +15,9 @@ from datetime import UTC, date, datetime, timedelta
 
 from .config import Config
 from .fetch import PUZZLES_PATH, iter_ndjson
-from .metrics import DERIVED, game_metrics, load_analyses, puzzle_metrics, to_date
+from .metrics import DERIVED, game_metrics, load_analyses, puzzle_metrics
 from .mistakes import MISTAKES_PATH
-from .state import iso_week
+from .state import iso_week, to_date
 from .taxonomy import load_taxonomy
 
 DIAGNOSIS_PATH = DERIVED / "diagnosis.json"

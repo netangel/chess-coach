@@ -13,12 +13,13 @@ from __future__ import annotations
 
 from collections import defaultdict
 from collections.abc import Iterable
-from datetime import UTC, date, datetime, timedelta
+from datetime import date, timedelta
 from pathlib import Path
 
 from .analyze import player_color
 from .config import ROOT, Config
 from .frontmatter import split_front_matter
+from .state import iso_week, to_date, week_start
 from .taxonomy import load_taxonomy
 
 PLAN_DIR = ROOT / "plan"
@@ -26,25 +27,11 @@ UNFINISHED = {"created", "started", "aborted", "noStart"}
 DONE, PARTIAL, MISSED = "Done", "Partial", "Missed"
 
 
-def _date(ms: int) -> date:
-    return datetime.fromtimestamp(ms / 1000, UTC).date()
-
-
-def _week(d: date) -> str:
-    y, w, _ = d.isocalendar()
-    return f"{y}-W{w:02d}"
-
-
-def week_start(week: str) -> date:
-    year, w = week.split("-W")
-    return date.fromisocalendar(int(year), int(w), 1)
-
-
 def weeks_between(first: str, last: str) -> list[str]:
     """ISO weeks from `first` to `last`, inclusive."""
     out, d, end = [], week_start(first), week_start(last)
     while d <= end:
-        out.append(_week(d))
+        out.append(iso_week(d))
         d += timedelta(days=7)
     return out
 
@@ -105,9 +92,15 @@ def reported_days(log: dict) -> set[date]:
     A check-in closed early (issue #14 for 2026-W49 was closed the day it was opened) could
     tick days that hadn't happened yet; those don't count.
     """
-    closed_on = _date(log["at"]) if log.get("at") else None
+    closed_on = to_date(log["at"]) if log.get("at") else None
     days = {date.fromisoformat(d) for d in log.get("trainingDays", [])}
     return {d for d in days if closed_on is None or d <= closed_on}
+
+
+def latest_logs(rows: Iterable[dict]) -> dict[str, dict]:
+    """{week: its latest weeks.jsonl row}. A check-in may be re-closed after edits, and only the
+    latest close counts (an unticked day must stop counting)."""
+    return {r["week"]: r for r in sorted(rows, key=lambda r: r["at"])}
 
 
 def retry_attempts(reviews: Iterable[dict]) -> list[tuple[dict, bool]]:
@@ -157,7 +150,9 @@ def week_done(
     monday = week_start(week)
     in_week = {(monday + timedelta(days=i)).isoformat() for i in range(7)}
     reported = {d for d in reported_days(log or {}) if d.isoformat() in in_week}
-    days = {_date(g["createdAt"]) for g in games} | {_date(p["date"]) for p in puzzles} | reported
+    days = (
+        {to_date(g["createdAt"]) for g in games} | {to_date(p["date"]) for p in puzzles} | reported
+    )
     themes = focus_themes(focus) if focus else None
     answered = [r for r in reviews if r.get("result") in ("correct", "wrong")]
     skipped = [r for r in reviews if r.get("result") == "skipped"]

@@ -62,8 +62,19 @@ def now_ms() -> int:
     return int(datetime.now(UTC).timestamp() * 1000)
 
 
+def to_date(ms: int) -> date:
+    """UTC date of a Lichess millisecond timestamp."""
+    return datetime.fromtimestamp(ms / 1000, UTC).date()
+
+
 def iso_week(d: date | None = None) -> str:
     """ISO week id like 2026-W48."""
     d = d or datetime.now(UTC).date()
     year, week, _ = d.isocalendar()
     return f"{year}-W{week:02d}"
+
+
+def week_start(week: str) -> date:
+    """Monday of an ISO week id."""
+    year, w = week.split("-W")
+    return date.fromisocalendar(int(year), int(w), 1)

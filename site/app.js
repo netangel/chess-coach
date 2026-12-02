@@ -19,6 +19,11 @@ const SKILL_RU = {
   "calculation.defensive-resources": "Защитные ресурсы",
   "calculation.candidate-moves": "Проверка ходов-кандидатов",
   "calculation.visualization": "Счёт вариантов",
+  "strategy.pawn-structure": "Пешечная структура",
+  "strategy.piece-activity": "Активность фигур",
+  "strategy.weak-squares": "Слабые поля",
+  "strategy.open-files": "Открытые линии",
+  "strategy.prophylaxis": "Профилактика",
   "middlegame.conversion": "Реализация преимущества",
   "middlegame.defence": "Защита",
   "middlegame.attack-on-king": "Атака на короля",
@@ -243,7 +248,7 @@ function renderDiagnosis(d) {
       <div class="head"><span class="skill">${esc(skillName(w.skill))}</span>
         <span>${focus.has(w.skill) ? `<span class="badge focus">в фокусе</span> ` : ""}<span class="badge">${esc(CONF_RU[w.confidence] || w.confidence)}</span></span></div>
       <div class="bar"><span style="width:${Math.round(w.score * 100)}%"></span></div>
-      <details><summary class="small">почему${w.url ? "" : ""}</summary><ul>${w.evidence.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></details>
+      <details><summary class="small">почему</summary><ul>${w.evidence.map((e) => `<li>${esc(e)}</li>`).join("")}</ul></details>
       ${w.url ? `<a class="small" href="${esc(safeUrl(w.url))}" target="_blank" rel="noopener">тренировать на Lichess →</a>` : ""}
     </li>`).join("");
   $("diagnosis-body").innerHTML = `

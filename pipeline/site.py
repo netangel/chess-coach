@@ -19,15 +19,15 @@ from .diagnose import DIAGNOSIS_PATH
 from .fetch import GAMES_PATH, PUZZLES_PATH, iter_ndjson
 from .focus import FOCUS_PATH
 from .frontmatter import split_front_matter
-from .metrics import METRICS_PATH, REVIEWS_PATH, WEEKLY_DIR, WEEKS_PATH, to_date
+from .metrics import METRICS_PATH, REVIEWS_PATH, WEEKLY_DIR, WEEKS_PATH
 from .mistakes import MISTAKES_PATH, load_mistakes
+from .plan import PLAN_PATH
 from .publish_study import study_url
 from .review import latest_reviews
-from .state import State, iso_week
+from .state import State, iso_week, to_date
 
 SITE = ROOT / "site"
 DIST = ROOT / "dist"
-PLAN_PATH = ROOT / "plan" / "current.md"
 JOURNAL_DIR = ROOT / "journal"
 STREAK_LOOKBACK = 120
 
@@ -59,7 +59,7 @@ def activity(cfg: Config, today: date) -> dict:
     for g in games:
         if iso_week(to_date(g["createdAt"])) == week:
             games_week[g["perf"]] = games_week.get(g["perf"], 0) + 1
-    for row in iter_ndjson(WEEKS_PATH):
+    for row in week_.latest_logs(iter_ndjson(WEEKS_PATH)).values():
         days |= week_.reported_days(row)
     puzzles_week = puzzle_wins = 0
     for p in iter_ndjson(PUZZLES_PATH):
