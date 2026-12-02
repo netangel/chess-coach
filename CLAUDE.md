@@ -12,7 +12,9 @@ all training happens. Read `DESIGN.md` for the architecture. This file has the r
 - Run everything with `uv run python -m pipeline <cmd>`; tests with `uv run pytest`, lint with
   `uv run ruff check . && uv run ruff format --check .`.
 - Timestamps are UTC milliseconds (as Lichess). Week ids are ISO: `2026-W48`.
-- `data/raw/` is append-only and never edited by hand. `data/derived/` must be reproducible from
+- `data/raw/` is append-only and never edited by hand. One exception: `data/raw/self_analysis/`
+  holds the self-analysis study as exported, and a chapter the player edited overwrites that
+  game's file (DESIGN.md §7.6). `data/derived/` must be reproducible from
   `data/raw/` + `data/analysis/` + the state files (`data/mistakes.jsonl`, `data/reviews.jsonl`,
   `data/weeks.jsonl`) + `plan/` (each week's `focus`, `done_when`, `measures`). Don't hand-edit
   derived files; fix the code instead.

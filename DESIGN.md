@@ -104,6 +104,7 @@ chess-coach/
 │   ├── metrics.py               aggregates (weekly + rolling)
 │   ├── diagnose.py              rule-based weakness scoring
 │   ├── publish_study.py         due positions → Lichess Study
+│   ├── selfanalysis.py          the player's own game analysis (study export, §7.6)
 │   ├── taxonomy.py              loads taxonomy.yaml
 │   └── models.py                pydantic schemas
 ├── taxonomy.yaml                shared skill taxonomy (§9)
@@ -113,6 +114,7 @@ chess-coach/
 │   │   ├── games.ndjson         append-only, as returned by Lichess
 │   │   ├── puzzles.ndjson       append-only puzzle activity
 │   │   ├── ratings.json         latest rating-history snapshot
+│   │   ├── self_analysis/{gameId}.pgn  self-analysis chapter as exported (overwritten on edit, §7.6)
 │   │   └── snapshots/           weekly puzzle-dashboard + storm snapshots (YYYY-Www.json)
 │   ├── analysis/{gameId}.json   per-game engine analysis (cache; never recomputed unless engine config changes)
 │   ├── mistakes.jsonl           one critical position per line, with review state
@@ -120,6 +122,7 @@ chess-coach/
 │   └── derived/
 │       ├── metrics.json         dashboard input
 │       ├── weekly/YYYY-Www.json weekly aggregates
+│       ├── self_analysis.json   per-game self-analysis vs the engine (§7.6)
 │       └── diagnosis.json       ranked weaknesses with evidence
 ├── plan/
 │   ├── current.md               this week's prescription (Claude-written)
@@ -288,6 +291,7 @@ Leitner box doesn't move.
 - Nightly: select due positions (≤ `max_due_per_day` × days until next run, ordered by `winDrop`), rebuild the review study: delete old chapters, import due positions as PGN chapters (`[FEN]`/`[SetUp]` headers, orientation = player colour, comment with game link and "find the best move"; solution as a variation hidden behind a comment or as a gamebook-style move).
 - *As built:* the study holds positions due within the next 7 days (≤ `max_due_per_day` × 7), drawn only from games in the **review scope** (`review.perfs`, `review.since`; decided 2026-12-02: rapid + classical since 2026-11-23, so the legacy correspondence positions stay in `mistakes.jsonl` for the diagnosis but are not drilled). `since` is a fixed day, not a rolling window, so a position stays until Leitner is done with it. One chapter per position, imported one call per chapter so name and orientation are exact. Updates are incremental (kept positions keep their chapter ID, so links in the open check-in issue stay valid). The study is created by `study --init` (private; `shareable` must not be `nobody`, or even the owner cannot export it, and export is how chapter IDs are listed).
 - *Chapters hold no solution* (issue #13): Lichess shows a gamebook's full move list to the study owner, so a chapter is the bare position in **normal analysis** mode with a comment (side to move, the game move as "not the answer", the game link). The answer (best move in bold, the engine line, the game move and its win% drop) is collapsed under each position in the check-in issue. The player solves fully in the head, then checks with the engine or the answer; an answer seen first counts as «ошибся». `state.study.format` records the chapter format; a new format rebuilds every chapter once on the next publish.
+- *Hold-back for self-analysis* (§7.6): with `lichess.self_analysis_study_id` set, a game's positions wait until the game has a «Вывод:» in the self-analysis study, at most `review.hold_unreviewed_days` (3) days.
 - *Mid-week study changes:* `checkin refresh --body-file <current body>` re-renders an open check-in from the current study and keeps every tick (positions, energy, days, the note). Positions dropped from the study stay listed only if already answered, so closing the issue still records them. Editing the issue is a manual step (`gh issue edit N --body-file …`).
 - **Result feedback** (Lichess does not expose study practice results):
   v1 = weekly check-in **GitHub Issue** opened by `weekly.yml`, listing the week's positions as checkboxes ("solved" ticked = correct). On issue close, a workflow parses it into `reviews.jsonl`; correct → box+1, wrong → box 0. Unanswered = treated as not attempted (stay in box, re-due).
@@ -315,6 +319,35 @@ Implemented rules (v1, each → score in [0,1], combined per skill by noisy-OR `
 - Basis: non-correspondence games of the last 365 days if ≥ 5, else all analysed games; legacy correspondence games cap confidence at low.
 
 ---
+
+### 7.6 Self-analysis (`selfanalysis.py`, issue #7)
+Botvinnik: the player's own written analysis comes before the engine. It lives in a second
+private study, «Мои разборы» (`lichess.self_analysis_study_id`).
+- *Player:* after a game, add it to the study as a chapter (from the game URL), keep the engine
+  off, mark the critical moments of **own** moves with `?`, `??`, `?!` or `!?` plus a short
+  comment, write a closing comment «Вывод: …», then check with the engine.
+- *Sync* (`sync --only self`, part of `all`): export the study with comments; match each chapter
+  to a synced game by `GameId` (fallback `Site`); write it as exported to
+  `data/raw/self_analysis/{gameId}.pgn`. **Exception to append-only:** the player edits
+  annotations, so a changed chapter overwrites that game's file (decided 2026-12-02). Chapters
+  without a synced game are logged and skipped; with several chapters per game, the last counts.
+- *Parse:* main line only (side lines are the player's suggestions), own moves only (the player
+  also marks the opponent's errors), NAGs `?` `??` `?!` `!?`; the conclusion is the text after
+  «Вывод:» in any comment (may span lines). Comments Lichess writes for an analysed game
+  ("Inaccuracy. … was best.") are not the player's and are skipped.
+- *Compare* with `data/analysis/`: a critical moment (same rule as `mistakes.jsonl`) is
+  **found** if the player marked an own move within one own move (±2 plies) of it; a mark is
+  **unconfirmed** if no engine inaccuracy-or-worse (or missed win) is that close. Missed
+  moments are split tactical (`tactics.*` tag) vs other. Unconfirmed marks are information only:
+  in a lost position win% barely moves, so sensible marks rarely show as engine errors.
+- *Records* → `data/derived/self_analysis.json` (one per self-analysed game: marks, conclusion,
+  `reviewed`, engine comparison). A game is **reviewed** with ≥ 1 mark and a «Вывод:».
+- *Metrics* (`selfAnalysis` in `weekly/*.json` and per window in `metrics.json`, over the week's
+  counted main-perf games): `games`, `reviewedGames`, `criticalMomentsFoundShare` (n = critical
+  moments), `missedTactical` / `missedOther`, `unconfirmedMarkShare` (n = marks).
+- *Review study hold-back* (§7.3): a game's positions enter the review study only once the game
+  is reviewed, or `review.hold_unreviewed_days` (3) after it was played; otherwise the study
+  would show where the errors were before the player looked.
 
 ## 8. Coaching loop (Claude)
 

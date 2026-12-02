@@ -18,6 +18,7 @@ Perf = Literal["ultraBullet", "bullet", "blitz", "rapid", "classical", "correspo
 class LichessCfg(BaseModel):
     username: str
     review_study_id: str | None = None
+    self_analysis_study_id: str | None = None  # the player's own game analysis (issue #7)
 
 
 class BudgetCfg(BaseModel):
@@ -57,6 +58,9 @@ class ReviewCfg(BaseModel):
     # scope stay in mistakes.jsonl for the diagnosis, they are just not drilled
     perfs: list[Perf] | None = None
     since: date | None = None  # games played on or after this day (UTC)
+    # a game's positions wait for its self-analysis («Вывод:»), at most this many days
+    # (None = no waiting); only applies when lichess.self_analysis_study_id is set
+    hold_unreviewed_days: int | None = 3
 
 
 class CoachCfg(BaseModel):

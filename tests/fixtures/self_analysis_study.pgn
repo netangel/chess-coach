@@ -1,0 +1,72 @@
+[Event "rated rapid game"]
+[Site "https://lichess.org/game/dPNmKRLR"]
+[Date "2026.11.28"]
+[Round "-"]
+[White "netangel"]
+[Black "Timka1-gros"]
+[Result "0-1"]
+[WhiteElo "1174"]
+[BlackElo "1230"]
+[TimeControl "600+5"]
+[Termination "Time forfeit"]
+[GameId "dPNmKRLR"]
+[Variant "Standard"]
+[ECO "B20"]
+[Opening "Sicilian Defense"]
+[StudyName "Мои разборы"]
+[ChapterName "blitz 10+5, 28.11.2026"]
+[ChapterURL "https://lichess.org/study/IElg3khy/1GCcvFgx"]
+[Annotator "https://lichess.org/@/netangel"]
+[Orientation "white"]
+
+1. e4 c5 2. d3 e6 3. Nf3 a6 4. d4 d5 5. e5 cxd4 6. Nxd4 Nd7 7. f4 Bc5 8. c3 Ne7 9. Bd3 Nf5 10. Be3 Nxe3 11. Qe2 Bxd4 12. cxd4 Nf5 13. O-O O-O 14. Nd2 Nxd4 15. Qf2 Qb6 16. Bxh7+ Kxh7 17. Qh4+ Kg8 18. Kh1 Nf5 19. Qg4 Ne3 20. Qf3 Nxf1 21. Rxf1 Qxb2 22. f5 Nxe5 0-1
+
+
+[Event "rated rapid game"]
+[Site "https://lichess.org/game/le6QbAHJ"]
+[Date "2026.12.01"]
+[Round "-"]
+[White "fvvvv"]
+[Black "netangel"]
+[Result "0-1"]
+[WhiteElo "1066"]
+[BlackElo "1045"]
+[TimeControl "900+10"]
+[Termination "Normal"]
+[GameId "le6QbAHJ"]
+[Variant "Standard"]
+[ECO "C41"]
+[Opening "Philidor Defense"]
+[StudyName "Мои разборы"]
+[ChapterName "fvvvv (1066?) - netangel (1045?)"]
+[ChapterURL "https://lichess.org/study/IElg3khy/YjiUAww6"]
+[Annotator "https://lichess.org/@/netangel"]
+[Orientation "black"]
+
+1. e4 e5 2. Nf3 d6 3. Bc4 Nf6?! { Unclear idea } 4. Ng5 Nxe4?? { вообще нет причины для такого хода. лучше } (4... Be6) 5. Nxf7 Qe7? { бессмысленный ход } 6. Nxh8 Qf6?! { еще один бессмысленный ход. лучше } (6... Nf6) 7. Qh5+ g6 8. Bf7+ Qxf7?! { можно было уйти Kd8? } 9. Nxf7 Kxf7 10. Qxh7+ Bg7 11. d3 Nf6 12. Qh4 Nc6 13. Bh6 Bf5 14. Bxg7? Kxg7 15. Rf1 Rh8 16. Qg5 Nd4?! { лучше Rh5? } 17. Nc3 Nxc2+ 18. Kd2 Nxa1 19. Rxa1 d5?! { почему опять не Rh5? } 20. Nb5 Rh5 21. Qe3 d4? 22. Qxe5 c5 23. Nc7 Bd7? { Почему не Bxd3 } 24. Qe7+ Kh6 25. Qf8+?? Kg5 26. Qxf6+?? Kh6?? { надо было Kxf6!!! } 27. Ne6 Rf5 28. Qe7 Rxf2+ 29. Kc1? Rf1+ 30. Kc2 Ba4+ 31. b3 Rf2+ 32. Kb1? Rf1+ 33. Kb2 Rf2+ 34. Ka3 Bb5 35. Qg5+ Kh7 36. Nf8+?? { противник упустил Qh4# и я бы терял ладью } 36... Rxf8 37. Re1 Bxd3 38. Re6 a5 39. Qxg6+?? Bxg6 40. Ka4 Be8+ 41. Kxa5 Bf7 42. Re5 Ra8+ 43. Kb6 Re8 44. Rxc5 Re7 45. a4 d3 46. g4 d2 47. Rc7 Rxc7 48. Kxc7 d1=Q 49. a5 Qd5 50. h4 Qxa5+ 51. Kxb7 Bd5+ 52. Kb8 Qa8+ 53. Kc7 Qc6+ 54. Kd8 Kg7 55. g5 Qa8+ 56. Ke7 Qb7+ 57. Kd6 Qc6+ 58. Ke5 Bf3 59. Kf5 Qe4# { Вывод: глупые ошибки в начале партии, потеря ферзя, хотя и с разменом на слона и коня.
+во второй половине стало спокойнее (меньше фигур) и противник много ошибался } 0-1
+
+
+[Event "Casual game"]
+[Site "https://lichess.org/game/zzzzzzzz"]
+[White "netangel"]
+[Black "someone"]
+[Result "*"]
+[GameId "zzzzzzzz"]
+[StudyName "Мои разборы"]
+[ChapterName "no such game"]
+[ChapterURL "https://lichess.org/study/IElg3khy/NoGame01"]
+
+1. e4? { not synced } *
+
+
+
+[Event "rated rapid game"]
+[Site "https://lichess.org/game/enginexx"]
+[White "netangel"]
+[Black "rival"]
+[Result "1-0"]
+[GameId "enginexx"]
+[ChapterURL "https://lichess.org/study/IElg3khy/Engine01"]
+
+1. e4 e5 2. Nf3?! { (0.30 → -0.20) Inaccuracy. Nc3 was best. } 2... Nc6 3. Bc4? { сам: слон висит } 3... Nf6 { Вывод: следить за слоном } 1-0

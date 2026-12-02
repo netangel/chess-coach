@@ -19,13 +19,14 @@ from . import (
     mistakes,
     plan,
     publish_study,
+    selfanalysis,
     site,
 )
 from .config import load_config, load_token
 from .lichess_client import LichessClient
 from .state import load_state, now_ms, save_state
 
-SOURCES = ("games", "puzzles", "ratings", "token")
+SOURCES = ("games", "self", "puzzles", "ratings", "token")
 
 
 def cmd_sync(only: list[str]) -> int:
@@ -38,6 +39,8 @@ def cmd_sync(only: list[str]) -> int:
                     res = fetch.sync_games(client, cfg, state)
                 elif source == "puzzles":
                     res = fetch.sync_puzzles(client, state)
+                elif source == "self":
+                    res = selfanalysis.sync(client, cfg)
                 elif source == "token":
                     res = fetch.sync_token(client, state)
                 else:
@@ -73,6 +76,8 @@ def cmd_mistakes() -> int:
 
 def cmd_metrics() -> int:
     cfg = load_config()
+    stats = selfanalysis.run(cfg)  # → data/derived/self_analysis.json
+    print("self-analysis:", ", ".join(f"{k} {v}" for k, v in sorted(stats.items())))
     stats = metrics.run(cfg)
     print("metrics:", ", ".join(f"{k} {v}" for k, v in sorted(stats.items())))
     stats = focus.run(cfg)  # focus measures of plan/current.md → data/derived/focus.json
