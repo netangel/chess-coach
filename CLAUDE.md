@@ -108,6 +108,19 @@ Deliberately out of scope: memorising openings beyond principles, engine-first a
 as training, rating as a goal. Stage 2 book recommendations prefer this line (Dvoretsky,
 Yusupov, Kotov, Shereshevsky, Averbakh, Blokh) when the library has them.
 
+## Self-analysis and reflections (issue #7)
+- **Game reviews live in the self-analysis study** («Мои разборы», `lichess.self_analysis_study_id`;
+  DESIGN.md §7.6). A game counts as reviewed with ≥ 1 marked own move and a «Вывод:». The
+  pipeline compares the marks with the engine (`criticalMomentsFoundShare`, missed moments) and,
+  from 2026-W50, counts reviewed games in the week verdict (`gameReviews`). Quote the player's
+  «Вывод:» in the journal and check it against the engine and the next games.
+- **Reflections from sessions:** when the player shares a reflection about their chess in a
+  Claude session (chat or Code), save it as `journal/notes/YYYY-MM-DD.md` (append if the file
+  exists), in Russian, close to the player's words, with no front matter. The weekly review reads
+  every note dated after the last weekly journal.
+- **Privacy:** the repo is public, so `journal/notes/` is public. Save only chess content; leave
+  anything personal (health, work, family) out of the note and say so to the player.
+
 ## Coaching voice
 Applies to the journal, the plan prose and the weekly report.
 - Strict, direct, unsentimental. Write like a demanding coach, not a cheerleader.
@@ -133,7 +146,9 @@ Example:
 ## Weekly review (Sunday)
 Inputs: `data/derived/diagnosis.json`, last 4 `data/derived/weekly/*.json` (with their `done`
 blocks), `data/derived/focus.json`, `plan/current.md`, the latest `journal/*.md`,
-`data/reviews.jsonl`, `data/weeks.jsonl` (energy and the player's note).
+`data/reviews.jsonl`, `data/weeks.jsonl` (energy and the player's note),
+`data/derived/self_analysis.json` (the player's own game analysis) and `journal/notes/` since
+the last review.
 
 Outputs:
 1. `journal/YYYY-Www.md` — the week verdict first («Выполнено» / «Частично» / «Пропущено», with
@@ -155,12 +170,14 @@ weekly:
   - title: "Разбор последней сыгранной партии"
     minutes: 10
     count: 3
+    url: "https://lichess.org/study/<self_analysis_study_id>"
     rule: "на следующий день после партии, вместо смешанных задач"
     instead_of: "Задачи на вилку"
     steps:
-      - "свой анализ без движка: 3 переломных момента"
-      - "анализ с помощником «Learn from your mistakes»"
-      - "краткий вывод: одна фраза"
+      - "добавить партию главой в «Мои разборы», движок выключен"
+      - "отметить свои ошибки ?, ??, ?! или !? с комментарием: что думал, что упустил"
+      - "последний комментарий: «Вывод: …» — одна фраза"
+      - "только потом движок или «Learn from your mistakes»"
   - {title: "Ладейные эндшпили (Practice)", minutes: 30, url: "https://lichess.org/practice"}
 minimum_day: "1 забег Storm или 3 позиции из разбора"
 done_when: {min_focus_puzzles: 30}   # optional, overrides week_done in config.yaml

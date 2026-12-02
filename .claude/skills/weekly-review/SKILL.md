@@ -36,6 +36,13 @@ files, discard them with `git restore data/` before committing. Use them only fo
 - `data/weeks.jsonl`, the row for this week: energy and the player's own note (quote it, don't
   copy anything personal into the journal)
 - `data/mistakes.jsonl`: this week's new critical positions (by `gameCreatedAt`), for 2–3 concrete examples with links
+- `data/derived/self_analysis.json`: the player's own analysis of each game from the «Мои разборы»
+  study (issue #7): own marks (`ply`, `san`, `nag`, `comment`), the «Вывод:» (`conclusion`),
+  `reviewed`, and `engine` (`critical`, `found`, `missed` with `tactical`, `unconfirmedMarks`).
+  Plus `selfAnalysis` in the weekly files (`reviewedGames`, `criticalMomentsFoundShare`, …) and
+  `done.criteria.gameReviews` (from 2026-W50; `unreviewed` = games without a self-analysis)
+- `journal/notes/*.md` dated after the newest weekly journal: the player's reflections between
+  reviews (saved from Claude sessions)
 
 ## 3. Write `journal/YYYY-Www.md` (the week just ended, in Russian)
 
@@ -45,8 +52,20 @@ Sections:
    with numbers. Don't mix languages in the journal: no English words except skill keys and URLs. Then games played vs planned, puzzles, review results. State adherence honestly.
 2. **Что изменилось:** the leading indicators against last week and the 4-week window. Show `n`
    for every number, and don't draw conclusions below n = 5 games / 30 puzzles per theme.
-3. **Примеры:** 2–3 critical moments from this week's games, with lichess links and the idea that was missed.
-4. **Решение:** apply the two decision tables in `CLAUDE.md` (Coaching policy → week definition
+3. **Самоанализ:** for each of this week's games: was it analysed («Мои разборы»), and if so
+   - quote the «Вывод:» verbatim and check it: against the engine (did the conclusion name the
+     real turning point?) and against the following games (did the stated lesson hold, or did
+     the same error come back?);
+   - «нашёл X из Y критических моментов» per game and for the week, with `n`; name the missed
+     ones by move and say whether they were tactical («10.Be3?? не отмечен — тактика, фигура под
+     боем»). Unconfirmed marks are not errors of the player: mention them only when they show a
+     pattern (e.g. every mark in a lost position);
+   - a game without a self-analysis is named as not reviewed («партия dPNmKRLR не разобрана»);
+     the coaching voice applies: a review without a written conclusion doesn't count.
+   If notes from `journal/notes/` relate to the week, use them here (chess content only).
+4. **Примеры:** 2–3 critical moments from this week's games, with lichess links and the idea that was missed.
+   Prefer moments the player missed in the self-analysis.
+5. **Решение:** apply the two decision tables in `CLAUDE.md` (Coaching policy → week definition
    of done, focus measures) the same way every week:
    - load: Missed twice in a row → cut about a third; Done three in a row → one item may be added;
    - each measure: cite baseline → current → target with `n` and the status; at `due` decide by
@@ -64,7 +83,9 @@ Sections:
    - include the review study (`lichess.review_study_id` → `https://lichess.org/study/<id>`)
      with the rule «решить в уме до конца, проверить движком или ответом в проверке разбора;
      ответ увиден заранее — «ошибся»» (the study holds no answers, issue #13)
-   - `weekly`: rapid 15+10 games (`count`, plus one concrete `rule`), and the weekend block
+   - `weekly`: rapid 15+10 games (`count`, plus one concrete `rule`), the game review of each
+     game in the self-analysis study (`lichess.self_analysis_study_id` →
+     `https://lichess.org/study/<id>`, steps as in the `CLAUDE.md` template), and the weekend block
    - `minimum_day`
    - `measures`: for a continuing focus, copy its measures with the same `since`; on «extend» or
      «change the method» move `evaluate` forward (2 weeks). A continuing focus without measures
