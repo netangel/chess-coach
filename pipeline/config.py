@@ -76,6 +76,10 @@ class WeekDoneCfg(BaseModel):
     min_focus_puzzles: int = 60
     missed_below_games: int = 2  # fewer games than this → Missed
     missed_below_training_days: int = 3  # fewer training days than this → Missed
+    # games with a self-analysis («Вывод:», issue #7); tracked from this ISO week on, and only
+    # when lichess.self_analysis_study_id is set
+    min_reviewed_games: int = 2
+    reviewed_games_from: str | None = None
 
 
 class DashboardCfg(BaseModel):

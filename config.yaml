@@ -43,5 +43,7 @@ week_done:                         # week definition of done (process), issue #5
   min_focus_puzzles: 60            # puzzles on the focus themes
   missed_below_games: 2            # Missed: fewer games than this …
   missed_below_training_days: 3    # … or fewer training days than this
+  min_reviewed_games: 2            # games with a self-analysis («Вывод:»), issue #7
+  reviewed_games_from: 2026-W50    # first week the game-review criterion counts
 dashboard:
   public: true

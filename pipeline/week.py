@@ -5,8 +5,9 @@ any outcome metric is mostly noise. Criteria and thresholds come from `week_done
 config.yaml. Everything here is a pure function of raw data, reviews, the check-in week log
 (data/weeks.jsonl) and the plan files.
 
-The per-game "reviewed" criterion is not tracked yet: it waits for the self-analysis study
-(issue #7), which will provide `reviewedGames`.
+Game reviews come from the self-analysis study (issue #7, selfanalysis.py): a game counts as
+reviewed with ≥ 1 mark and a «Вывод:». The criterion is tracked from
+`week_done.reviewed_games_from`; earlier weeks are judged without it.
 """
 
 from __future__ import annotations
@@ -139,11 +140,13 @@ def week_done(
     focus: list[str] | None,
     done_when: dict | None = None,
     log: dict | None = None,
+    self_analysis: Iterable[dict] = (),
 ) -> dict:
     """Process criteria and verdict for one week. Inputs are already limited to that week.
 
     `done_when` (from that week's plan) overrides the thresholds in config.yaml. `log` is the
     week's row from weeks.jsonl (closed check-in): self-reported training days, energy, note.
+    `self_analysis`: the self-analysis records (selfanalysis.build_records), any week.
     """
     overrides = {k: v for k, v in (done_when or {}).items() if v is not None}
     wd = cfg.week_done.model_copy(update=overrides)
@@ -175,7 +178,7 @@ def week_done(
         "trainingDays": days_c,
         "focusPuzzles": puzzles_c,
         "checkin": checkin_c,
-        "gameReviews": {"tracked": False, "note": "waits for issue #7 (reviewedGames)"},
+        "gameReviews": game_reviews(week, cfg, wd.min_reviewed_games, games, self_analysis),
     }
     if len(games) < wd.missed_below_games or len(days) < wd.missed_below_training_days:
         verdict = MISSED
@@ -194,6 +197,22 @@ def week_done(
         # explains the verdict, never changes it
         "energy": (log or {}).get("energy"),
         "note": (log or {}).get("note") or None,
+    }
+
+
+def game_reviews(
+    week: str, cfg: Config, target: int, games: list[dict], self_analysis: Iterable[dict]
+) -> dict:
+    """The week's counted games that have a self-analysis («Вывод:»), issue #7."""
+    start = cfg.week_done.reviewed_games_from
+    if not cfg.lichess.self_analysis_study_id or start is None or week < start:
+        return {"tracked": False, "from": start}
+    reviewed = {r["gameId"] for r in self_analysis if r.get("reviewed")}
+    ids = [g["id"] for g in games]
+    done = [i for i in ids if i in reviewed]
+    return criterion(len(done), target) | {
+        "games": len(ids),
+        "unreviewed": [i for i in ids if i not in reviewed],
     }
 
 

@@ -74,6 +74,21 @@ function analysisLine(a) {
   return `<p class="small">Анализ: ${esc(parts.join(" · "))}</p>`;
 }
 
+// Self-analysis of the game (issue #7): own marks + «Вывод:» in the «Мои разборы» study.
+function selfAnalysisLine(sa, studyUrl) {
+  if (!studyUrl) return "";
+  if (!sa) {
+    return `<p class="small">Самоанализ: <span class="result loss">нет</span> — <a href="${esc(safeUrl(studyUrl))}" target="_blank" rel="noopener">добавьте партию в «Мои разборы»</a>, отметьте свои ошибки и напишите «Вывод:».</p>`;
+  }
+  const link = sa.chapterUrl ? ` · <a href="${esc(safeUrl(sa.chapterUrl))}" target="_blank" rel="noopener">глава</a>` : "";
+  if (!sa.reviewed) {
+    const missing = sa.marks ? "нет «Вывода:»" : "нет отмеченных ходов";
+    return `<p class="small">Самоанализ: <span class="result loss">не закончен</span> (${esc(missing)})${link}</p>`;
+  }
+  const found = sa.critical != null ? ` · нашёл ${esc(sa.found)} из ${esc(sa.critical)} ${plural(sa.critical, "критического момента", "критических моментов", "критических моментов")}` : "";
+  return `<p class="small">Самоанализ: <span class="result win">есть</span>${found}${link}</p>`;
+}
+
 function renderLatest(d) {
   const g = d.latestGame;
   if (!g) { $("latest-body").innerHTML = `<p class="muted">Партий пока нет.</p>`; return; }
@@ -91,6 +106,7 @@ function renderLatest(d) {
     <p class="small muted">${esc(meta)}</p>
     ${why ? `<p class="small muted">${why}</p>` : ""}
     ${analysisLine(g.analysis)}
+    ${selfAnalysisLine(g.selfAnalysis, d.selfAnalysisStudy)}
     <p class="small"><a href="${esc(safeUrl(g.url))}" target="_blank" rel="noopener">Открыть партию на Lichess →</a></p>`;
 }
 
@@ -146,6 +162,7 @@ const CRIT_RU = {
   trainingDays: "дни с тренировкой",
   focusPuzzles: "задачи по фокусу",
   checkin: "проверка разбора закрыта",
+  gameReviews: "партии с самоанализом",
 };
 const METRIC_RU = {
   gamesWithBlunderShare: "доля партий с зевком",
@@ -165,7 +182,7 @@ const MEASURE_STATUS_RU = {
 const SHARE_METRICS = new Set(["gamesWithBlunderShare", "conversionRate", "timePressureErrorShare", "retrySuccessRate"]);
 
 function criterionChip(key, c) {
-  if (c.tracked === false) return `<span class="chip off">разбор партий — пока не учитывается</span>`;
+  if (c.tracked === false) return `<span class="chip off">самоанализ партий — ${c.from ? `учитывается с ${esc(c.from)}` : "пока не учитывается"}</span>`;
   const label = CRIT_RU[key] || key;
   const value = key === "checkin" ? (c.closed ? (c.skipped ? `${c.skipped} без ответа` : "да") : "нет") : `${c.value} / ${c.target}`;
   return `<span class="chip ${c.met ? "ok" : "miss"}">${c.met ? "✓" : "✗"} ${esc(label)}: ${esc(value)}</span>`;
@@ -233,6 +250,8 @@ function renderTrends(d) {
   charts.push(lineChart(`Рейтинг (${PERF_RU[main] || main})`, rating.map(([dt, r]) => [dt, r]), { note: rating.length ? "" : "Рейтинговых партий пока нет." }));
   charts.push(lineChart(`Зевки за партию (${PERF_RU[main] || main})`, series.map((s) => [s.week, s[`${main}.blundersPerGame`]]), { fmt: (v) => v.toFixed(1) }));
   charts.push(lineChart("Доля ошибок в цейтноте", series.map((s) => [s.week, s[`${main}.timePressureErrorShare`]]), { fmt: pct }));
+  charts.push(lineChart("Самоанализ: доля партий с «Выводом»", series.map((s) => [s.week, s["selfAnalysis.games"] ? s["selfAnalysis.reviewedGames"] / s["selfAnalysis.games"] : null]), { fmt: pct, note: "Партии рапида недели, разобранные в «Мои разборы»." }));
+  charts.push(lineChart("Самоанализ: найдено критических моментов", series.map((s) => [s.week, s["selfAnalysis.criticalMomentsFoundShare"]]), { fmt: pct, note: "Доля моментов движка, которые вы отметили сами (± один свой ход)." }));
   charts.push(lineChart("Задачи: решено верно (по неделям)", series.map((s) => [s.week, s["puzzles.winRate"]]), { fmt: pct }));
   charts.push(lineChart("Рейтинг задач", (d.ratings.puzzle || []).map(([dt, r]) => [dt, r])));
   if (d.storm?.n) charts.push(`<div class="chart"><h3>Storm</h3><p class="small">Лучший за 30 дней: <b>${esc(d.storm.best30d)}</b> · рекорд ${esc(d.storm.high ?? "—")}</p></div>`);
