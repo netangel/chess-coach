@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import os
+from datetime import date
 from pathlib import Path
 from typing import Literal
 
@@ -52,6 +53,10 @@ class ReviewCfg(BaseModel):
     boxes_days: list[int] = Field(default_factory=lambda: [1, 3, 7, 14, 30])
     max_due_per_day: int = 5
     max_chapters: int = 60
+    # which positions the review study draws from (None = no limit); positions outside the
+    # scope stay in mistakes.jsonl for the diagnosis, they are just not drilled
+    perfs: list[Perf] | None = None
+    since: date | None = None  # games played on or after this day (UTC)
 
 
 class CoachCfg(BaseModel):

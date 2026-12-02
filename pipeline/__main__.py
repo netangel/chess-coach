@@ -126,6 +126,13 @@ def cmd_checkin(action: str, issue: int | None, body_file: str | None) -> int:
     if action == "render":
         sys.stdout.write(checkin.render(cfg, load_state(), today()))
         return 0
+    if action == "refresh":
+        if body_file is None:
+            print("checkin refresh needs --body-file (the issue's body)", file=sys.stderr)
+            return 2
+        old = Path(body_file).read_text(encoding="utf-8")
+        sys.stdout.write(checkin.refresh(old, cfg, load_state(), today()))
+        return 0
     if issue is None or body_file is None:
         print("checkin apply needs --issue and --body-file", file=sys.stderr)
         return 2
@@ -186,7 +193,7 @@ def main(argv: list[str] | None = None) -> int:
     sub.add_parser("site", help="build the dashboard into dist/")
     sub.add_parser("plan-check", help="validate plan/current.md against the coaching rules")
     ci = sub.add_parser("checkin", help="weekly review check-in issue")
-    ci.add_argument("action", choices=["render", "apply"])
+    ci.add_argument("action", choices=["render", "apply", "refresh"])
     ci.add_argument("--issue", type=int)
     ci.add_argument("--body-file")
     sub.add_parser("all", help="run every implemented nightly step")
