@@ -119,6 +119,43 @@ def test_week_verdicts():
     assert _done(today=date(2026, 11, 29))["status"] == "complete"  # Sunday: review day
 
 
+def test_game_reviews_count_self_analysed_games_from_the_start_week():
+    cfg = CFG.model_copy(deep=True)
+    cfg.lichess.self_analysis_study_id = "SELF0001"
+    cfg.week_done.reviewed_games_from = "2026-W48"
+    games = [raw_game(MON_W48), raw_game(MON_W48, status="mate"), raw_game(MON_W48, status="draw")]
+    ids = [g["id"] for g in games]
+    answered = [review("a", "correct", 1)]
+    kw = dict(puzzles=[puzzle(date(2026, 11, 23 + i)) for i in range(7) for _ in range(9)])
+    kw |= dict(reviews=answered, focus=["tactics.fork"], games=games)
+    sa = [
+        {"gameId": ids[0], "reviewed": True},
+        {"gameId": ids[1], "reviewed": True},
+        {"gameId": ids[2], "reviewed": False},  # marks but no «Вывод:»
+        {"gameId": "otherwk1", "reviewed": True},
+    ]
+    done = week.week_done("2026-W48", cfg, date(2026, 12, 7), self_analysis=sa, **kw)
+    assert done["criteria"]["gameReviews"] == {
+        "value": 2,
+        "target": 2,
+        "met": True,
+        "games": 3,
+        "unreviewed": [ids[2]],
+    }
+    assert done["verdict"] == "Done"
+    one = week.week_done("2026-W48", cfg, date(2026, 12, 7), self_analysis=sa[1:], **kw)
+    assert one["criteria"]["gameReviews"]["met"] is False and one["verdict"] == "Partial"
+    # before the start week, or without a self-analysis study: not tracked, verdict unaffected
+    cfg.week_done.reviewed_games_from = "2026-W50"
+    early = week.week_done("2026-W48", cfg, date(2026, 12, 7), self_analysis=[], **kw)
+    assert early["criteria"]["gameReviews"] == {"tracked": False, "from": "2026-W50"}
+    assert early["verdict"] == "Done"
+    cfg.week_done.reviewed_games_from = "2026-W48"
+    cfg.lichess.self_analysis_study_id = None
+    no_study = week.week_done("2026-W48", cfg, date(2026, 12, 7), self_analysis=[], **kw)
+    assert no_study["criteria"]["gameReviews"]["tracked"] is False
+
+
 def test_streaks_skip_in_progress_weeks():
     weeks = {
         "2026-W47": {"verdict": "Missed", "status": "complete"},

@@ -349,6 +349,7 @@ def build(
             focus=plans.get(wk, {}).get("focus"),
             done_when=plans.get(wk, {}).get("done_when"),
             log=logs.get(wk),
+            self_analysis=self_analysis,
         )
         for wk in coached
     }
@@ -369,6 +370,11 @@ def build(
                     ("accuracy", gm["accuracy"]["value"]),
                 )
             },
+            "selfAnalysis.games": w["selfAnalysis"]["games"],
+            "selfAnalysis.reviewedGames": w["selfAnalysis"]["reviewedGames"],
+            "selfAnalysis.criticalMomentsFoundShare": w["selfAnalysis"][
+                "criticalMomentsFoundShare"
+            ]["value"],
             "puzzles.n": w["puzzles"]["n"],
             "puzzles.winRate": w["puzzles"]["winRate"]["value"],
         }

@@ -126,3 +126,28 @@ def test_every_taxonomy_skill_has_a_russian_label():
     block = js[js.index("const SKILL_RU") : js.index("};", js.index("const SKILL_RU"))]
     labelled = set(re.findall(r'"([a-z]+\.[A-Za-z0-9-]+)":', block))
     assert labelled == set(load_taxonomy())
+
+
+def test_self_analysis_of_the_latest_game(tmp_path, monkeypatch):
+    path = tmp_path / "self_analysis.json"
+    rec = {
+        "gameId": "le6QbAHJ",
+        "reviewed": True,
+        "marks": [{"ply": 8}, {"ply": 16}],
+        "conclusion": "глупые ошибки",
+        "chapterUrl": "https://lichess.org/study/IElg3khy/YjiUAww6",
+        "engine": {"critical": 3, "found": 3, "missed": [], "unconfirmedMarks": []},
+    }
+    path.write_text(json.dumps({"games": [rec]}))
+    monkeypatch.setattr(site, "SELF_PATH", path)
+    assert site.self_analysis_of("le6QbAHJ") == {
+        "reviewed": True,
+        "marks": 2,
+        "hasConclusion": True,
+        "found": 3,
+        "critical": 3,
+        "chapterUrl": "https://lichess.org/study/IElg3khy/YjiUAww6",
+    }
+    assert site.self_analysis_of("dJkzTqwS") is None  # not in the study
+    monkeypatch.setattr(site, "SELF_PATH", tmp_path / "missing.json")
+    assert site.self_analysis_of("le6QbAHJ") is None

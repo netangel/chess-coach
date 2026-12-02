@@ -59,7 +59,7 @@ recompute it.
 | Training days | ≥ 5 of 7: a rapid game, a puzzle, or a day ticked in the check-in |
 | Focus volume | ≥ 60 puzzles on the focus themes (`done_when: {min_focus_puzzles: 30}` if the focus is mostly in-game) |
 | Check-in | closed, every review position answered |
-| Game reviews | not tracked until #7 (`reviewedGames`) |
+| Game reviews | from W50: ≥ 2 rapid games with a self-analysis (own marks + «Вывод:» in «Мои разборы») |
 
 - **Done** («Выполнено»): all tracked criteria met. **Missed** («Пропущено»): < 2 games or
   < 3 training days. **Partial** («Частично»): everything else — a normal week, not a failure.

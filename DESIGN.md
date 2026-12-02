@@ -251,7 +251,8 @@ Leitner box doesn't move.
               "trainingDays": {"value": 4, "target": 5, "met": false, "selfReported": 1},
               "focusPuzzles": {"value": 41, "target": 60, "met": false, "themes": "all"},
               "checkin": {"closed": true, "answered": 5, "skipped": 0, "met": true},
-              "gameReviews": {"tracked": false}},
+              "gameReviews": {"value": 1, "target": 2, "met": false, "games": 2,
+                              "unreviewed": ["dPNmKRLR"]}},
  "energy": 3, "note": "…", "streak": {"verdict": "Partial", "weeks": 1}}
 ```
 
@@ -399,7 +400,11 @@ Criteria per ISO week from `coach.start_week` (every week gets a verdict, empty 
 main-perf games ≥ `min_games`; training days (main-perf game, puzzle, or a day ticked in the
 check-in) ≥ `min_training_days`; puzzles on the focus themes ≥ `min_focus_puzzles` (a focus
 without a Lichess theme counts every puzzle); check-in closed with every position answered.
-Per-game reviews are not tracked until the self-analysis study (#7) provides `reviewedGames`.
+Game reviews (from `week_done.reviewed_games_from`, 2026-W50): main-perf games of the week with a
+self-analysis (≥ 1 own mark and a «Вывод:» in the self-analysis study, §7.6) ≥
+`min_reviewed_games` (2). The game belongs to the week it was played; a review written later
+still counts once the nightly run picks it up. Earlier weeks show `{"tracked": false}` and are
+judged without it. `unreviewed` lists the games the coach should ask about.
 
 - **Done:** all tracked criteria met. **Missed:** fewer than `missed_below_games` games or
   `missed_below_training_days` training days. **Partial:** everything else. Russian texts

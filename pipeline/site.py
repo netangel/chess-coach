@@ -24,6 +24,7 @@ from .mistakes import MISTAKES_PATH, load_mistakes
 from .plan import PLAN_PATH
 from .publish_study import study_url
 from .review import latest_reviews
+from .selfanalysis import SELF_PATH
 from .state import State, iso_week, to_date
 
 SITE = ROOT / "site"
@@ -88,6 +89,25 @@ def activity(cfg: Config, today: date) -> dict:
     }
 
 
+def self_analysis_of(game_id: str, path: Path | None = None) -> dict | None:
+    """The game's self-analysis summary (issue #7); None if it isn't in the study."""
+    path = path or SELF_PATH
+    if not path.exists():
+        return None
+    for r in json.loads(path.read_text(encoding="utf-8")).get("games", []):
+        if r["gameId"] == game_id:
+            engine = r.get("engine") or {}
+            return {
+                "reviewed": r["reviewed"],
+                "marks": len(r["marks"]),
+                "hasConclusion": bool(r["conclusion"]),
+                "found": engine.get("found"),
+                "critical": engine.get("critical"),
+                "chapterUrl": r.get("chapterUrl"),
+            }
+    return None
+
+
 def latest_game(cfg: Config) -> dict | None:
     """The most recent game: opponent, result, time control, and whether it gets analysed."""
     from .analyze import analysis_path, player_color
@@ -139,6 +159,7 @@ def latest_game(cfg: Config) -> dict | None:
         "analysed": analysed,
         "analysis": analysis,
         "notAnalysed": not_analysed,
+        "selfAnalysis": self_analysis_of(g["id"]),
     }
 
 
@@ -184,6 +205,11 @@ def build_dashboard(cfg: Config, state: State, today: date) -> dict:
             "dueToday": due_today,
             "perDay": cfg.review.max_due_per_day,
         },
+        "selfAnalysisStudy": (
+            study_url(cfg.lichess.self_analysis_study_id)
+            if cfg.lichess.self_analysis_study_id
+            else None
+        ),
         "activity": activity(cfg, today),
         "weekDone": {
             "current": week_done(iso_week(today)),
