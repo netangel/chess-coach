@@ -17,7 +17,7 @@ from .analyze import ANALYSIS_DIR
 from .config import Config
 from .fetch import GAMES_PATH, PUZZLES_PATH, RATINGS_PATH, SNAPSHOTS, iter_ndjson
 from .review import latest_reviews
-from .state import DATA
+from .state import DATA, iso_week, to_date
 
 DERIVED = DATA / "derived"
 METRICS_PATH = DERIVED / "metrics.json"
@@ -35,17 +35,8 @@ OPENING_MIN_N = 3
 # -- helpers --------------------------------------------------------------------
 
 
-def to_date(ms: int) -> date:
-    return datetime.fromtimestamp(ms / 1000, UTC).date()
-
-
 def week_of(ms: int) -> str:
-    return week_of_date(to_date(ms))
-
-
-def week_of_date(d: date) -> str:
-    y, w, _ = d.isocalendar()
-    return f"{y}-W{w:02d}"
+    return iso_week(to_date(ms))
 
 
 def rate(k: int, n: int) -> dict:
@@ -300,11 +291,10 @@ def build(
 
     # coached weeks get a verdict even without any activity (a missed week must show up)
     start = cfg.coach.start_week
-    this_week = week_of_date(today)
+    this_week = iso_week(today)
     coached = week.weeks_between(start, this_week) if start and start <= this_week else []
     plans = plans or {}
-    # latest closed check-in per week wins (an issue may be re-closed after edits)
-    logs = {r["week"]: r for r in sorted(week_log, key=lambda r: r["at"])}
+    logs = week.latest_logs(week_log)
 
     weekly: dict[str, dict] = {}
     active = set(by_week_games) | set(by_week_puzzles) | set(by_week_reviews) | set(coached)

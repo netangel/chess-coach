@@ -1,9 +1,11 @@
 import json
+import re
 from datetime import UTC, date, datetime
 
 from pipeline import site
 from pipeline.config import load_config
 from pipeline.state import State
+from pipeline.taxonomy import load_taxonomy
 
 PLAN = """---
 week: 2026-W49
@@ -99,3 +101,28 @@ def test_active_days_match_the_week_verdict(tmp_path, monkeypatch):
     # the blitz game on the 27th counts for the week, but doesn't make the day active
     assert a["gamesByPerf"] == {"rapid": 1, "blitz": 1}
     assert a["activeToday"] is False and a["streak"] == 2  # 26 (rapid) + 25 (self-reported)
+
+
+def test_streak_counts_only_the_latest_close_of_a_check_in(tmp_path, monkeypatch):
+    def ms(day, hour):
+        return int(datetime(2026, 11, day, hour, tzinfo=UTC).timestamp() * 1000)
+
+    # first close ticks 25–26; the re-close unticks the 25th
+    rows = [
+        {"week": "2026-W48", "trainingDays": ["2026-11-25", "2026-11-26"], "at": ms(26, 9)},
+        {"week": "2026-W48", "trainingDays": ["2026-11-26"], "at": ms(26, 20)},
+    ]
+    weeks = tmp_path / "weeks.jsonl"
+    weeks.write_text("\n".join(json.dumps(r) for r in rows))
+    monkeypatch.setattr(site, "GAMES_PATH", tmp_path / "none.ndjson")
+    monkeypatch.setattr(site, "WEEKS_PATH", weeks)
+    monkeypatch.setattr(site, "PUZZLES_PATH", tmp_path / "none.ndjson")
+    monkeypatch.setattr(site, "REVIEWS_PATH", tmp_path / "none.jsonl")
+    assert site.activity(load_config(), date(2026, 11, 26))["streak"] == 1
+
+
+def test_every_taxonomy_skill_has_a_russian_label():
+    js = (site.SITE / "app.js").read_text(encoding="utf-8")
+    block = js[js.index("const SKILL_RU") : js.index("};", js.index("const SKILL_RU"))]
+    labelled = set(re.findall(r'"([a-z]+\.[A-Za-z0-9-]+)":', block))
+    assert labelled == set(load_taxonomy())

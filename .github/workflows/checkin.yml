@@ -24,9 +24,11 @@ jobs:
           ref: ${{ github.event.repository.default_branch }}
       - uses: ./.github/actions/setup-pipeline
 
-      - name: Record results and republish the study
+      # Results are committed even if republishing the study fails: the issue is already closed,
+      # and the nightly run republishes the study anyway.
+      - name: Record results
+        id: record
         env:
-          LICHESS_TOKEN: ${{ secrets.LICHESS_TOKEN }}
           ISSUE_BODY: ${{ github.event.issue.body }}
           GH_TOKEN: ${{ github.token }}
           GH_REPO: ${{ github.repository }}
@@ -40,10 +42,17 @@ jobs:
             exit 0
           fi
           [ "$status" -eq 0 ] || exit "$status"
-          uv run python -m pipeline study
+          echo "recorded=true" >> "$GITHUB_OUTPUT"
           uv run python -m pipeline metrics
 
+      - name: Republish the study
+        if: steps.record.outputs.recorded == 'true'
+        env:
+          LICHESS_TOKEN: ${{ secrets.LICHESS_TOKEN }}
+        run: uv run python -m pipeline study
+
       - name: Commit data
+        if: ${{ !cancelled() && steps.record.outputs.recorded == 'true' }}
         run: |
           .github/scripts/commit-data.sh "data: check-in #${{ github.event.issue.number }}"
 

@@ -3,7 +3,6 @@
 from __future__ import annotations
 
 import re
-from datetime import date
 from pathlib import Path
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_validator
@@ -11,6 +10,7 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, field_valida
 from .config import ROOT, Config
 from .frontmatter import split_front_matter
 from .measures import MIN_N_FLOOR, Op, known_metrics, resolve
+from .state import week_start
 from .taxonomy import load_taxonomy
 
 PLAN_PATH = ROOT / "plan" / "current.md"
@@ -74,8 +74,7 @@ class Plan(BaseModel):
 
 def week_index(week: str) -> int:
     """Monotonic week number, for comparing ISO weeks across years."""
-    year, w = week.split("-W")
-    return date.fromisocalendar(int(year), int(w), 1).toordinal() // 7
+    return week_start(week).toordinal() // 7
 
 
 def measure_problems(m: Measure, plan: Plan, cfg: Config) -> list[str]:

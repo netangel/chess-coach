@@ -25,7 +25,7 @@ from .metrics import REVIEWS_PATH, WEEKS_PATH
 from .mistakes import MISTAKES_PATH, dump_line, load_mistakes
 from .publish_study import COLOR_ACC, study_url
 from .review import apply_result, latest_reviews
-from .state import State, iso_week, now_ms
+from .state import State, iso_week, now_ms, week_start
 from .week import reported_days
 
 WEEKDAYS = ("пн", "вт", "ср", "чт", "пт", "сб", "вс")
@@ -73,8 +73,7 @@ def render(cfg: Config, state: State, today: date, mistakes_path: Path = MISTAKE
 
 def week_fields(week: str) -> list[str]:
     """Energy, training days and a note: what the coach can't get from Lichess (issue #5)."""
-    year, w = week.split("-W")
-    monday = date.fromisocalendar(int(year), int(w), 1)
+    monday = week_start(week)
     return [
         "",
         "### Итоги недели",
@@ -154,11 +153,6 @@ class CheckinTooEarly(Exception):
         self.week, self.starts = week, starts
 
 
-def week_monday(week: str) -> date:
-    year, w = week.split("-W")
-    return date.fromisocalendar(int(year), int(w), 1)
-
-
 def apply(
     body: str,
     issue: int,
@@ -180,7 +174,7 @@ def apply(
     Raises CheckinTooEarly (records nothing) if the issue is closed before its week starts.
     """
     week = week_from_body(body) or iso_week(today)
-    if today < (monday := week_monday(week)):
+    if today < (monday := week_start(week)):
         raise CheckinTooEarly(week, monday)
     history = [r for r in iter_ndjson(reviews_path) if r.get("issue") == issue]
     previous = {r["id"]: r["result"] for r in latest_reviews(history)}

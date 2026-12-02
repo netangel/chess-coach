@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Commit pipeline state (data/, journal/, plan/) and push to the current branch.
+# Commit pipeline output (data/ only; journal/ and plan/ are the coach's) and push to the current branch.
 # Usage: commit-data.sh "<message>" [push=true|false]
 set -euo pipefail
 msg="$1"

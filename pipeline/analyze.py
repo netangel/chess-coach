@@ -328,7 +328,8 @@ def cross_check(
             continue
         if s.get("mate") == 0:
             # Lichess scores a checkmated position as "mate 0", which doesn't say who is mated.
-            # Our eval for it comes from the board (terminal), so use that; skip if they disagree.
+            # Our eval for it comes from the board (terminal), so use that; skip the ply if we
+            # have no terminal eval for it.
             if evals[i + 1].terminal is None:
                 continue
             lichess_win = evals[i + 1].win_white()
