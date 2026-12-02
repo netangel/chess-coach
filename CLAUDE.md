@@ -147,7 +147,7 @@ week: 2026-W49
 focus: [tactics.fork, middlegame.time-management]
 daily:
   - {title: "Задачи на вилку", minutes: 10, url: "https://lichess.org/training/fork"}
-  - {title: "Разбор своих ошибок", minutes: 7, url: "https://lichess.org/study/<id>"}
+  - {title: "Разбор своих ошибок", minutes: 7, url: "https://lichess.org/study/<id>", rule: "решить в уме до конца, проверить движком или ответом в проверке разбора; ответ увиден заранее — «ошибся»"}
 weekly:
   - {title: "Рапид 15+10", count: 3, rule: "≥ 30 с на каждое взятие и шах"}
   - title: "Разбор последней сыгранной партии"

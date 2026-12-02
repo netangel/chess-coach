@@ -3,7 +3,7 @@ week: 2026-W49
 focus: [calculation.candidate-moves, middlegame.conversion]
 daily:
   - {title: "Смешанные задачи", minutes: 10, url: "https://lichess.org/training/mix", rule: "до хода назовите все шахи, взятия и угрозы"}
-  - {title: "Разбор своих ошибок (5 позиций)", minutes: 7, url: "https://lichess.org/study/ubCwtsu5"}
+  - {title: "Разбор своих ошибок (5 позиций)", minutes: 7, url: "https://lichess.org/study/ubCwtsu5", rule: "решить в уме до конца, проверить движком или ответом в проверке разбора; ответ увиден заранее — «ошибся»"}
 weekly:
   - {title: "Рапид 15+10", count: 3, url: "https://lichess.org/", rule: "только 15+10; перед каждым ходом: что он бьёт / чем шахует / что я могу взять; после своей ошибки — пауза и чек-лист заново"}
   - title: "Разбор последней сыгранной партии"

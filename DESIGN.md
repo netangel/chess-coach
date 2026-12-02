@@ -163,6 +163,8 @@ review:
   boxes_days: [1, 3, 7, 14, 30]    # Leitner intervals
   max_due_per_day: 5
   max_chapters: 60                 # below Lichess 64 limit
+  perfs: [rapid, classical]        # review scope: which games the study drills
+  since: 2026-11-23                # … and from which day (fixed, not rolling)
 coach:
   language: ru
   start_week: 2026-W49             # first coached week; week verdicts start here
@@ -230,7 +232,10 @@ refused: nothing is recorded and the workflow reopens the issue.
 Review rows in `data/reviews.jsonl` work the same way: re-closing appends a row only for a
 position whose result changed, and readers take the latest row per `(issue, id)`
 (`review.latest_reviews`). The Leitner box moves once per check-in and position (the first row,
-or the first answer after a skip); an unticked box never turns an answer back into a skip.
+or the first answer after a skip); an unticked box never turns an answer back into a skip. A
+position skipped on an earlier close and missing from the body now (dropped by `checkin refresh`
+after a study change) gets a `"removed"` row: it closes the stale skip, readers ignore it, and its
+Leitner box doesn't move.
 ```json
 {"week": "2026-W49", "issue": 12, "energy": 3, "trainingDays": ["2026-12-01", "2026-12-03"],
  "note": "…", "at": 1796860800000}
@@ -281,7 +286,9 @@ or the first answer after a skip); an unticked box never turns an answer back in
 ### 7.3 Spaced repetition (`review.py`, `publish_study.py`)
 - Leitner boxes with intervals from config; new positions enter box 0 (due tomorrow).
 - Nightly: select due positions (≤ `max_due_per_day` × days until next run, ordered by `winDrop`), rebuild the review study: delete old chapters, import due positions as PGN chapters (`[FEN]`/`[SetUp]` headers, orientation = player colour, comment with game link and "find the best move"; solution as a variation hidden behind a comment or as a gamebook-style move).
-- *As built:* the study holds positions due within the next 7 days (≤ `max_due_per_day` × 7), one chapter per position in **gamebook** mode (find the engine's best move; the game move is a commented side line), imported one call per chapter so name and orientation are exact. Updates are incremental (kept positions keep their chapter ID, so links in the open check-in issue stay valid). The study is created by `study --init` (private; `shareable` must not be `nobody`, or even the owner cannot export it, and export is how chapter IDs are listed).
+- *As built:* the study holds positions due within the next 7 days (≤ `max_due_per_day` × 7), drawn only from games in the **review scope** (`review.perfs`, `review.since`; decided 2026-12-02: rapid + classical since 2026-11-23, so the legacy correspondence positions stay in `mistakes.jsonl` for the diagnosis but are not drilled). `since` is a fixed day, not a rolling window, so a position stays until Leitner is done with it. One chapter per position, imported one call per chapter so name and orientation are exact. Updates are incremental (kept positions keep their chapter ID, so links in the open check-in issue stay valid). The study is created by `study --init` (private; `shareable` must not be `nobody`, or even the owner cannot export it, and export is how chapter IDs are listed).
+- *Chapters hold no solution* (issue #13): Lichess shows a gamebook's full move list to the study owner, so a chapter is the bare position in **normal analysis** mode with a comment (side to move, the game move as "not the answer", the game link). The answer (best move in bold, the engine line, the game move and its win% drop) is collapsed under each position in the check-in issue. The player solves fully in the head, then checks with the engine or the answer; an answer seen first counts as «ошибся». `state.study.format` records the chapter format; a new format rebuilds every chapter once on the next publish.
+- *Mid-week study changes:* `checkin refresh --body-file <current body>` re-renders an open check-in from the current study and keeps every tick (positions, energy, days, the note). Positions dropped from the study stay listed only if already answered, so closing the issue still records them. Editing the issue is a manual step (`gh issue edit N --body-file …`).
 - **Result feedback** (Lichess does not expose study practice results):
   v1 = weekly check-in **GitHub Issue** opened by `weekly.yml`, listing the week's positions as checkboxes ("solved" ticked = correct). On issue close, a workflow parses it into `reviews.jsonl`; correct → box+1, wrong → box 0. Unanswered = treated as not attempted (stay in box, re-due).
   Alternative to evaluate: reporting results in a Claude session, which writes `reviews.jsonl`.

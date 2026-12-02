@@ -33,6 +33,7 @@ class StudyState(BaseModel):
     studyId: str | None = None
     chapters: dict[str, str] = Field(default_factory=dict)  # mistake id -> chapter id
     publishedAt: int | None = None
+    format: int = 1  # chapter format version; publish rebuilds the study when it changes
 
 
 class State(BaseModel):

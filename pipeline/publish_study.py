@@ -1,9 +1,11 @@
 """Due review positions → one private Lichess study (DESIGN.md §7.3).
 
 The study holds the positions due within the coming week (≤ max_due_per_day × 7, capped at
-max_chapters). Each chapter is an interactive gamebook: the engine's best line is the main line
-(the move to find) and the move played in the game is a commented side line. The study is only
-rewritten when the selected set changes, so most nightly runs make no API writes.
+max_chapters), drawn only from the games in the review scope (`review.perfs`, `review.since`).
+Each chapter is the bare position in normal analysis mode: no moves, no solution (issue #13 —
+Lichess shows a gamebook's full move list to the study owner). The answer is in the check-in
+issue, collapsed under each position. The study is only rewritten when the selected set or
+the chapter format changes, so most nightly runs make no API writes.
 """
 
 from __future__ import annotations
@@ -11,7 +13,7 @@ from __future__ import annotations
 import io
 import logging
 import re
-from datetime import date, timedelta
+from datetime import UTC, date, datetime, timedelta
 
 import chess
 import chess.pgn
@@ -26,7 +28,8 @@ from .state import State, now_ms
 log = logging.getLogger(__name__)
 
 WEEK_DAYS = 7
-SOLUTION_PLIES = 3
+ANSWER_PLIES = 4
+CHAPTER_FORMAT = 2  # 1: gamebook with the solution; 2: position only (issue #13)
 STUDY_NAME = "chess-coach: разбор своих ошибок"
 CLASS_RU = {"blunder": "зевок", "mistake": "ошибка", "inaccuracy": "неточность"}
 COLOR_RU = {"white": "белые", "black": "чёрные"}
@@ -37,10 +40,21 @@ CHAPTER_URL = re.compile(r'\[ChapterURL "https://lichess\.org/study/\w+/(\w+)"\]
 # -- selection --------------------------------------------------------------------
 
 
+def in_scope(m: Mistake, cfg: Config) -> bool:
+    """Is the position's game one the review study drills (`review.perfs`, `review.since`)?"""
+    if cfg.review.perfs is not None and m.perf not in cfg.review.perfs:
+        return False
+    if cfg.review.since is not None:
+        played = datetime.fromtimestamp(m.gameCreatedAt / 1000, UTC).date()
+        if played < cfg.review.since:
+            return False
+    return True
+
+
 def select_week(mistakes: dict[str, Mistake], cfg: Config, today: date) -> list[Mistake]:
     limit = min(cfg.review.max_due_per_day * WEEK_DAYS, cfg.review.max_chapters)
     horizon = today + timedelta(days=WEEK_DAYS - 1)
-    items = [(m.id, m.review, m.winDrop) for m in mistakes.values()]
+    items = [(m.id, m.review, m.winDrop) for m in mistakes.values() if in_scope(m, cfg)]
     return [mistakes[i] for i in select_due(items, horizon, limit)]
 
 
@@ -62,34 +76,38 @@ def chapter_name(m: Mistake) -> str:
 
 
 def chapter_pgn(m: Mistake) -> str:
-    board = chess.Board(m.fen)
+    """The position only: no moves and no variations, so the owner's view shows no answer."""
     game = chess.pgn.Game()
-    game.setup(board)
+    game.setup(chess.Board(m.fen))
     game.headers["Event"] = chapter_name(m)
     game.headers["Site"] = m.url
     game.headers["Annotator"] = "chess-coach"
     game.comment = (
-        f"Найдите лучший ход за {COLOR_ACC[m.playerColor]}. "
-        f"Позиция из вашей партии {m.url} — там было сыграно {move_label(m)} {m.played}."
+        f"Найдите лучший ход за {COLOR_ACC[m.playerColor]}. Решите до конца в уме, затем "
+        "проверьте движком (кнопка анализа или клавиша L) или ответом в проверке разбора. "
+        f"В партии {m.url} было сыграно {move_label(m)} {m.played} — это не ответ."
     )
-    node = game
-    b = board.copy()
-    played = b.parse_san(m.played)
-    for i, san in enumerate(m.pv[:SOLUTION_PLIES]):
-        move = b.parse_san(san)
-        child = node.add_main_variation(move)
-        if i == 0:
-            if played != move:
-                side = node.add_variation(played)
-                side.comment = (
-                    f"Так было в партии: {CLASS_RU.get(m.cls, m.cls)}, "
-                    f"−{m.winDrop:.0f}% шансов. Лучше {san}."
-                )
-            child.comment = "Верно!" if len(m.pv) > 1 else "Верно! Это лучший ход."
-        b.push(move)
-        node = child
-    exporter = chess.pgn.StringExporter(headers=True, variations=True, comments=True)
+    exporter = chess.pgn.StringExporter(headers=True, variations=False, comments=True)
     return game.accept(exporter)
+
+
+def answer_line(m: Mistake) -> str:
+    """The solution for the check-in issue: best move in bold, then the engine line in SAN."""
+    board = chess.Board(m.fen)
+    parts = []
+    for i, san in enumerate(m.pv[:ANSWER_PLIES]):
+        number = ""
+        if board.turn == chess.WHITE:
+            number = f"{board.fullmove_number}. "
+        elif i == 0:
+            number = f"{board.fullmove_number}... "
+        parts.append(f"**{number}{san}!**" if i == 0 else f"{number}{san}")
+        board.push_san(san)
+    return (
+        " ".join(parts)
+        + f" · в партии {move_label(m)} {m.played} "
+        + f"({CLASS_RU.get(m.cls, m.cls)}, −{m.winDrop:.0f}% шансов)"
+    )
 
 
 def build_pgns(selected: list[Mistake]) -> list[tuple[Mistake, str, str]]:
@@ -152,6 +170,8 @@ def publish(
     if not study_id:
         raise RuntimeError("lichess.review_study_id is not set (run `study --init`)")
     wanted = [m.id for m in selected]
+    # a new chapter format rebuilds every chapter once (issue #13), like --force
+    force = force or state.study.format != CHAPTER_FORMAT
     same_study = state.study.studyId == study_id
     if not force and same_study and set(state.study.chapters) == set(wanted):
         return {"selected": len(selected), "changed": False}
@@ -180,7 +200,7 @@ def publish(
         m, name, pgn = by_id[mid]
         resp = client.post_form(
             f"/api/study/{study_id}/import-pgn",
-            {"pgn": pgn, "name": name, "orientation": m.playerColor, "mode": "gamebook"},
+            {"pgn": pgn, "name": name, "orientation": m.playerColor, "mode": "normal"},
         )
         created = (resp or {}).get("chapters") or []
         if (resp or {}).get("error") or len(created) != 1:
@@ -194,6 +214,7 @@ def publish(
     state.study.studyId = study_id
     state.study.chapters = {mid: chapters[mid] for mid in wanted}
     state.study.publishedAt = now_ms()
+    state.study.format = CHAPTER_FORMAT
     return {
         "selected": len(selected),
         "changed": True,

@@ -13,6 +13,8 @@ from typing import Literal
 from pydantic import BaseModel
 
 Result = Literal["correct", "wrong", "skipped"]
+# reviews.jsonl rows may also say "removed": a skipped position dropped from an open check-in
+# (checkin.refresh). Readers only count correct / wrong / skipped, so it closes the skip.
 
 
 class ReviewState(BaseModel):

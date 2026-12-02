@@ -59,17 +59,41 @@ def test_select_week_horizon_and_order():
     assert [m.id for m in sel] == ["abcdefgh-37", "ijklmnop-6"]
 
 
-def test_chapter_pgn_is_gamebook_with_played_side_line():
+def ms(day: date) -> int:
+    return int(datetime(day.year, day.month, day.day, tzinfo=UTC).timestamp() * 1000)
+
+
+def test_select_week_scope_by_perf_and_date():
+    cfg = CFG.model_copy(deep=True)
+    cfg.review.perfs = ["rapid", "classical"]
+    cfg.review.since = date(2026, 11, 23)
+    on_since = M1.model_copy(update={"gameCreatedAt": ms(date(2026, 11, 23))})
+    corr = M2.model_copy(update={"perf": "correspondence", "gameCreatedAt": ms(TODAY)})
+    before = M3.model_copy(
+        update={"gameCreatedAt": ms(date(2026, 11, 22)) + 1, "review": ReviewState(due=TODAY)}
+    )
+    pool = {m.id: m for m in (on_since, corr, before)}
+    assert [m.id for m in publish_study.select_week(pool, cfg, TODAY)] == ["abcdefgh-37"]
+    # no scope configured: everything due is drilled
+    assert len(publish_study.select_week(pool, CFG, TODAY)) == 3
+
+
+def test_chapter_pgn_is_position_only():
     pgn = publish_study.chapter_pgn(M1)
     game = publish_study._pgn_games(pgn)[0]
     assert game.headers["FEN"] == FEN_W and game.headers["SetUp"] == "1"
-    first = game.variations[0]
-    assert first.san() == "Bxc7+" and first.comment == "Верно!"
-    side = game.variations[1]
-    assert side.san() == "g3" and "−80%" in side.comment
-    assert [n.san() for n in game.mainline()] == ["Bxc7+", "Kxc7", "Qxf6"]
+    assert game.variations == []  # no solution and no game move on the board
+    assert "Bxc7" not in pgn  # the answer appears nowhere in the chapter
+    assert "сыграно 19. g3 — это не ответ" in game.comment
     assert publish_study.chapter_name(M1) == "Ход 19, белые (зевок) · abcdefgh"
     assert publish_study.move_label(M2) == "3..."
+
+
+def test_answer_line():
+    assert publish_study.answer_line(M1) == (
+        "**19. Bxc7+!** Kxc7 20. Qxf6 · в партии 19. g3 (зевок, −80% шансов)"
+    )
+    assert publish_study.answer_line(M2).startswith("**3... g6!** 4. Qf3 · в партии 3... Nf6")
 
 
 class FakeLichess:
@@ -88,7 +112,7 @@ class FakeLichess:
             self.chapters.remove(req.url.path.rsplit("/", 1)[1])
             return httpx.Response(204)
         form = dict(httpx.QueryParams(req.content.decode()))
-        assert form["mode"] == "gamebook" and form["orientation"] in ("white", "black")
+        assert form["mode"] == "normal" and form["orientation"] in ("white", "black")
         assert len(self.chapters) < 64
         new = f"ch{len(self.calls):06d}"
         self.chapters.append(new)
@@ -103,6 +127,7 @@ def test_publish_rebuilds_then_noops_then_increments(tmp_path):
     state = State()
     res = publish_study.publish(client, CFG, state, TODAY, mistakes_path=path)
     assert res["changed"] and res["added"] == 2 and res["deleted"] == 2
+    assert state.study.format == publish_study.CHAPTER_FORMAT
     assert list(state.study.chapters) == ["abcdefgh-37", "ijklmnop-6"]
     assert sorted(fake.chapters) == sorted(state.study.chapters.values())
     # the last old chapter is deleted only after the new ones exist
@@ -156,7 +181,7 @@ def test_checkin_render_parse_apply(tmp_path):
     weeks = tmp_path / "weeks.jsonl"
     paths = dict(mistakes_path=path, reviews_path=reviews, weeks_path=weeks)
     res = checkin.apply(body, 7, CFG, TODAY, **paths)
-    assert res == {"recorded": 3, "correct": 1, "wrong": 1, "skipped": 1, "week": 1}
+    assert res == {"recorded": 3, "correct": 1, "wrong": 1, "skipped": 1, "removed": 0, "week": 1}
     rows = {json.loads(line)["id"]: json.loads(line) for line in path.read_text().splitlines()}
     assert rows["abcdefgh-37"]["review"]["box"] == 1
     assert rows["ijklmnop-6"]["review"]["box"] == 0
@@ -250,7 +275,14 @@ def test_re_close_records_changed_results_and_moves_leitner_once(tmp_path):
     later = date(2026, 11, 29)
     second = _tick(_tick(first, "ijklmnop-6", checkin.SOLVED), "qrstuvwx-9", checkin.MISSED)
     res = checkin.apply(second, 7, CFG, later, **paths)
-    assert res | {"week": 0} == {"recorded": 2, "correct": 1, "wrong": 1, "skipped": 0, "week": 0}
+    assert res | {"week": 0} == {
+        "recorded": 2,
+        "correct": 1,
+        "wrong": 1,
+        "skipped": 0,
+        "removed": 0,
+        "week": 0,
+    }
     boxes = _boxes(paths)
     assert boxes["abcdefgh-37"]["attempts"] == 1 and boxes["abcdefgh-37"]["box"] == 1
     assert boxes["ijklmnop-6"]["attempts"] == 1 and boxes["ijklmnop-6"]["box"] == 1
@@ -334,3 +366,92 @@ def test_re_close_counts_days_an_early_row_listed_too_soon(tmp_path, monkeypatch
     assert week.reported_days(last) == {date(2026, 12, 4)}
     # closing again with the same answers is still a no-op
     assert not checkin.record_week(body, 14, "2026-W49", weeks, today=sunday)
+
+
+def test_publish_rebuilds_once_when_the_chapter_format_changes(tmp_path):
+    path = tmp_path / "mistakes.jsonl"
+    write_mistakes(path, M1, M2, M3)
+    fake = FakeLichess(["gb000001", "gb000002"])
+    client = LichessClient("t", transport=httpx.MockTransport(fake), sleep=lambda s: None)
+    state = State()  # as saved before issue #13: format 1, same positions, gamebook chapters
+    state.study.studyId = "STUDY001"
+    state.study.chapters = {"abcdefgh-37": "gb000001", "ijklmnop-6": "gb000002"}
+    res = publish_study.publish(client, CFG, state, TODAY, mistakes_path=path)
+    assert res["changed"] and res["added"] == 2 and res["deleted"] == 2
+    assert not set(state.study.chapters.values()) & {"gb000001", "gb000002"}
+    assert publish_study.publish(client, CFG, state, TODAY, mistakes_path=path)["changed"] is False
+
+
+def test_checkin_answer_is_collapsed_and_ignored_by_the_parser(tmp_path):
+    body, _ = _checkin_fixture(tmp_path)
+    assert "<details><summary>Ответ</summary>" in body
+    assert "**19. Bxc7+!** Kxc7 20. Qxf6" in body
+    ticked = _tick(_tick(body, "abcdefgh-37", checkin.SOLVED), "ijklmnop-6", checkin.MISSED)
+    assert checkin.parse(ticked) == {
+        "abcdefgh-37": "correct",
+        "ijklmnop-6": "wrong",
+        "qrstuvwx-9": "skipped",
+    }
+
+
+def test_refresh_keeps_ticks_across_a_study_change(tmp_path):
+    body, paths = _checkin_fixture(tmp_path)  # issued for 2026-W48
+    old = _tick(_tick(body, "abcdefgh-37", checkin.SOLVED), "ijklmnop-6", checkin.MISSED)
+    old = (
+        old.replace("- [ ] 4", "- [x] 4")
+        .replace("- [ ] пн 2026-11-23", "- [x] пн 2026-11-23")
+        .replace(checkin.NOTE_PLACEHOLDER, "Мало сна.")
+    ).replace("\n", "\r\n")
+    # mid-week the study is rebuilt: new chapter IDs, M1 and M3 dropped from it
+    state = State()
+    state.study.studyId = "STUDY001"
+    state.study.chapters = {"ijklmnop-6": "new00002"}
+    new = checkin.refresh(old, CFG, state, date(2026, 11, 25), paths["mistakes_path"])
+    assert "week=2026-W48" in new and "STUDY001/new00002" in new and "/ch1)" not in new
+    # answered M1 stays listed (closing records it); unanswered M3 is gone
+    assert checkin.parse(new) == {"ijklmnop-6": "wrong", "abcdefgh-37": "correct"}
+    assert "позиция убрана из разбора" in new
+    assert checkin.parse_week_fields(new) == checkin.parse_week_fields(old)
+    assert checkin.parse_week_fields(new)["note"] == "Мало сна."
+
+
+def test_refresh_then_re_close_clears_stale_skips(tmp_path):
+    body, paths = _checkin_fixture(tmp_path, today=date(2026, 11, 22))  # issued for W48
+    # an early close: M1 answered, M2 and M3 recorded as skipped
+    first = _tick(body, "abcdefgh-37", checkin.SOLVED)
+    checkin.apply(first, 7, CFG, date(2026, 11, 23), **paths)
+    # mid-week the study keeps only M2; the refreshed body drops unanswered M3
+    state = State()
+    state.study.studyId = "STUDY001"
+    state.study.chapters = {"ijklmnop-6": "new00002"}
+    new = checkin.refresh(first, CFG, state, date(2026, 11, 25), paths["mistakes_path"])
+    assert "qrstuvwx-9" not in new
+    closed = _tick(new, "ijklmnop-6", checkin.SOLVED)
+    res = checkin.apply(closed, 7, CFG, date(2026, 11, 29), **paths)
+    assert res["correct"] == 1 and res["removed"] == 1
+    rows = latest_reviews(json.loads(x) for x in paths["reviews_path"].read_text().splitlines())
+    assert {r["id"]: r["result"] for r in rows} == {
+        "abcdefgh-37": "correct",
+        "ijklmnop-6": "correct",
+        "qrstuvwx-9": "removed",
+    }
+    assert _boxes(paths)["qrstuvwx-9"]["attempts"] == 0  # no Leitner move for a removal
+    log = {"week": "2026-W48", "issue": 7, "trainingDays": [], "at": 0}
+    done = week.week_done(
+        "2026-W48",
+        CFG,
+        date(2026, 11, 29),
+        games=[],
+        puzzles=[],
+        reviews=rows,
+        focus=None,
+        log=log,
+    )
+    assert done["criteria"]["checkin"] | {"closed": True} == {
+        "closed": True,
+        "answered": 2,
+        "skipped": 0,
+        "met": True,
+    }
+    # closing again changes nothing
+    assert checkin.apply(closed, 7, CFG, date(2026, 11, 29), **paths)["recorded"] == 0

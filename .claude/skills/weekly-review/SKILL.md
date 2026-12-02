@@ -62,6 +62,8 @@ Sections:
    - `week`: next ISO week; `focus`: 1–2 taxonomy keys
    - `daily` items each with `minutes` and an `https://` `url`, totalling ≤ the daily budget in `config.yaml`
    - include the review study (`lichess.review_study_id` → `https://lichess.org/study/<id>`)
+     with the rule «решить в уме до конца, проверить движком или ответом в проверке разбора;
+     ответ увиден заранее — «ошибся»» (the study holds no answers, issue #13)
    - `weekly`: rapid 15+10 games (`count`, plus one concrete `rule`), and the weekend block
    - `minimum_day`
    - `measures`: for a continuing focus, copy its measures with the same `since`; on «extend» or
