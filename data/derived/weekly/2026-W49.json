@@ -1,6 +1,95 @@
 {
  "week": "2026-W49",
- "games": {},
+ "games": {
+  "rapid": {
+   "n": 1,
+   "results": {
+    "win": 1,
+    "draw": 0,
+    "loss": 0
+   },
+   "score": {
+    "value": 1.0,
+    "k": 2,
+    "n": 2
+   },
+   "blundersPerGame": {
+    "opening": 1.0,
+    "middlegame": 1.0,
+    "endgame": 1.0,
+    "total": 3.0
+   },
+   "mistakesPerGame": {
+    "opening": 0.0,
+    "middlegame": 0.0,
+    "endgame": 0.0,
+    "total": 0.0
+   },
+   "inaccuraciesPerGame": {
+    "opening": 1.0,
+    "middlegame": 0.0,
+    "endgame": 0.0,
+    "total": 1.0
+   },
+   "errorsByPhase": {
+    "opening": 1,
+    "middlegame": 1,
+    "endgame": 1
+   },
+   "gamesWithBlunderShare": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "errorsWhileWinning": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   },
+   "timePressureErrorShare": {
+    "value": 0.0,
+    "k": 0,
+    "n": 3
+   },
+   "clockShareAtMove": {
+    "20": {
+     "value": 0.872,
+     "n": 1
+    },
+    "30": {
+     "value": 0.802,
+     "n": 1
+    },
+    "40": {
+     "value": 0.536,
+     "n": 1
+    }
+   },
+   "conversionRate": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "saveRate": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "missedWins": {
+    "value": 0,
+    "n": 1
+   },
+   "acpl": {
+    "value": 56.0,
+    "n": 1
+   },
+   "accuracy": {
+    "value": 80.4,
+    "n": 1
+   },
+   "byOpening": []
+  }
+ },
  "puzzles": {
   "n": 12,
   "winRate": {
@@ -161,7 +250,7 @@
   ],
   "criteria": {
    "games": {
-    "value": 0,
+    "value": 1,
     "target": 2,
     "met": false,
     "planned": 3
