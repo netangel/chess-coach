@@ -1,11 +1,11 @@
 import json
-from datetime import date
+from datetime import UTC, date, datetime
 
 import chess
 import httpx
 import pytest
 
-from pipeline import checkin, publish_study
+from pipeline import checkin, publish_study, week
 from pipeline.config import Config
 from pipeline.lichess_client import LichessClient
 from pipeline.models import Mistake
@@ -313,3 +313,24 @@ def test_future_training_days_are_not_recorded(tmp_path):
     checkin.apply(body, 7, CFG, TODAY, **paths)
     (row,) = [json.loads(line) for line in paths["weeks_path"].read_text().splitlines()]
     assert row["trainingDays"] == ["2026-11-25", "2026-11-27"]
+
+
+def test_re_close_counts_days_an_early_row_listed_too_soon(tmp_path, monkeypatch):
+    # issue #14: closed on 2026-11-29 (before closes were refused) with 12-04 ticked, then
+    # re-closed on Sunday 12-06 with the same answers; 12-04 has happened by then and counts
+    def ms(*ymdh):
+        return int(datetime(*ymdh, tzinfo=UTC).timestamp() * 1000)
+
+    weeks = tmp_path / "weeks.jsonl"
+    early = {"week": "2026-W49", "issue": 14, "energy": 4, "trainingDays": ["2026-12-04"]}
+    weeks.write_text(json.dumps(early | {"note": "", "at": ms(2026, 11, 29, 12)}) + "\n")
+    assert week.reported_days(json.loads(weeks.read_text())) == set()
+    monkeypatch.setattr(checkin, "now_ms", lambda: ms(2026, 12, 6, 12))
+    body = "\n".join(checkin.week_fields("2026-W49"))
+    body = body.replace("- [ ] 4", "- [x] 4").replace("- [ ] пт 2026-12-04", "- [x] пт 2026-12-04")
+    sunday = date(2026, 12, 6)
+    assert checkin.record_week(body, 14, "2026-W49", weeks, today=sunday)
+    last = json.loads(weeks.read_text().splitlines()[-1])
+    assert week.reported_days(last) == {date(2026, 12, 4)}
+    # closing again with the same answers is still a no-op
+    assert not checkin.record_week(body, 14, "2026-W49", weeks, today=sunday)
