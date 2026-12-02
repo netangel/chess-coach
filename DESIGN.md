@@ -128,6 +128,7 @@ chess-coach/
 │   ├── current.md               this week's prescription (Claude-written)
 │   └── history/YYYY-Www.md
 ├── journal/YYYY-Www.md          weekly review: findings, decisions, rationale
+├── journal/notes/YYYY-MM-DD.md  the player's reflections, saved from Claude sessions (§8.1)
 ├── site/                        dashboard source
 ├── tests/                       unit tests with fixture games
 └── .github/workflows/
@@ -353,10 +354,13 @@ private study, «Мои разборы» (`lichess.self_analysis_study_id`).
 ## 8. Coaching loop (Claude)
 
 ### 8.1 Weekly review (Sunday evening; scheduled task or manual)
-Inputs: `diagnosis.json`, `weekly/*.json` (last 4), `plan/current.md`, last journal, `reviews.jsonl`.
+Inputs: `diagnosis.json`, `weekly/*.json` (last 4), `plan/current.md`, last journal, `reviews.jsonl`,
+`self_analysis.json` (§7.6) and `journal/notes/` dated after the last weekly journal.
 Outputs:
-1. `journal/YYYY-Www.md` — what was done vs planned (adherence), what changed in metrics, interpretation, decision (keep/switch focus) with rationale.
-2. `plan/current.md` — next week's prescription; previous one moved to `plan/history/`.
+1. `journal/YYYY-Www.md` — what was done vs planned (adherence), what changed in metrics, a «Самоанализ» section (the player's «Вывод:» quoted and checked against the engine and the next games, critical moments found X of Y, games not reviewed), interpretation, decision (keep/switch focus) with rationale.
+2. `plan/current.md` — next week's prescription; previous one moved to `plan/history/`. The game-review item points to the self-analysis study; its steps are own analysis with the engine off → marks on own moves → «Вывод:» → engine.
+
+*Reflections between reviews:* when the player shares a reflection in a Claude session, Claude saves it as `journal/notes/YYYY-MM-DD.md` (Russian, chess content only: the repo is public). The weekly check-in's energy and note fields are the weekly channel (§6.4).
 
 ### 8.2 Rules for `CLAUDE.md` (coaching policy)
 - Max **2 focus areas** at a time; keep a focus ≥ `focus_duration_weeks` unless a clearly bigger issue appears.
