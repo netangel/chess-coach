@@ -26,6 +26,7 @@ from .mistakes import MISTAKES_PATH, dump_line, load_mistakes
 from .publish_study import COLOR_ACC, study_url
 from .review import apply_result, latest_reviews
 from .state import State, iso_week, now_ms
+from .week import reported_days
 
 WEEKDAYS = ("пн", "вт", "ср", "чт", "пт", "сб", "вс")
 ENERGY = re.compile(r"^- \[[xX]\] (?P<n>[1-5])\b")
@@ -222,15 +223,21 @@ def record_week(
 ) -> bool:
     """Append the week fields of a closed check-in; the row itself marks the check-in done.
 
-    Re-closing the same issue appends a new row only if the fields changed (latest row wins).
+    Re-closing the same issue appends a new row only if the fields changed (latest row wins);
+    days the previous row listed before they happened count as a change.
     Training days after `today` are dropped: a day that hasn't happened can't be reported.
     """
     fields = parse_week_fields(body)
     if today is not None:
         fields["trainingDays"] = [d for d in fields["trainingDays"] if d <= today.isoformat()]
     previous = [r for r in iter_ndjson(weeks_path) if r["issue"] == issue]
-    if previous and {k: previous[-1].get(k) for k in fields} == fields:
-        return False
+    if previous:
+        last = previous[-1]
+        # compare with the days the old row counts: an early close may list days that hadn't
+        # happened then (issue #14), and they count only once a later row reports them
+        counted = sorted(d.isoformat() for d in reported_days(last))
+        if {k: last.get(k) for k in fields} | {"trainingDays": counted} == fields:
+            return False
     row = {"week": week, "issue": issue, **fields, "at": now_ms()}
     weeks_path.parent.mkdir(parents=True, exist_ok=True)
     with weeks_path.open("a", encoding="utf-8") as f:
