@@ -1,6 +1,6 @@
 {
- "asOf": "2026-12-02",
- "latestDataAt": 1796157756451,
+ "asOf": "2026-12-03",
+ "latestDataAt": 1796240180422,
  "mainPerf": "rapid",
  "games": {
   "rapid": {
@@ -538,26 +538,26 @@
  },
  "puzzles": {
   "last4Weeks": {
-   "n": 34,
+   "n": 36,
    "winRate": {
-    "value": 0.412,
-    "k": 14,
-    "n": 34
+    "value": 0.417,
+    "k": 15,
+    "n": 36
    },
    "avgPuzzleRating": {
-    "value": 1663.0,
-    "n": 34
+    "value": 1659.0,
+    "n": 36
    },
    "themes": {
     "endgame": {
-     "value": 0.438,
-     "k": 7,
-     "n": 16
+     "value": 0.444,
+     "k": 8,
+     "n": 18
     },
     "short": {
-     "value": 0.562,
+     "value": 0.529,
      "k": 9,
-     "n": 16
+     "n": 17
     },
     "middlegame": {
      "value": 0.4,
@@ -569,15 +569,15 @@
      "k": 4,
      "n": 14
     },
+    "crushing": {
+     "value": 0.571,
+     "k": 8,
+     "n": 14
+    },
     "advantage": {
      "value": 0.357,
      "k": 5,
      "n": 14
-    },
-    "crushing": {
-     "value": 0.583,
-     "k": 7,
-     "n": 12
     },
     "master": {
      "value": 0.5,
@@ -594,6 +594,11 @@
      "k": 2,
      "n": 5
     },
+    "pin": {
+     "value": 0.4,
+     "k": 2,
+     "n": 5
+    },
     "discoveredAttack": {
      "value": 0.5,
      "k": 2,
@@ -604,20 +609,15 @@
      "k": 1,
      "n": 4
     },
+    "veryLong": {
+     "value": 0.5,
+     "k": 2,
+     "n": 4
+    },
     "deflection": {
      "value": 0.75,
      "k": 3,
      "n": 4
-    },
-    "pin": {
-     "value": 0.25,
-     "k": 1,
-     "n": 4
-    },
-    "veryLong": {
-     "value": 0.333,
-     "k": 1,
-     "n": 3
     },
     "attraction": {
      "value": 0.333,
@@ -644,6 +644,11 @@
      "k": 2,
      "n": 3
     },
+    "clearance": {
+     "value": 0.667,
+     "k": 2,
+     "n": 3
+    },
     "queensideAttack": {
      "value": 0.5,
      "k": 1,
@@ -655,11 +660,6 @@
      "n": 2
     },
     "skewer": {
-     "value": 0.5,
-     "k": 1,
-     "n": 2
-    },
-    "clearance": {
      "value": 0.5,
      "k": 1,
      "n": 2
@@ -742,26 +742,26 @@
    }
   },
   "last12Months": {
-   "n": 34,
+   "n": 36,
    "winRate": {
-    "value": 0.412,
-    "k": 14,
-    "n": 34
+    "value": 0.417,
+    "k": 15,
+    "n": 36
    },
    "avgPuzzleRating": {
-    "value": 1663.0,
-    "n": 34
+    "value": 1659.0,
+    "n": 36
    },
    "themes": {
     "endgame": {
-     "value": 0.438,
-     "k": 7,
-     "n": 16
+     "value": 0.444,
+     "k": 8,
+     "n": 18
     },
     "short": {
-     "value": 0.562,
+     "value": 0.529,
      "k": 9,
-     "n": 16
+     "n": 17
     },
     "middlegame": {
      "value": 0.4,
@@ -773,15 +773,15 @@
      "k": 4,
      "n": 14
     },
+    "crushing": {
+     "value": 0.571,
+     "k": 8,
+     "n": 14
+    },
     "advantage": {
      "value": 0.357,
      "k": 5,
      "n": 14
-    },
-    "crushing": {
-     "value": 0.583,
-     "k": 7,
-     "n": 12
     },
     "master": {
      "value": 0.5,
@@ -798,6 +798,11 @@
      "k": 2,
      "n": 5
     },
+    "pin": {
+     "value": 0.4,
+     "k": 2,
+     "n": 5
+    },
     "discoveredAttack": {
      "value": 0.5,
      "k": 2,
@@ -808,20 +813,15 @@
      "k": 1,
      "n": 4
     },
+    "veryLong": {
+     "value": 0.5,
+     "k": 2,
+     "n": 4
+    },
     "deflection": {
      "value": 0.75,
      "k": 3,
      "n": 4
-    },
-    "pin": {
-     "value": 0.25,
-     "k": 1,
-     "n": 4
-    },
-    "veryLong": {
-     "value": 0.333,
-     "k": 1,
-     "n": 3
     },
     "attraction": {
      "value": 0.333,
@@ -848,6 +848,11 @@
      "k": 2,
      "n": 3
     },
+    "clearance": {
+     "value": 0.667,
+     "k": 2,
+     "n": 3
+    },
     "queensideAttack": {
      "value": 0.5,
      "k": 1,
@@ -859,11 +864,6 @@
      "n": 2
     },
     "skewer": {
-     "value": 0.5,
-     "k": 1,
-     "n": 2
-    },
-    "clearance": {
      "value": 0.5,
      "k": 1,
      "n": 2
@@ -946,36 +946,36 @@
    }
   },
   "allTime": {
-   "n": 61,
+   "n": 63,
    "winRate": {
-    "value": 0.459,
-    "k": 28,
-    "n": 61
+    "value": 0.46,
+    "k": 29,
+    "n": 63
    },
    "avgPuzzleRating": {
-    "value": 1677.0,
-    "n": 61
+    "value": 1674.0,
+    "n": 63
    },
    "themes": {
     "short": {
-     "value": 0.562,
+     "value": 0.545,
      "k": 18,
-     "n": 32
+     "n": 33
+    },
+    "endgame": {
+     "value": 0.419,
+     "k": 13,
+     "n": 31
+    },
+    "crushing": {
+     "value": 0.5,
+     "k": 15,
+     "n": 30
     },
     "middlegame": {
      "value": 0.517,
      "k": 15,
      "n": 29
-    },
-    "endgame": {
-     "value": 0.414,
-     "k": 12,
-     "n": 29
-    },
-    "crushing": {
-     "value": 0.5,
-     "k": 14,
-     "n": 28
     },
     "advantage": {
      "value": 0.455,
@@ -992,24 +992,24 @@
      "k": 5,
      "n": 12
     },
+    "veryLong": {
+     "value": 0.5,
+     "k": 5,
+     "n": 10
+    },
     "fork": {
      "value": 0.444,
      "k": 4,
      "n": 9
     },
-    "veryLong": {
-     "value": 0.444,
+    "pin": {
+     "value": 0.5,
      "k": 4,
-     "n": 9
+     "n": 8
     },
     "deflection": {
      "value": 0.571,
      "k": 4,
-     "n": 7
-    },
-    "pin": {
-     "value": 0.429,
-     "k": 3,
      "n": 7
     },
     "sacrifice": {
@@ -1037,6 +1037,11 @@
      "k": 3,
      "n": 5
     },
+    "clearance": {
+     "value": 0.75,
+     "k": 3,
+     "n": 4
+    },
     "skewer": {
      "value": 0.333,
      "k": 1,
@@ -1048,11 +1053,6 @@
      "n": 3
     },
     "intermezzo": {
-     "value": 0.667,
-     "k": 2,
-     "n": 3
-    },
-    "clearance": {
      "value": 0.667,
      "k": 2,
      "n": 3
@@ -1241,6 +1241,10 @@
    [
     "2026-12-01",
     1564
+   ],
+   [
+    "2026-12-02",
+    1564
    ]
   ]
  },
@@ -1267,6 +1271,56 @@
    "n": 0
   }
  },
+ "selfAnalysis": {
+  "last4Weeks": {
+   "games": 3,
+   "reviewedGames": 1,
+   "criticalMomentsFoundShare": {
+    "value": 0.75,
+    "k": 3,
+    "n": 4
+   },
+   "missedTactical": 1,
+   "missedOther": 0,
+   "unconfirmedMarkShare": {
+    "value": 0.4,
+    "k": 4,
+    "n": 10
+   }
+  },
+  "last12Months": {
+   "games": 3,
+   "reviewedGames": 1,
+   "criticalMomentsFoundShare": {
+    "value": 0.75,
+    "k": 3,
+    "n": 4
+   },
+   "missedTactical": 1,
+   "missedOther": 0,
+   "unconfirmedMarkShare": {
+    "value": 0.4,
+    "k": 4,
+    "n": 10
+   }
+  },
+  "allTime": {
+   "games": 3,
+   "reviewedGames": 1,
+   "criticalMomentsFoundShare": {
+    "value": 0.75,
+    "k": 3,
+    "n": 4
+   },
+   "missedTactical": 1,
+   "missedOther": 0,
+   "unconfirmedMarkShare": {
+    "value": 0.4,
+    "k": 4,
+    "n": 10
+   }
+  }
+ },
  "weeklySeries": [
   {
    "week": "2016-W52",
@@ -1274,6 +1328,9 @@
    "correspondence.blundersPerGame": 0.0,
    "correspondence.timePressureErrorShare": null,
    "correspondence.accuracy": 87.0,
+   "selfAnalysis.games": 0,
+   "selfAnalysis.reviewedGames": 0,
+   "selfAnalysis.criticalMomentsFoundShare": null,
    "puzzles.n": 0,
    "puzzles.winRate": null
   },
@@ -1283,6 +1340,9 @@
    "correspondence.blundersPerGame": 12.0,
    "correspondence.timePressureErrorShare": null,
    "correspondence.accuracy": 49.0,
+   "selfAnalysis.games": 0,
+   "selfAnalysis.reviewedGames": 0,
+   "selfAnalysis.criticalMomentsFoundShare": null,
    "puzzles.n": 0,
    "puzzles.winRate": null
   },
@@ -1292,6 +1352,9 @@
    "correspondence.blundersPerGame": 9.0,
    "correspondence.timePressureErrorShare": null,
    "correspondence.accuracy": 48.2,
+   "selfAnalysis.games": 0,
+   "selfAnalysis.reviewedGames": 0,
+   "selfAnalysis.criticalMomentsFoundShare": null,
    "puzzles.n": 0,
    "puzzles.winRate": null
   },
@@ -1301,6 +1364,9 @@
    "correspondence.blundersPerGame": 2.0,
    "correspondence.timePressureErrorShare": null,
    "correspondence.accuracy": 64.8,
+   "selfAnalysis.games": 0,
+   "selfAnalysis.reviewedGames": 0,
+   "selfAnalysis.criticalMomentsFoundShare": null,
    "puzzles.n": 0,
    "puzzles.winRate": null
   },
@@ -1310,6 +1376,9 @@
    "correspondence.blundersPerGame": 1.0,
    "correspondence.timePressureErrorShare": null,
    "correspondence.accuracy": 86.3,
+   "selfAnalysis.games": 0,
+   "selfAnalysis.reviewedGames": 0,
+   "selfAnalysis.criticalMomentsFoundShare": null,
    "puzzles.n": 0,
    "puzzles.winRate": null
   },
@@ -1319,6 +1388,9 @@
    "correspondence.blundersPerGame": 1.0,
    "correspondence.timePressureErrorShare": null,
    "correspondence.accuracy": 67.9,
+   "selfAnalysis.games": 0,
+   "selfAnalysis.reviewedGames": 0,
+   "selfAnalysis.criticalMomentsFoundShare": null,
    "puzzles.n": 0,
    "puzzles.winRate": null
   },
@@ -1328,6 +1400,9 @@
    "correspondence.blundersPerGame": 2.0,
    "correspondence.timePressureErrorShare": null,
    "correspondence.accuracy": 72.5,
+   "selfAnalysis.games": 0,
+   "selfAnalysis.reviewedGames": 0,
+   "selfAnalysis.criticalMomentsFoundShare": null,
    "puzzles.n": 0,
    "puzzles.winRate": null
   },
@@ -1337,11 +1412,17 @@
    "correspondence.blundersPerGame": 0.0,
    "correspondence.timePressureErrorShare": null,
    "correspondence.accuracy": 90.3,
+   "selfAnalysis.games": 0,
+   "selfAnalysis.reviewedGames": 0,
+   "selfAnalysis.criticalMomentsFoundShare": null,
    "puzzles.n": 0,
    "puzzles.winRate": null
   },
   {
    "week": "2021-W41",
+   "selfAnalysis.games": 0,
+   "selfAnalysis.reviewedGames": 0,
+   "selfAnalysis.criticalMomentsFoundShare": null,
    "puzzles.n": 7,
    "puzzles.winRate": 0.571
   },
@@ -1351,11 +1432,17 @@
    "correspondence.blundersPerGame": 5.0,
    "correspondence.timePressureErrorShare": null,
    "correspondence.accuracy": 69.8,
+   "selfAnalysis.games": 0,
+   "selfAnalysis.reviewedGames": 0,
+   "selfAnalysis.criticalMomentsFoundShare": null,
    "puzzles.n": 5,
    "puzzles.winRate": 0.6
   },
   {
    "week": "2025-W01",
+   "selfAnalysis.games": 0,
+   "selfAnalysis.reviewedGames": 0,
+   "selfAnalysis.criticalMomentsFoundShare": null,
    "puzzles.n": 5,
    "puzzles.winRate": 0.6
   },
@@ -1365,6 +1452,9 @@
    "correspondence.blundersPerGame": 1.0,
    "correspondence.timePressureErrorShare": null,
    "correspondence.accuracy": 91.4,
+   "selfAnalysis.games": 0,
+   "selfAnalysis.reviewedGames": 0,
+   "selfAnalysis.criticalMomentsFoundShare": null,
    "puzzles.n": 10,
    "puzzles.winRate": 0.4
   },
@@ -1374,6 +1464,9 @@
    "correspondence.blundersPerGame": 3.0,
    "correspondence.timePressureErrorShare": null,
    "correspondence.accuracy": 76.7,
+   "selfAnalysis.games": 0,
+   "selfAnalysis.reviewedGames": 0,
+   "selfAnalysis.criticalMomentsFoundShare": null,
    "puzzles.n": 0,
    "puzzles.winRate": null
   },
@@ -1383,6 +1476,9 @@
    "rapid.blundersPerGame": 1.5,
    "rapid.timePressureErrorShare": 0.0,
    "rapid.accuracy": 74.0,
+   "selfAnalysis.games": 2,
+   "selfAnalysis.reviewedGames": 0,
+   "selfAnalysis.criticalMomentsFoundShare": 0.0,
    "puzzles.n": 22,
    "puzzles.winRate": 0.5
   },
@@ -1392,8 +1488,11 @@
    "rapid.blundersPerGame": 3.0,
    "rapid.timePressureErrorShare": 0.0,
    "rapid.accuracy": 80.4,
-   "puzzles.n": 12,
-   "puzzles.winRate": 0.25
+   "selfAnalysis.games": 1,
+   "selfAnalysis.reviewedGames": 1,
+   "selfAnalysis.criticalMomentsFoundShare": 1.0,
+   "puzzles.n": 14,
+   "puzzles.winRate": 0.286
   }
  ],
  "weekVerdicts": [

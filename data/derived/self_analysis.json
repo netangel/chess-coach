@@ -1,0 +1,116 @@
+{
+ "games": [
+  {
+   "gameId": "dPNmKRLR",
+   "perf": "rapid",
+   "createdAt": 1795874752502,
+   "week": "2026-W48",
+   "playerColor": "white",
+   "chapterUrl": "https://lichess.org/study/IElg3khy/1GCcvFgx",
+   "marks": [],
+   "conclusion": null,
+   "engineComments": 0,
+   "reviewed": false,
+   "engine": {
+    "critical": 1,
+    "found": 0,
+    "missed": [
+     {
+      "ply": 19,
+      "san": "Be3",
+      "class": "blunder",
+      "tags": [
+       "tactics.hangingPiece"
+      ],
+      "tactical": true
+     }
+    ],
+    "unconfirmedMarks": []
+   }
+  },
+  {
+   "gameId": "le6QbAHJ",
+   "perf": "rapid",
+   "createdAt": 1796157756451,
+   "week": "2026-W49",
+   "playerColor": "black",
+   "chapterUrl": "https://lichess.org/study/IElg3khy/YjiUAww6",
+   "marks": [
+    {
+     "ply": 6,
+     "san": "Nf6",
+     "nag": "?!",
+     "comment": "Unclear idea"
+    },
+    {
+     "ply": 8,
+     "san": "Nxe4",
+     "nag": "??",
+     "comment": "вообще нет причины для такого хода. лучше"
+    },
+    {
+     "ply": 10,
+     "san": "Qe7",
+     "nag": "?",
+     "comment": "бессмысленный ход"
+    },
+    {
+     "ply": 12,
+     "san": "Qf6",
+     "nag": "?!",
+     "comment": "еще один бессмысленный ход. лучше"
+    },
+    {
+     "ply": 16,
+     "san": "Qxf7",
+     "nag": "?!",
+     "comment": "можно было уйти Kd8?"
+    },
+    {
+     "ply": 32,
+     "san": "Nd4",
+     "nag": "?!",
+     "comment": "лучше Rh5?"
+    },
+    {
+     "ply": 38,
+     "san": "d5",
+     "nag": "?!",
+     "comment": "почему опять не Rh5?"
+    },
+    {
+     "ply": 42,
+     "san": "d4",
+     "nag": "?",
+     "comment": ""
+    },
+    {
+     "ply": 46,
+     "san": "Bd7",
+     "nag": "?",
+     "comment": "Почему не Bxd3"
+    },
+    {
+     "ply": 52,
+     "san": "Kh6",
+     "nag": "??",
+     "comment": "надо было Kxf6!!!"
+    }
+   ],
+   "conclusion": "глупые ошибки в начале партии, потеря ферзя, хотя и с разменом на слона и коня.\nво второй половине стало спокойнее (меньше фигур) и противник много ошибался",
+   "engineComments": 0,
+   "reviewed": true,
+   "engine": {
+    "critical": 3,
+    "found": 3,
+    "missed": [],
+    "unconfirmedMarks": [
+     32,
+     38,
+     42,
+     46
+    ]
+   }
+  }
+ ]
+}

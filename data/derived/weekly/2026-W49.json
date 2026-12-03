@@ -91,26 +91,26 @@
   }
  },
  "puzzles": {
-  "n": 12,
+  "n": 14,
   "winRate": {
-   "value": 0.25,
-   "k": 3,
-   "n": 12
+   "value": 0.286,
+   "k": 4,
+   "n": 14
   },
   "avgPuzzleRating": {
-   "value": 1615.0,
-   "n": 12
+   "value": 1611.0,
+   "n": 14
   },
   "themes": {
    "endgame": {
-    "value": 0.286,
-    "k": 2,
-    "n": 7
+    "value": 0.333,
+    "k": 3,
+    "n": 9
    },
    "crushing": {
     "value": 0.5,
-    "k": 3,
-    "n": 6
+    "k": 4,
+    "n": 8
    },
    "long": {
     "value": 0.167,
@@ -118,9 +118,9 @@
     "n": 6
    },
    "short": {
-    "value": 0.25,
+    "value": 0.2,
     "k": 1,
-    "n": 4
+    "n": 5
    },
    "master": {
     "value": 0.5,
@@ -138,9 +138,9 @@
     "n": 3
    },
    "pin": {
-    "value": 0.0,
-    "k": 0,
-    "n": 2
+    "value": 0.333,
+    "k": 1,
+    "n": 3
    },
    "rookEndgame": {
     "value": 0.5,
@@ -150,6 +150,16 @@
    "defensiveMove": {
     "value": 0.0,
     "k": 0,
+    "n": 2
+   },
+   "veryLong": {
+    "value": 1.0,
+    "k": 2,
+    "n": 2
+   },
+   "clearance": {
+    "value": 0.5,
+    "k": 1,
     "n": 2
    },
    "zugzwang": {
@@ -197,19 +207,9 @@
     "k": 1,
     "n": 1
    },
-   "veryLong": {
-    "value": 1.0,
-    "k": 1,
-    "n": 1
-   },
    "kingsideAttack": {
     "value": 1.0,
     "k": 1,
-    "n": 1
-   },
-   "clearance": {
-    "value": 0.0,
-    "k": 0,
     "n": 1
    },
    "mateIn2": {
@@ -241,6 +241,22 @@
    "n": 0
   }
  },
+ "selfAnalysis": {
+  "games": 1,
+  "reviewedGames": 1,
+  "criticalMomentsFoundShare": {
+   "value": 1.0,
+   "k": 3,
+   "n": 3
+  },
+  "missedTactical": 0,
+  "missedOther": 0,
+  "unconfirmedMarkShare": {
+   "value": 0.4,
+   "k": 4,
+   "n": 10
+  }
+ },
  "done": {
   "verdict": "Missed",
   "status": "in_progress",
@@ -256,13 +272,13 @@
     "planned": 3
    },
    "trainingDays": {
-    "value": 1,
+    "value": 2,
     "target": 5,
     "met": false,
     "selfReported": 0
    },
    "focusPuzzles": {
-    "value": 12,
+    "value": 14,
     "target": 60,
     "met": false,
     "themes": "all"
@@ -275,7 +291,7 @@
    },
    "gameReviews": {
     "tracked": false,
-    "note": "waits for issue #7 (reviewedGames)"
+    "from": "2026-W50"
    }
   },
   "energy": 4,

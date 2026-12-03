@@ -275,5 +275,21 @@
    "k": 0,
    "n": 0
   }
+ },
+ "selfAnalysis": {
+  "games": 2,
+  "reviewedGames": 0,
+  "criticalMomentsFoundShare": {
+   "value": 0.0,
+   "k": 0,
+   "n": 1
+  },
+  "missedTactical": 1,
+  "missedOther": 0,
+  "unconfirmedMarkShare": {
+   "value": null,
+   "k": 0,
+   "n": 0
+  }
  }
 }
