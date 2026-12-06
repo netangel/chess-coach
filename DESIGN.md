@@ -470,7 +470,7 @@ Build: `site/` → `dist/` in `nightly.yml`, deployed with `actions/deploy-pages
 ## 11. Workflows
 
 **`nightly.yml`** (cron ~03:00 UTC + manual dispatch): checkout → setup uv + cached Stockfish → `python -m pipeline all` → commit `data/` if changed (`[skip ci]`) → build & deploy site.
-**`weekly.yml`** (Sunday ~16:00 UTC): snapshots → diagnose → open check-in issue (§7.3) → commit.
+**`weekly.yml`** (manual dispatch only, on Sunday after the check-in is closed and before the review): full pipeline → snapshots → diagnose → open check-in issue (§7.3) → commit.
 **`checkin.yml`** (on issue closed with label `checkin`): parse → `reviews.jsonl` → commit.
 Concurrency group `pipeline` so runs never overlap (respects the one-request-at-a-time rule too).
 

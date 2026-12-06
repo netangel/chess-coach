@@ -42,7 +42,7 @@ uv run pytest && uv run ruff check .
 ## Automation (GitHub Actions)
 
 - `nightly.yml` (~03:17 UTC): sync → analyze → mistakes → metrics, then commits `data/` to `main`.
-- `weekly.yml` (Sunday ~16:07 UTC): the same plus Storm/puzzle snapshot and diagnosis.
+- `weekly.yml` (manual dispatch, Sunday after the check-in is closed): the same plus Storm/puzzle snapshot and diagnosis.
 - Both use the official Stockfish 19 binary (SHA-256 pinned, cached) and the `LICHESS_TOKEN`
   repo secret, share the `pipeline` concurrency group, and can be started by hand from the
   Actions tab ("Run workflow"; untick *push* for a dry run that only logs the commit).

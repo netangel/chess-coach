@@ -1,9 +1,7 @@
 name: weekly
 
 on:
-  schedule:
-    - cron: "7 16 * * 0"   # Sunday ~16:00 UTC, before the weekly review
-  workflow_dispatch:
+  workflow_dispatch:   # manual only: run it on Sunday after closing the check-in, before the review
     inputs:
       push:
         description: "Push the data commit (false = dry run)"
