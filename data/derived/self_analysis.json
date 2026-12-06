@@ -111,6 +111,87 @@
      46
     ]
    }
+  },
+  {
+   "gameId": "um7G8F2t",
+   "perf": "rapid",
+   "createdAt": 1796329749813,
+   "week": "2026-W49",
+   "playerColor": "white",
+   "chapterUrl": "https://lichess.org/study/IElg3khy/9VQmQGyl",
+   "marks": [
+    {
+     "ply": 15,
+     "san": "Qe6",
+     "nag": "??",
+     "comment": "Отвлекся на разговор. После этого партию было сложно продолжать."
+    },
+    {
+     "ply": 17,
+     "san": "Bc4",
+     "nag": "?",
+     "comment": "лучше было бы dxe6!"
+    }
+   ],
+   "conclusion": "отвлекся, партия фактически проиграна. В итоге незаслуженная ничья",
+   "engineComments": 0,
+   "reviewed": true,
+   "engine": {
+    "critical": 2,
+    "found": 1,
+    "missed": [
+     {
+      "ply": 11,
+      "san": "Qe2",
+      "class": "blunder",
+      "tags": [
+       "middlegame.conversion"
+      ],
+      "tactical": false
+     }
+    ],
+    "unconfirmedMarks": []
+   }
+  },
+  {
+   "gameId": "rCTLh1zD",
+   "perf": "rapid",
+   "createdAt": 1796330407444,
+   "week": "2026-W49",
+   "playerColor": "black",
+   "chapterUrl": "https://lichess.org/study/IElg3khy/598Z9V9A",
+   "marks": [
+    {
+     "ply": 8,
+     "san": "d5",
+     "nag": "?",
+     "comment": "Лучше: Be7?"
+    },
+    {
+     "ply": 14,
+     "san": "Qxf6",
+     "nag": "?",
+     "comment": "Лучше gxf6 ?"
+    },
+    {
+     "ply": 22,
+     "san": "Qf5",
+     "nag": "??",
+     "comment": "Бестолковый ход, потеря слона"
+    }
+   ],
+   "conclusion": null,
+   "engineComments": 0,
+   "reviewed": false,
+   "engine": {
+    "critical": 1,
+    "found": 1,
+    "missed": [],
+    "unconfirmedMarks": [
+     14,
+     22
+    ]
+   }
   }
  ]
 }

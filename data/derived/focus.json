@@ -17,9 +17,9 @@
     "games": 6
    },
    "baseline": {
-    "value": 2.0,
-    "n": 3,
-    "items": 3
+    "value": 1.8,
+    "n": 5,
+    "items": 5
    },
    "current": {
     "value": null,
@@ -29,7 +29,7 @@
    "target": {
     "op": "mul",
     "value": 0.7,
-    "resolved": 1.4
+    "resolved": 1.26
    },
    "status": "measuring"
   },
@@ -73,7 +73,7 @@
    "baseline": {
     "value": 0.5,
     "n": 2,
-    "items": 3
+    "items": 5
    },
    "current": {
     "value": null,
