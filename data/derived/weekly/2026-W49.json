@@ -256,9 +256,9 @@
  },
  "reviews": {
   "successRate": {
-   "value": 1.0,
-   "k": 2,
-   "n": 2
+   "value": 0.7,
+   "k": 7,
+   "n": 10
   },
   "retrySuccessRate": {
    "value": null,
@@ -297,10 +297,10 @@
     "planned": 3
    },
    "trainingDays": {
-    "value": 3,
+    "value": 6,
     "target": 5,
-    "met": false,
-    "selfReported": 0
+    "met": true,
+    "selfReported": 5
    },
    "focusPuzzles": {
     "value": 19,
@@ -310,9 +310,9 @@
    },
    "checkin": {
     "closed": true,
-    "answered": 2,
-    "skipped": 33,
-    "met": false
+    "answered": 10,
+    "skipped": 0,
+    "met": true
    },
    "gameReviews": {
     "tracked": false,
