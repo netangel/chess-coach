@@ -284,7 +284,7 @@
  },
  "done": {
   "verdict": "Partial",
-  "status": "in_progress",
+  "status": "complete",
   "focus": [
    "calculation.candidate-moves",
    "middlegame.conversion"
@@ -321,6 +321,9 @@
   },
   "energy": 4,
   "note": "Начало на оптимизме. Понял, что за много лет забыл – какая вообще стратегия у черных и белых. Играл блицы в основном по инерции, \"вторым\" номером, без особого представления что именно я хочу сделать",
-  "streak": null
+  "streak": {
+   "verdict": "Partial",
+   "weeks": 1
+  }
  }
 }

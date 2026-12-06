@@ -8,8 +8,8 @@
     "lastDate": 1796295987038,
     "count": 68
   },
-  "ratingsFetchedAt": 1796471876762,
-  "lastSyncAt": 1796471876861,
+  "ratingsFetchedAt": 1796558087616,
+  "lastSyncAt": 1796558087716,
   "token": {
     "expiresAt": null,
     "scopes": [
@@ -36,9 +36,12 @@
       "dPNmKRLR-19": "IgCWUXWt",
       "le6QbAHJ-52": "2NyVxP5p",
       "le6QbAHJ-8": "6wOhGE5f",
-      "le6QbAHJ-18": "Xr5t1JKN"
+      "le6QbAHJ-18": "Xr5t1JKN",
+      "um7G8F2t-15": "J4SiHv52",
+      "um7G8F2t-11": "2xYojXnD",
+      "rCTLh1zD-10": "5Uqnbmrb"
     },
-    "publishedAt": 1796219188052,
+    "publishedAt": 1796558089136,
     "format": 2
   }
 }
