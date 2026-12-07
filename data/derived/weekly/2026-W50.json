@@ -1,0 +1,89 @@
+{
+ "week": "2026-W50",
+ "games": {},
+ "puzzles": {
+  "n": 0,
+  "winRate": {
+   "value": null,
+   "k": 0,
+   "n": 0
+  },
+  "avgPuzzleRating": {
+   "value": null,
+   "n": 0
+  },
+  "themes": {}
+ },
+ "reviews": {
+  "successRate": {
+   "value": null,
+   "k": 0,
+   "n": 0
+  },
+  "retrySuccessRate": {
+   "value": null,
+   "k": 0,
+   "n": 0
+  }
+ },
+ "selfAnalysis": {
+  "games": 0,
+  "reviewedGames": 0,
+  "criticalMomentsFoundShare": {
+   "value": null,
+   "k": 0,
+   "n": 0
+  },
+  "missedTactical": 0,
+  "missedOther": 0,
+  "unconfirmedMarkShare": {
+   "value": null,
+   "k": 0,
+   "n": 0
+  }
+ },
+ "done": {
+  "verdict": "Missed",
+  "status": "in_progress",
+  "focus": [
+   "calculation.candidate-moves",
+   "middlegame.conversion"
+  ],
+  "criteria": {
+   "games": {
+    "value": 0,
+    "target": 2,
+    "met": false,
+    "planned": 3
+   },
+   "trainingDays": {
+    "value": 0,
+    "target": 5,
+    "met": false,
+    "selfReported": 0
+   },
+   "focusPuzzles": {
+    "value": 0,
+    "target": 20,
+    "met": false,
+    "themes": "all"
+   },
+   "checkin": {
+    "closed": false,
+    "answered": 0,
+    "skipped": 0,
+    "met": false
+   },
+   "gameReviews": {
+    "value": 0,
+    "target": 2,
+    "met": false,
+    "games": 0,
+    "unreviewed": []
+   }
+  },
+  "energy": null,
+  "note": null,
+  "streak": null
+ }
+}
