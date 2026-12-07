@@ -291,7 +291,44 @@ function renderFooter(d) {
   $("subtitle").textContent = `${d.username} · ${PERF_RU[d.mainPerf] || d.mainPerf} 15+10${d.plan?.week ? ` · план ${d.plan.week}` : ""}`;
 }
 
+// Status of the GitHub Actions workflows, read live from the public API (not from dashboard.json:
+// the site is built inside those runs, before they finish).
+const REPO = "netangel/chess-coach";
+// nightly runs at ~03:17 UTC; older than 30 h means today's run is missing.
+const RUN_WORKFLOWS = [{ file: "nightly.yml", label: "nightly", staleHours: 30 }];
+
+function runWhen(ts) {
+  const d = new Date(ts);
+  const day = (x) => new Date(x.getFullYear(), x.getMonth(), x.getDate());
+  const ago = Math.round((day(new Date()) - day(d)) / 86400000);
+  const time = d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+  if (ago === 0) return `сегодня ${time}`;
+  if (ago === 1) return `вчера ${time}`;
+  return d.toLocaleDateString("ru-RU", { day: "numeric", month: "short" });
+}
+
+async function runChip({ file, label, staleHours }) {
+  const res = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${file}/runs?branch=main&per_page=1`);
+  if (!res.ok) throw new Error(`${file}: HTTP ${res.status}`);
+  const run = (await res.json()).workflow_runs?.[0];
+  if (!run) return `<span class="chip off">${esc(label)}: не запускался</span>`;
+  const stale = Date.now() - new Date(run.updated_at) > staleHours * 3600000;
+  const [cls, state] =
+    run.status !== "completed" ? ["run", "идёт…"]
+    : run.conclusion === "success" ? [stale ? "off" : "ok", "✓"]
+    : run.conclusion === "cancelled" ? ["off", "отменён"]
+    : ["miss", "✗ ошибка"];
+  const title = `${run.event} · ${run.conclusion || run.status} · ${new Date(run.updated_at).toLocaleString("ru-RU")}`;
+  return `<a class="chip ${cls}" href="${esc(safeUrl(run.html_url))}" title="${esc(title)}">${esc(label)} ${state} · ${esc(runWhen(run.updated_at))}</a>`;
+}
+
+async function renderRuns() {
+  const chips = await Promise.all(RUN_WORKFLOWS.map((w) => runChip(w).catch((e) => (console.error(e), ""))));
+  $("runs").innerHTML = chips.join(" ");
+}
+
 async function main() {
+  renderRuns();
   try {
     const res = await fetch("dashboard.json", { cache: "no-store" });
     const d = await res.json();
