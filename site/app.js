@@ -294,7 +294,8 @@ function renderFooter(d) {
 // Status of the GitHub Actions workflows, read live from the public API (not from dashboard.json:
 // the site is built inside those runs, before they finish).
 const REPO = "netangel/chess-coach";
-const RUN_WORKFLOWS = [{ file: "weekly.yml", label: "weekly", staleDays: 7 }];
+// nightly runs at ~03:17 UTC; older than 30 h means today's run is missing.
+const RUN_WORKFLOWS = [{ file: "nightly.yml", label: "nightly", staleHours: 30 }];
 
 function runWhen(ts) {
   const d = new Date(ts);
@@ -306,12 +307,12 @@ function runWhen(ts) {
   return d.toLocaleDateString("ru-RU", { day: "numeric", month: "short" });
 }
 
-async function runChip({ file, label, staleDays }) {
+async function runChip({ file, label, staleHours }) {
   const res = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${file}/runs?branch=main&per_page=1`);
   if (!res.ok) throw new Error(`${file}: HTTP ${res.status}`);
   const run = (await res.json()).workflow_runs?.[0];
   if (!run) return `<span class="chip off">${esc(label)}: не запускался</span>`;
-  const stale = Date.now() - new Date(run.updated_at) > staleDays * 86400000;
+  const stale = Date.now() - new Date(run.updated_at) > staleHours * 3600000;
   const [cls, state] =
     run.status !== "completed" ? ["run", "идёт…"]
     : run.conclusion === "success" ? [stale ? "off" : "ok", "✓"]
