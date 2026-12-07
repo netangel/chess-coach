@@ -2,17 +2,113 @@
  "week": "2026-W50",
  "games": {},
  "puzzles": {
-  "n": 0,
+  "n": 7,
   "winRate": {
-   "value": null,
-   "k": 0,
-   "n": 0
+   "value": 0.571,
+   "k": 4,
+   "n": 7
   },
   "avgPuzzleRating": {
-   "value": null,
-   "n": 0
+   "value": 1619.0,
+   "n": 7
   },
-  "themes": {}
+  "themes": {
+   "long": {
+    "value": 0.5,
+    "k": 3,
+    "n": 6
+   },
+   "middlegame": {
+    "value": 0.6,
+    "k": 3,
+    "n": 5
+   },
+   "sacrifice": {
+    "value": 0.667,
+    "k": 2,
+    "n": 3
+   },
+   "advantage": {
+    "value": 0.333,
+    "k": 1,
+    "n": 3
+   },
+   "mateIn3": {
+    "value": 1.0,
+    "k": 2,
+    "n": 2
+   },
+   "fork": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2
+   },
+   "crushing": {
+    "value": 0.5,
+    "k": 1,
+    "n": 2
+   },
+   "discoveredCheck": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "attraction": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "doubleCheck": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "queensideAttack": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "operaMate": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "deflection": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "endgame": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "rookEndgame": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "opening": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   },
+   "capturingDefender": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   },
+   "epauletteMate": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "short": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   }
+  }
  },
  "reviews": {
   "successRate": {
@@ -57,13 +153,13 @@
     "planned": 3
    },
    "trainingDays": {
-    "value": 0,
+    "value": 1,
     "target": 5,
     "met": false,
     "selfReported": 0
    },
    "focusPuzzles": {
-    "value": 0,
+    "value": 7,
     "target": 20,
     "met": false,
     "themes": "all"
