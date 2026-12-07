@@ -50,6 +50,9 @@ a { color: var(--accent); }
 .top { padding: 20px 0 8px; }
 .top h1 { margin: 0; font-size: 1.5rem; }
 .sub { margin: 2px 0 0; color: var(--muted); font-size: .9rem; }
+.runs { margin: 6px 0 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.runs:empty { display: none; }
+.runs a.chip { text-decoration: none; }
 
 .card {
   background: var(--card);
@@ -136,6 +139,7 @@ details summary { cursor: pointer; color: var(--accent); }
 .chip.ok { color: var(--accent); background: var(--accent-soft); border-color: transparent; }
 .chip.miss { color: var(--warn); background: var(--warn-soft); border-color: transparent; }
 .chip.off { color: var(--muted); }
+.chip.run { color: var(--ink); border-style: dashed; }
 .v-done { color: var(--accent); font-weight: 700; }
 .v-partial { color: var(--warn); font-weight: 700; }
 .v-missed { color: var(--bad); font-weight: 700; }
