@@ -2,58 +2,68 @@
  "week": "2026-W50",
  "games": {},
  "puzzles": {
-  "n": 7,
+  "n": 13,
   "winRate": {
-   "value": 0.571,
-   "k": 4,
-   "n": 7
+   "value": 0.615,
+   "k": 8,
+   "n": 13
   },
   "avgPuzzleRating": {
-   "value": 1619.0,
-   "n": 7
+   "value": 1648.0,
+   "n": 13
   },
   "themes": {
    "long": {
     "value": 0.5,
-    "k": 3,
-    "n": 6
+    "k": 4,
+    "n": 8
    },
    "middlegame": {
-    "value": 0.6,
-    "k": 3,
+    "value": 0.571,
+    "k": 4,
+    "n": 7
+   },
+   "advantage": {
+    "value": 0.4,
+    "k": 2,
+    "n": 5
+   },
+   "endgame": {
+    "value": 0.8,
+    "k": 4,
+    "n": 5
+   },
+   "short": {
+    "value": 0.8,
+    "k": 4,
     "n": 5
    },
    "sacrifice": {
-    "value": 0.667,
+    "value": 0.75,
+    "k": 3,
+    "n": 4
+   },
+   "crushing": {
+    "value": 0.5,
     "k": 2,
+    "n": 4
+   },
+   "mateIn3": {
+    "value": 1.0,
+    "k": 3,
     "n": 3
    },
-   "advantage": {
+   "fork": {
     "value": 0.333,
     "k": 1,
     "n": 3
    },
-   "mateIn3": {
+   "attraction": {
     "value": 1.0,
     "k": 2,
     "n": 2
    },
-   "fork": {
-    "value": 0.0,
-    "k": 0,
-    "n": 2
-   },
-   "crushing": {
-    "value": 0.5,
-    "k": 1,
-    "n": 2
-   },
    "discoveredCheck": {
-    "value": 1.0,
-    "k": 1,
-    "n": 1
-   },
-   "attraction": {
     "value": 1.0,
     "k": 1,
     "n": 1
@@ -78,11 +88,6 @@
     "k": 1,
     "n": 1
    },
-   "endgame": {
-    "value": 1.0,
-    "k": 1,
-    "n": 1
-   },
    "rookEndgame": {
     "value": 1.0,
     "k": 1,
@@ -103,7 +108,22 @@
     "k": 1,
     "n": 1
    },
-   "short": {
+   "advancedPawn": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   },
+   "promotion": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   },
+   "mateIn2": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "queenEndgame": {
     "value": 1.0,
     "k": 1,
     "n": 1
@@ -159,7 +179,7 @@
     "selfReported": 0
    },
    "focusPuzzles": {
-    "value": 7,
+    "value": 13,
     "target": 20,
     "met": false,
     "themes": "all"
