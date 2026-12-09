@@ -5,11 +5,11 @@
     "count": 28
   },
   "puzzles": {
-    "lastDate": 1796681508569,
-    "count": 94
+    "lastDate": 1796759282729,
+    "count": 95
   },
-  "ratingsFetchedAt": 1796740036503,
-  "lastSyncAt": 1796740036643,
+  "ratingsFetchedAt": 1796805689443,
+  "lastSyncAt": 1796805689592,
   "token": {
     "expiresAt": null,
     "scopes": [
@@ -29,19 +29,23 @@
   "study": {
     "studyId": "ubCwtsu5",
     "chapters": {
-      "BJcjXhAE-24": "eGYIJ1UC",
-      "BJcjXhAE-22": "ODfQthsQ",
-      "BJcjXhAE-20": "RSuPLBlo",
-      "BJcjXhAE-26": "TbO9hyZx",
-      "dPNmKRLR-19": "IgCWUXWt",
-      "le6QbAHJ-52": "2NyVxP5p",
-      "le6QbAHJ-8": "6wOhGE5f",
-      "le6QbAHJ-18": "Xr5t1JKN",
       "um7G8F2t-15": "J4SiHv52",
       "um7G8F2t-11": "2xYojXnD",
-      "rCTLh1zD-10": "5Uqnbmrb"
+      "rCTLh1zD-10": "5Uqnbmrb",
+      "uPapSLUh-20": "HEWYDUYJ",
+      "uPapSLUh-22": "960A0VzM",
+      "le6QbAHJ-18": "Xr5t1JKN",
+      "BJcjXhAE-24": "eGYIJ1UC",
+      "QHr5z68y-10": "VmQVCpeP",
+      "BJcjXhAE-22": "ODfQthsQ",
+      "QHr5z68y-20": "66hjXQXh",
+      "le6QbAHJ-52": "2NyVxP5p",
+      "dPNmKRLR-19": "IgCWUXWt",
+      "le6QbAHJ-8": "6wOhGE5f",
+      "BJcjXhAE-20": "RSuPLBlo",
+      "BJcjXhAE-26": "TbO9hyZx"
     },
-    "publishedAt": 1796558089136,
+    "publishedAt": 1796805691390,
     "format": 2
   }
 }
