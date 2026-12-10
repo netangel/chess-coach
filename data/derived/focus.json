@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-09",
+ "asOf": "2026-12-10",
  "week": "2026-W50",
  "focus": [
   "calculation.candidate-moves",
@@ -17,9 +17,9 @@
     "games": 6
    },
    "baseline": {
-    "value": 1.8,
-    "n": 5,
-    "items": 5
+    "value": 3.33,
+    "n": 6,
+    "items": 6
    },
    "current": {
     "value": null,
@@ -29,9 +29,9 @@
    "target": {
     "op": "mul",
     "value": 0.7,
-    "resolved": 1.26
+    "resolved": 2.331
    },
-   "status": "measuring"
+   "status": "insufficient"
   },
   {
    "skill": "calculation.candidate-moves",
@@ -71,9 +71,9 @@
     "winning_games": 3
    },
    "baseline": {
-    "value": 0.5,
-    "n": 2,
-    "items": 5
+    "value": 0.333,
+    "n": 3,
+    "items": 6
    },
    "current": {
     "value": null,
@@ -83,9 +83,9 @@
    "target": {
     "op": "add",
     "value": 0.2,
-    "resolved": 0.7
+    "resolved": 0.533
    },
-   "status": "measuring"
+   "status": "insufficient"
   }
  ],
  "invalid": []
