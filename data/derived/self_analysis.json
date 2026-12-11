@@ -200,128 +200,152 @@
    "week": "2026-W50",
    "playerColor": "white",
    "chapterUrl": "https://lichess.org/study/IElg3khy/5s3qOQPy",
-   "marks": [],
-   "conclusion": null,
+   "marks": [
+    {
+     "ply": 7,
+     "san": "Be3",
+     "nag": "?!",
+     "comment": "[%eval -0.12] Inaccuracy. Nxe5 was best. лучше Nxe5?"
+    },
+    {
+     "ply": 15,
+     "san": "Nc3",
+     "nag": "?!",
+     "comment": "[%eval 1.74] лучше d4?"
+    },
+    {
+     "ply": 19,
+     "san": "Bb5",
+     "nag": "?",
+     "comment": "[%eval 0.79] Mistake. Qd3 was best."
+    },
+    {
+     "ply": 21,
+     "san": "Bxc6",
+     "nag": "?",
+     "comment": "[%eval 0.21] лучше Qf3"
+    },
+    {
+     "ply": 25,
+     "san": "O-O",
+     "nag": "?!",
+     "comment": "[%eval -0.47] Inaccuracy. Qd3 was best."
+    },
+    {
+     "ply": 33,
+     "san": "Qd3",
+     "nag": "??",
+     "comment": "[%eval -6.39] Blunder. Rf3 was best."
+    },
+    {
+     "ply": 35,
+     "san": "Rxf5",
+     "nag": "??",
+     "comment": "[%eval -0.74] Blunder. Nxf5 was best. лучше Qxf5"
+    },
+    {
+     "ply": 39,
+     "san": "Rf3",
+     "nag": "??",
+     "comment": "[%eval -2.32] Blunder. Raf1 was best."
+    },
+    {
+     "ply": 43,
+     "san": "h4",
+     "nag": "??",
+     "comment": "[%eval -4.32] Blunder. Kf2 was best."
+    },
+    {
+     "ply": 45,
+     "san": "Rd1",
+     "nag": "??",
+     "comment": "[%eval -4.41] Blunder. Kf2 was best."
+    },
+    {
+     "ply": 49,
+     "san": "d5",
+     "nag": "?!",
+     "comment": "[%eval -1.17] Inaccuracy. b4 was best."
+    },
+    {
+     "ply": 51,
+     "san": "Rd4",
+     "nag": "?!",
+     "comment": "[%eval -0.05] Inaccuracy. dxc6 was best."
+    },
+    {
+     "ply": 55,
+     "san": "c4",
+     "nag": "??",
+     "comment": "[%eval -2.11] Blunder. Ra4 was best."
+    },
+    {
+     "ply": 59,
+     "san": "Rxh4",
+     "nag": "??",
+     "comment": "[%eval -1.92] Blunder. Kxh4 was best."
+    },
+    {
+     "ply": 73,
+     "san": "Rg3",
+     "nag": "??",
+     "comment": "[%eval -6.24] Blunder. Rh1 was best."
+    },
+    {
+     "ply": 85,
+     "san": "Kg4",
+     "nag": "??",
+     "comment": "[%eval -10.38] Blunder. Rg8 was best."
+    },
+    {
+     "ply": 87,
+     "san": "Rf1",
+     "nag": "??",
+     "comment": "[%eval -4.78] Blunder. Rd1 was best."
+    },
+    {
+     "ply": 89,
+     "san": "Rf3",
+     "nag": "?",
+     "comment": "[%eval -10.16] Mistake. Ra1 was best."
+    },
+    {
+     "ply": 91,
+     "san": "f6",
+     "nag": "?",
+     "comment": "[%eval #-9] Checkmate is now unavoidable. Rg3+ was best."
+    },
+    {
+     "ply": 95,
+     "san": "Kf3",
+     "nag": "??",
+     "comment": "[%eval -8.59] Blunder. Kf5 was best."
+    },
+    {
+     "ply": 99,
+     "san": "Rf3",
+     "nag": "?",
+     "comment": "[%eval #-11] Checkmate is now unavoidable. Ke2 was best."
+    },
+    {
+     "ply": 103,
+     "san": "Kg3",
+     "nag": "?!",
+     "comment": "[%eval #-7] Checkmate is now unavoidable. Kg4 was best."
+    }
+   ],
+   "conclusion": "несколько раз поспешил с разменом, использовал не те фигуры. В спешке не посчитал кто что может брать. Слабый эндшпиль, в какой-то момент потерял темп (один ход)",
    "engineComments": 0,
-   "reviewed": false,
+   "reviewed": true,
    "engine": {
     "critical": 12,
-    "found": 0,
-    "missed": [
-     {
-      "ply": 19,
-      "san": "Bb5",
-      "class": "mistake",
-      "tags": [
-       "tactics.other"
-      ],
-      "tactical": true
-     },
-     {
-      "ply": 33,
-      "san": "Qd3",
-      "class": "blunder",
-      "tags": [
-       "tactics.fork"
-      ],
-      "tactical": true
-     },
-     {
-      "ply": 35,
-      "san": "Rxf5",
-      "class": "blunder",
-      "tags": [
-       "middlegame.conversion"
-      ],
-      "tactical": false
-     },
-     {
-      "ply": 39,
-      "san": "Rf3",
-      "class": "blunder",
-      "tags": [
-       "endgame.rook"
-      ],
-      "tactical": false
-     },
-     {
-      "ply": 43,
-      "san": "h4",
-      "class": "blunder",
-      "tags": [
-       "endgame.rook",
-       "middlegame.defence"
-      ],
-      "tactical": false
-     },
-     {
-      "ply": 45,
-      "san": "Rd1",
-      "class": "blunder",
-      "tags": [
-       "endgame.rook"
-      ],
-      "tactical": false
-     },
-     {
-      "ply": 55,
-      "san": "c4",
-      "class": "blunder",
-      "tags": [
-       "endgame.rook"
-      ],
-      "tactical": false
-     },
-     {
-      "ply": 59,
-      "san": "Rxh4",
-      "class": "blunder",
-      "tags": [
-       "endgame.rook"
-      ],
-      "tactical": false
-     },
-     {
-      "ply": 73,
-      "san": "Rg3",
-      "class": "blunder",
-      "tags": [
-       "endgame.rook"
-      ],
-      "tactical": false
-     },
-     {
-      "ply": 85,
-      "san": "Kg4",
-      "class": "blunder",
-      "tags": [
-       "endgame.rook",
-       "tactics.hangingPiece"
-      ],
-      "tactical": true
-     },
-     {
-      "ply": 87,
-      "san": "Rf1",
-      "class": "blunder",
-      "tags": [
-       "endgame.rook",
-       "middlegame.defence"
-      ],
-      "tactical": false
-     },
-     {
-      "ply": 95,
-      "san": "Kf3",
-      "class": "blunder",
-      "tags": [
-       "endgame.rook",
-       "middlegame.defence"
-      ],
-      "tactical": false
-     }
-    ],
-    "unconfirmedMarks": []
+    "found": 12,
+    "missed": [],
+    "unconfirmedMarks": [
+     15,
+     99,
+     103
+    ]
    }
   }
  ]

@@ -8,8 +8,8 @@
     "lastDate": 1796844853053,
     "count": 102
   },
-  "ratingsFetchedAt": 1796926343101,
-  "lastSyncAt": 1796926343221,
+  "ratingsFetchedAt": 1796979574695,
+  "lastSyncAt": 1796979574795,
   "token": {
     "expiresAt": null,
     "scopes": [
@@ -43,9 +43,21 @@
       "dPNmKRLR-19": "IgCWUXWt",
       "le6QbAHJ-8": "6wOhGE5f",
       "BJcjXhAE-20": "RSuPLBlo",
-      "BJcjXhAE-26": "TbO9hyZx"
+      "BJcjXhAE-26": "TbO9hyZx",
+      "HCLbWrSU-85": "KBzEyzDG",
+      "HCLbWrSU-35": "WUsCMsxr",
+      "HCLbWrSU-33": "yoCbCoOS",
+      "HCLbWrSU-73": "Il1lvYXd",
+      "HCLbWrSU-45": "TbPBah6J",
+      "HCLbWrSU-95": "3oNp6HjZ",
+      "HCLbWrSU-43": "RRizLyh6",
+      "HCLbWrSU-55": "IaLGs1cv",
+      "HCLbWrSU-87": "BXIZibBU",
+      "HCLbWrSU-59": "n3QpmIps",
+      "HCLbWrSU-39": "8xW3B3rZ",
+      "HCLbWrSU-19": "lPROsLb8"
     },
-    "publishedAt": 1796805691390,
+    "publishedAt": 1796979577698,
     "format": 2
   }
 }

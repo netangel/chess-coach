@@ -273,18 +273,18 @@
  },
  "selfAnalysis": {
   "games": 1,
-  "reviewedGames": 0,
+  "reviewedGames": 1,
   "criticalMomentsFoundShare": {
-   "value": 0.0,
-   "k": 0,
+   "value": 1.0,
+   "k": 12,
    "n": 12
   },
-  "missedTactical": 3,
-  "missedOther": 9,
+  "missedTactical": 0,
+  "missedOther": 0,
   "unconfirmedMarkShare": {
-   "value": null,
-   "k": 0,
-   "n": 0
+   "value": 0.136,
+   "k": 3,
+   "n": 22
   }
  },
  "done": {
@@ -320,13 +320,11 @@
     "met": false
    },
    "gameReviews": {
-    "value": 0,
+    "value": 1,
     "target": 2,
     "met": false,
     "games": 1,
-    "unreviewed": [
-     "HCLbWrSU"
-    ]
+    "unreviewed": []
    }
   },
   "energy": null,
