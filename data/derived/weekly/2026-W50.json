@@ -2,63 +2,63 @@
  "week": "2026-W50",
  "games": {
   "rapid": {
-   "n": 1,
+   "n": 2,
    "results": {
-    "win": 0,
+    "win": 1,
     "draw": 0,
     "loss": 1
    },
    "score": {
-    "value": 0.0,
-    "k": 0,
-    "n": 2
+    "value": 0.5,
+    "k": 2,
+    "n": 4
    },
    "blundersPerGame": {
-    "opening": 0.0,
-    "middlegame": 2.0,
-    "endgame": 9.0,
-    "total": 11.0
+    "opening": 1.0,
+    "middlegame": 2.5,
+    "endgame": 6.0,
+    "total": 9.5
    },
    "mistakesPerGame": {
     "opening": 1.0,
-    "middlegame": 0.0,
-    "endgame": 1.0,
+    "middlegame": 0.5,
+    "endgame": 0.5,
     "total": 2.0
    },
    "inaccuraciesPerGame": {
-    "opening": 2.0,
-    "middlegame": 1.0,
-    "endgame": 3.0,
-    "total": 6.0
+    "opening": 1.5,
+    "middlegame": 0.5,
+    "endgame": 1.5,
+    "total": 3.5
    },
    "errorsByPhase": {
-    "opening": 1,
-    "middlegame": 2,
-    "endgame": 10
+    "opening": 4,
+    "middlegame": 6,
+    "endgame": 13
    },
    "gamesWithBlunderShare": {
     "value": 1.0,
-    "k": 1,
-    "n": 1
+    "k": 2,
+    "n": 2
    },
    "errorsWhileWinning": {
-    "value": 1.0,
-    "k": 1,
-    "n": 1
+    "value": 5.0,
+    "k": 10,
+    "n": 2
    },
    "timePressureErrorShare": {
     "value": 0.0,
     "k": 0,
-    "n": 13
+    "n": 23
    },
    "clockShareAtMove": {
     "20": {
-     "value": 0.729,
-     "n": 1
+     "value": 0.514,
+     "n": 2
     },
     "30": {
-     "value": 0.599,
-     "n": 1
+     "value": 0.392,
+     "n": 2
     },
     "40": {
      "value": 0.476,
@@ -66,61 +66,61 @@
     }
    },
    "conversionRate": {
-    "value": 0.0,
-    "k": 0,
-    "n": 1
+    "value": 0.5,
+    "k": 1,
+    "n": 2
    },
    "saveRate": {
-    "value": 0.0,
-    "k": 0,
-    "n": 1
+    "value": 0.5,
+    "k": 1,
+    "n": 2
    },
    "missedWins": {
-    "value": 1,
-    "n": 1
+    "value": 4,
+    "n": 2
    },
    "acpl": {
-    "value": 120.0,
-    "n": 1
+    "value": 157.0,
+    "n": 2
    },
    "accuracy": {
-    "value": 65.4,
-    "n": 1
+    "value": 53.2,
+    "n": 2
    },
    "byOpening": []
   }
  },
  "puzzles": {
-  "n": 21,
+  "n": 24,
   "winRate": {
-   "value": 0.429,
-   "k": 9,
-   "n": 21
+   "value": 0.5,
+   "k": 12,
+   "n": 24
   },
   "avgPuzzleRating": {
-   "value": 1657.0,
-   "n": 21
+   "value": 1673.0,
+   "n": 24
   },
   "themes": {
    "middlegame": {
-    "value": 0.286,
-    "k": 4,
-    "n": 14
+    "value": 0.375,
+    "k": 6,
+    "n": 16
    },
    "advantage": {
-    "value": 0.167,
-    "k": 2,
-    "n": 12
+    "value": 0.333,
+    "k": 5,
+    "n": 15
    },
    "long": {
-    "value": 0.455,
-    "k": 5,
-    "n": 11
+    "value": 0.5,
+    "k": 6,
+    "n": 12
    },
    "short": {
-    "value": 0.444,
-    "k": 4,
-    "n": 9
+    "value": 0.545,
+    "k": 6,
+    "n": 11
    },
    "endgame": {
     "value": 0.833,
@@ -157,6 +157,11 @@
     "k": 2,
     "n": 2
    },
+   "opening": {
+    "value": 0.5,
+    "k": 1,
+    "n": 2
+   },
    "advancedPawn": {
     "value": 0.0,
     "k": 0,
@@ -190,11 +195,6 @@
    "rookEndgame": {
     "value": 1.0,
     "k": 1,
-    "n": 1
-   },
-   "opening": {
-    "value": 0.0,
-    "k": 0,
     "n": 1
    },
    "capturingDefender": {
@@ -272,7 +272,7 @@
   }
  },
  "selfAnalysis": {
-  "games": 1,
+  "games": 2,
   "reviewedGames": 1,
   "criticalMomentsFoundShare": {
    "value": 1.0,
@@ -288,7 +288,7 @@
   }
  },
  "done": {
-  "verdict": "Missed",
+  "verdict": "Partial",
   "status": "in_progress",
   "focus": [
    "calculation.candidate-moves",
@@ -296,19 +296,19 @@
   ],
   "criteria": {
    "games": {
-    "value": 1,
+    "value": 2,
     "target": 2,
-    "met": false,
+    "met": true,
     "planned": 3
    },
    "trainingDays": {
-    "value": 3,
+    "value": 4,
     "target": 5,
     "met": false,
     "selfReported": 0
    },
    "focusPuzzles": {
-    "value": 21,
+    "value": 24,
     "target": 20,
     "met": true,
     "themes": "all"
@@ -323,8 +323,10 @@
     "value": 1,
     "target": 2,
     "met": false,
-    "games": 1,
-    "unreviewed": []
+    "games": 2,
+    "unreviewed": [
+     "7y2463Fl"
+    ]
    }
   },
   "energy": null,

@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-11",
+ "asOf": "2026-12-12",
  "week": "2026-W50",
  "focus": [
   "calculation.candidate-moves",
@@ -22,9 +22,9 @@
     "items": 6
    },
    "current": {
-    "value": null,
-    "n": 0,
-    "items": 0
+    "value": 8.0,
+    "n": 1,
+    "items": 1
    },
    "target": {
     "op": "mul",
@@ -76,9 +76,9 @@
     "items": 6
    },
    "current": {
-    "value": null,
-    "n": 0,
-    "items": 0
+    "value": 1.0,
+    "n": 1,
+    "items": 1
    },
    "target": {
     "op": "add",
