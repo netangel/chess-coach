@@ -222,20 +222,21 @@ function lineChart(title, points, { fmt = (v) => v, note = "" } = {}) {
   if (pts.length < 2) {
     return `<div class="chart"><h3>${esc(title)}</h3><p class="small muted">Мало данных${pts.length ? ` (${pts.length} точка)` : ""}. ${esc(note)}</p></div>`;
   }
-  const W = 600, H = 120, P = 22;
+  // one viewBox unit = one pixel, so the labels are not squeezed on narrow screens
+  const W = document.getElementById("trends-body").clientWidth || 600, H = 120, P = 22, L = 46;
   const ys = pts.map((p) => p[1]);
   let lo = Math.min(...ys), hi = Math.max(...ys);
   if (lo === hi) { lo -= 1; hi += 1; }
-  const x = (i) => P + (i * (W - 2 * P)) / (pts.length - 1);
+  const x = (i) => L + (i * (W - L - P)) / (pts.length - 1);
   const y = (v) => H - P - ((v - lo) * (H - 2 * P)) / (hi - lo);
   const path = pts.map((p, i) => `${i ? "L" : "M"}${x(i).toFixed(1)},${y(p[1]).toFixed(1)}`).join(" ");
   const last = pts[pts.length - 1];
   return `<div class="chart"><h3>${esc(title)} <span class="muted small">· сейчас ${esc(fmt(last[1]))}</span></h3>
     <svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" role="img" aria-label="${esc(title)}">
-      <line class="axis" x1="${P}" x2="${W - P}" y1="${H - P}" y2="${H - P}"/>
+      <line class="axis" x1="${L}" x2="${W - P}" y1="${H - P}" y2="${H - P}"/>
       <path class="line" d="${path}" vector-effect="non-scaling-stroke"/>
       <circle class="dot" cx="${x(pts.length - 1)}" cy="${y(last[1])}" r="3"/>
-      <text x="${P}" y="${H - 6}">${esc(pts[0][0])}</text>
+      <text x="${L}" y="${H - 6}">${esc(pts[0][0])}</text>
       <text x="${W - P}" y="${H - 6}" text-anchor="end">${esc(last[0])}</text>
       <text x="2" y="${y(hi) + 4}">${esc(fmt(hi))}</text>
       <text x="2" y="${y(lo) + 4}">${esc(fmt(lo))}</text>

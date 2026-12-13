@@ -38,15 +38,17 @@
 }
 
 * { box-sizing: border-box; }
+/* every rem size below scales from here; a percentage keeps the browser's own font setting */
+html { font-size: 112.5%; }
 body {
   margin: 0;
   background: var(--bg);
   color: var(--ink);
-  font: 16px/1.5 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font: 1rem/1.5 "IBM Plex Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
 a { color: var(--accent); }
-.wrap { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+.wrap { max-width: 47.5rem; margin: 0 auto; padding: 0 16px; }
 .top { padding: 20px 0 8px; }
 .top h1 { margin: 0; font-size: 1.5rem; }
 .sub { margin: 2px 0 0; color: var(--muted); font-size: .9rem; }
@@ -72,7 +74,7 @@ a { color: var(--accent); }
 }
 .tasks li:first-child { border-top: 0; padding-top: 4px; }
 .tasks .min {
-  flex: 0 0 auto; min-width: 54px; text-align: center;
+  flex: 0 0 auto; min-width: 3.4rem; text-align: center;
   font-weight: 600; font-size: .85rem; color: var(--accent);
   background: var(--accent-soft); border-radius: 999px; padding: 4px 8px;
 }
@@ -104,7 +106,7 @@ a { color: var(--accent); }
 .chart .axis { stroke: var(--line); }
 .chart .line { fill: none; stroke: var(--chart); stroke-width: 2; }
 .chart .dot { fill: var(--chart); }
-.chart text { fill: var(--muted); font-size: 10px; }
+.chart text { fill: var(--muted); font-size: 13px; }
 
 .weak { list-style: none; margin: 0; padding: 0; }
 .weak li { padding: 10px 0; border-top: 1px solid var(--line); }
@@ -152,7 +154,7 @@ details summary { cursor: pointer; color: var(--accent); }
 .prose code.term { cursor: help; border-bottom: 1px dotted var(--accent); }
 .prose code.term:hover, .prose code.term:focus-visible { background: var(--accent); color: var(--card); outline: none; }
 #tip {
-  position: fixed; z-index: 10; max-width: min(300px, calc(100vw - 16px));
+  position: fixed; z-index: 10; max-width: min(21rem, calc(100vw - 16px));
   padding: 10px 12px; border-radius: 10px;
   background: var(--card); color: var(--ink); border: 1px solid var(--line);
   box-shadow: 0 8px 24px rgb(0 0 0 / .18);
