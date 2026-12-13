@@ -347,6 +347,116 @@
      103
     ]
    }
+  },
+  {
+   "gameId": "7y2463Fl",
+   "perf": "rapid",
+   "createdAt": 1797026751241,
+   "week": "2026-W50",
+   "playerColor": "white",
+   "chapterUrl": "https://lichess.org/study/IElg3khy/Nq0TVzvS",
+   "marks": [
+    {
+     "ply": 7,
+     "san": "Bd3",
+     "nag": "?!",
+     "comment": "Лучше Bb5?"
+    },
+    {
+     "ply": 15,
+     "san": "Qf3",
+     "nag": "?!",
+     "comment": "Лучше Q"
+    },
+    {
+     "ply": 19,
+     "san": "Nc3",
+     "nag": "?!",
+     "comment": "лучше с4?"
+    },
+    {
+     "ply": 49,
+     "san": "g8=R",
+     "nag": "?",
+     "comment": "Поторопился, не учел черных ферзя и ладью на 8 ряду."
+    }
+   ],
+   "conclusion": "в челом ровная партия, в миттельшпиле противник зевнул несколько раз, у меня было не так много ошибок. Но почему-то внимание было на правом фланге (для белых), хотя надо было развивать левый.",
+   "engineComments": 0,
+   "reviewed": true,
+   "engine": {
+    "critical": 10,
+    "found": 3,
+    "missed": [
+     {
+      "ply": 27,
+      "san": "e5",
+      "class": "blunder",
+      "tags": [
+       "tactics.other"
+      ],
+      "tactical": true
+     },
+     {
+      "ply": 29,
+      "san": "Nxe5",
+      "class": "mistake",
+      "tags": [
+       "tactics.other"
+      ],
+      "tactical": true
+     },
+     {
+      "ply": 35,
+      "san": "g5",
+      "class": "blunder",
+      "tags": [
+       "tactics.other"
+      ],
+      "tactical": true
+     },
+     {
+      "ply": 37,
+      "san": "hxg4",
+      "class": "blunder",
+      "tags": [
+       "tactics.other"
+      ],
+      "tactical": true
+     },
+     {
+      "ply": 67,
+      "san": "Qf6+",
+      "class": "blunder",
+      "tags": [
+       "tactics.other"
+      ],
+      "tactical": true
+     },
+     {
+      "ply": 69,
+      "san": "e6",
+      "class": "blunder",
+      "tags": [
+       "tactics.mateIn3"
+      ],
+      "tactical": true
+     },
+     {
+      "ply": 73,
+      "san": "Rd7",
+      "class": "blunder",
+      "tags": [
+       "tactics.mateIn2"
+      ],
+      "tactical": true
+     }
+    ],
+    "unconfirmedMarks": [
+     7,
+     49
+    ]
+   }
   }
  ]
 }
