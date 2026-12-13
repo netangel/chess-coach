@@ -335,8 +335,10 @@ private study, «Мои разборы» (`lichess.self_analysis_study_id`).
   without a synced game are logged and skipped; with several chapters per game, the last counts.
 - *Parse:* main line only (side lines are the player's suggestions), own moves only (the player
   also marks the opponent's errors), NAGs `?` `??` `?!` `!?`; the conclusion is the text after
-  «Вывод:» in any comment (may span lines). Comments Lichess writes for an analysed game
-  ("Inaccuracy. … was best.") are not the player's and are skipped.
+  «Вывод:» in any comment (may span lines). Text Lichess writes for an analysed game
+  (`[%eval …]`, "Inaccuracy. … was best.", "Checkmate is now unavoidable. …") is not the
+  player's and is stripped. A mark counts only if its comment has the player's own words: a
+  chapter made from an analysed game carries the engine's NAGs too (decided 2026-12-13).
 - *Compare* with `data/analysis/`: a critical moment (same rule as `mistakes.jsonl`) is
   **found** if the player marked an own move within one own move (±2 plies) of it; a mark is
   **unconfirmed** if no engine inaccuracy-or-worse (or missed win) is that close. Missed
