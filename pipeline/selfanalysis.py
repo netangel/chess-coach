@@ -53,8 +53,22 @@ MARK_NAGS = {
 TOLERANCE_PLIES = 2  # one own move either side
 ENGINE_ERRORS = ("inaccuracy", "mistake", "blunder")
 CONCLUSION = re.compile(r"вывод\s*:\s*", re.IGNORECASE)
-# comments Lichess writes when a chapter is created from an analysed game: not the player's
-ENGINE_COMMENT = re.compile(r"^\s*(\([^)]*\)\s*)?(Inaccuracy|Mistake|Blunder)\.")
+# text Lichess writes when a chapter is created from an analysed game: not the player's.
+# A chapter can carry it together with the player's own words in the same comment.
+ENGINE_TEXT = re.compile(
+    r"(\([^)]*\)\s*)?"
+    r"(Inaccuracy|Mistake|Blunder|Checkmate is now unavoidable|Lost forced checkmate sequence)\."
+    r"(\s*\S+ was best\.)?"
+)
+COMMAND = re.compile(r"\[%[^\]]*\]")  # [%eval …], [%clk …], [%csl …]: not text
+
+
+def own_text(comment: str) -> tuple[str, bool]:
+    """(the player's own words in a comment, whether it also had engine text)."""
+    text, n = ENGINE_TEXT.subn("", COMMAND.sub("", comment))
+    return "\n".join(" ".join(line.split()) for line in text.strip().splitlines()), n > 0
+
+
 GAME_ID = re.compile(r'^\[GameId "([A-Za-z0-9]{8})"\]', re.MULTILINE)
 SITE_ID = re.compile(r'^\[Site "https://lichess\.org/(?:game/)?([A-Za-z0-9]{8})', re.MULTILINE)
 CHAPTER_URL = re.compile(r'^\[ChapterURL "([^"]+)"\]', re.MULTILINE)
@@ -138,15 +152,15 @@ def parse_chapter(text: str, username: str) -> dict:
     marks, conclusion, engine_comments = [], None, 0
     _, conclusion = _conclusion(game.comment)
     for node in game.mainline():
-        comment = node.comment.strip()
-        if ENGINE_COMMENT.match(comment):
-            engine_comments += 1
-            continue
+        comment, engine = own_text(node.comment)
+        engine_comments += engine
         comment, found = _conclusion(comment)
         conclusion = conclusion or found
         mover = "white" if node.parent.board().turn == chess.WHITE else "black"
         nags = [MARK_NAGS[n] for n in sorted(node.nags) if n in MARK_NAGS]
-        if mover == color and nags:
+        # a mark is the player's only with their own comment: a bare NAG may come from Lichess
+        # analysis (agreed with the player 2026-12-13)
+        if mover == color and nags and comment:
             marks.append({"ply": node.ply(), "san": node.san(), "nag": nags[0], "comment": comment})
     return {
         "playerColor": color,

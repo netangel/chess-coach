@@ -110,7 +110,8 @@ Yusupov, Kotov, Shereshevsky, Averbakh, Blokh) when the library has them.
 
 ## Self-analysis and reflections (issue #7)
 - **Game reviews live in the self-analysis study** («Мои разборы», `lichess.self_analysis_study_id`;
-  DESIGN.md §7.6). A game counts as reviewed with ≥ 1 marked own move and a «Вывод:». The
+  DESIGN.md §7.6). A game counts as reviewed with ≥ 1 marked own move and a «Вывод:». A mark counts only with
+  the player's own comment (agreed 2026-12-13): Lichess analysis text and bare NAGs are ignored. The
   pipeline compares the marks with the engine (`criticalMomentsFoundShare`, missed moments) and,
   from 2026-W50, counts reviewed games in the week verdict (`gameReviews`). Quote the player's
   «Вывод:» in the journal and check it against the engine and the next games.

@@ -83,7 +83,8 @@ def test_sync_skipped_without_study():
 def test_parse_own_marks_main_line_and_conclusion():
     rec = selfanalysis.parse_chapter(chapters()["le6QbAHJ"], "netangel")
     assert rec["playerColor"] == "black" and rec["reviewed"] is True
-    # own (black) moves only: 25.Qf8+?? and 36.Nf8+?? are White's; (4... Be6) is a side line
+    # own (black) moves only: 25.Qf8+?? and 36.Nf8+?? are White's; (4... Be6) is a side line;
+    # 21...d4? has no comment, so it is no mark (a bare NAG may come from Lichess analysis)
     assert [(m["ply"], m["san"], m["nag"]) for m in rec["marks"]] == [
         (6, "Nf6", "?!"),
         (8, "Nxe4", "??"),
@@ -92,7 +93,6 @@ def test_parse_own_marks_main_line_and_conclusion():
         (16, "Qxf7", "?!"),
         (32, "Nd4", "?!"),
         (38, "d5", "?!"),
-        (42, "d4", "?"),
         (46, "Bd7", "?"),
         (52, "Kh6", "??"),
     ]
@@ -118,6 +118,27 @@ def test_parse_unannotated_and_engine_comments():
     assert [m["san"] for m in eng["marks"]] == ["Bc4"] and eng["engineComments"] == 1
     assert eng["marks"][0]["comment"] == "сам: слон висит"
     assert eng["conclusion"] == "следить за слоном" and eng["reviewed"] is True
+
+
+def test_parse_marks_from_an_analysed_game_need_own_words():
+    # a chapter made from a game Lichess analysed: every move has [%eval], and the engine's
+    # NAG and text come with it; only marks with the player's own words count
+    pgn = """[Event "rated rapid game"]
+[White "netangel"]
+[Black "rival"]
+[Result "0-1"]
+[GameId "HCLbWrSU"]
+
+1. e4 { [%eval 0.18] } 1... e5 { [%eval 0.22] } 2. d3?! { [%eval -0.3] }
+{ Inaccuracy. Nf3 was best. } { лучше Nf3? }
+2... Nc6 { [%eval 0.0] } 3. Nf3?? { [%eval -6.4] } { Blunder. Rf3 was best. }
+3... Nf6 { [%eval #-9] } 4. Be2? { [%eval #-9] } { Checkmate is now unavoidable. Qe2 was best. }
+4... Be7 { Вывод: в следующей партии считать взятия } 0-1
+"""
+    rec = selfanalysis.parse_chapter(pgn, "netangel")
+    assert [(m["san"], m["comment"]) for m in rec["marks"]] == [("d3", "лучше Nf3?")]
+    assert rec["engineComments"] == 3
+    assert rec["conclusion"] == "в следующей партии считать взятия" and rec["reviewed"] is True
 
 
 def ply(n, cls=None, drop=0.0, before=50.0, by_player=True, missed_win=False):
@@ -229,12 +250,12 @@ def test_build_records_and_metrics(tmp_path):
     assert sorted(by_id) == ["dPNmKRLR", "le6QbAHJ"]
     assert by_id["dPNmKRLR"]["engine"] is None and by_id["dPNmKRLR"]["week"] == "2026-W49"
     assert by_id["le6QbAHJ"]["engine"]["found"] == 3  # 16 is one own move from 18
-    assert by_id["le6QbAHJ"]["engine"]["unconfirmedMarks"] == [32, 38, 42, 46]
+    assert by_id["le6QbAHJ"]["engine"]["unconfirmedMarks"] == [32, 38, 46]
     assert selfanalysis.reviewed_game_ids(raw, "netangel") == {"le6QbAHJ", "enginexx"}
 
     counted = [{"id": "dPNmKRLR"}, {"id": "le6QbAHJ"}, {"id": "notInStd"}]
     sa = metrics.self_analysis_metrics(recs, counted)
     assert sa["games"] == 3 and sa["reviewedGames"] == 1
     assert sa["criticalMomentsFoundShare"] == {"value": 1.0, "k": 3, "n": 3}
-    assert sa["unconfirmedMarkShare"] == {"value": 0.4, "k": 4, "n": 10}
+    assert sa["unconfirmedMarkShare"] == {"value": 0.333, "k": 3, "n": 9}
     assert sa["missedTactical"] == 0 and sa["missedOther"] == 0
