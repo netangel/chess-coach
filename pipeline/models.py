@@ -127,5 +127,6 @@ class Mistake(BaseModel):
     gameCreatedAt: int
     createdAt: int
     review: ReviewState
+    facts: dict | None = None  # checkable board facts (pipeline/facts.py)
 
     model_config = {"populate_by_name": True}

@@ -35,7 +35,8 @@ files, discard them with `git restore data/` before committing. Use them only fo
 - `data/reviews.jsonl` rows for this week: review study results from the check-in issue
 - `data/weeks.jsonl`, the row for this week: energy and the player's own note (quote it, don't
   copy anything personal into the journal)
-- `data/mistakes.jsonl`: this week's new critical positions (by `gameCreatedAt`), for 2–3 concrete examples with links
+- `data/mistakes.jsonl`: this week's new critical positions (by `gameCreatedAt`), for 2–3 concrete examples with links.
+  Print their board facts: `uv run python -m pipeline facts --week <week>`
 - `data/derived/self_analysis.json`: the player's own analysis of each game from the «Мои разборы»
   study (issue #7): own marks (`ply`, `san`, `nag`, `comment`), the «Вывод:» (`conclusion`),
   `reviewed`, and `engine` (`critical`, `found`, `missed` with `tactical`, `unconfirmedMarks`).
@@ -45,6 +46,17 @@ files, discard them with `git restore data/` before committing. Use them only fo
   reviews (saved from Claude sessions)
 
 ## 3. Write `journal/YYYY-Www.md` (the week just ended, in Russian)
+
+**Facts rule (decided 2026-12-13).** The player checks the engine on their own; a wrong
+explanation from the coach confuses more than none. So:
+- Every tactical claim about a position («висит», «не защищена», «под боем», «мат», «вилка»,
+  «лишняя фигура», what a move attacks or wins) must be backed by the `facts` output for that
+  moment (`enPrise`, `played`, `best`, `reply`) or by an explicit python-chess check on its
+  FEN (legal moves, `attackers`, a line replayed to mate). Run it; don't reason from the FEN.
+- If a reason can't be checked that way, state only engine facts — move played, best move,
+  its line, win% before → after — and no story. Strategic judgements («пассивная ладья»,
+  «не тот план») are allowed only marked as the coach's opinion («на мой взгляд»).
+- Before committing, re-read every example and «Самоанализ» claim against the facts output.
 
 Sections:
 1. **План vs факт:** open with the verdict from the `done` block in Russian («Неделя: Частично.»;
