@@ -289,7 +289,7 @@
  },
  "done": {
   "verdict": "Partial",
-  "status": "in_progress",
+  "status": "complete",
   "focus": [
    "calculation.candidate-moves",
    "middlegame.conversion"
@@ -331,6 +331,9 @@
   },
   "energy": null,
   "note": null,
-  "streak": null
+  "streak": {
+   "verdict": "Partial",
+   "weeks": 2
+  }
  }
 }

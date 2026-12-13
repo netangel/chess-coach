@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-12",
+ "asOf": "2026-12-13",
  "latestDataAt": 1797026751241,
  "mainPerf": "rapid",
  "games": {
@@ -1651,8 +1651,11 @@
   {
    "week": "2026-W50",
    "verdict": "Partial",
-   "status": "in_progress",
-   "streak": null
+   "status": "complete",
+   "streak": {
+    "verdict": "Partial",
+    "weeks": 2
+   }
   }
  ]
 }
