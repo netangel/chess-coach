@@ -291,6 +291,92 @@ function renderFooter(d) {
   $("subtitle").textContent = `${d.username} · ${PERF_RU[d.mainPerf] || d.mainPerf} 15+10${d.plan?.week ? ` · план ${d.plan.week}` : ""}`;
 }
 
+// Tooltips for the internal keys the coach quotes in the journal and plan (`rapid.conversionRate`,
+// `opening.early-deviations`, …). Texts live in glossary.json; other `code` (moves, ids) is left alone.
+function explain(raw, glossary, themes) {
+  const has = (o, k) => Object.prototype.hasOwnProperty.call(o, k);
+  const full = raw.replace(/\s+/g, " ").trim();
+  // `done_when: {…}` → done_when, `data/derived/diagnosis.json` → diagnosis.json
+  const key = full.split(/[:{]/)[0].trim().split("/").pop().replace(/^coach\./, "");
+  const term = (k) => ({ title: glossary.terms[k][0], text: glossary.terms[k][1] });
+  const skill = (k) => ({ title: skillName(k), text: glossary.skills[k] });
+
+  if (has(glossary.terms, key)) return term(key);
+  if (has(glossary.skills, key)) return skill(key);
+  if (has(themes, key)) {
+    // a puzzle theme: only what the motif is, not how games are tagged with the skill
+    const { title, text } = skill(themes[key]);
+    return { title: `${title} · тема задач`, text: `Тема задач на Lichess. ${text.split(". ")[0].replace(/\.$/, "")}.` };
+  }
+
+  const [prefix, name] = key.includes(".") ? key.split(".", 2) : [null, key];
+  if (has(glossary.metrics, name) && (!prefix || has(PERF_RU, prefix))) {
+    const [title, text] = glossary.metrics[name];
+    return { title: prefix ? `${title} · ${PERF_RU[prefix]}` : title, text };
+  }
+  // `selfAnalysis.criticalMomentsFoundShare`, `reviews.…`
+  if ((prefix === "selfAnalysis" || prefix === "reviews") && name !== "games" && has(glossary.terms, name)) return term(name);
+  return null;
+}
+
+function markTerms(glossary, themes) {
+  for (const el of document.querySelectorAll(".prose code")) {
+    const info = explain(el.textContent, glossary, themes);
+    if (!info) continue;
+    el.classList.add("term");
+    el.tabIndex = 0;
+    el.dataset.title = info.title;
+    el.dataset.text = info.text;
+  }
+}
+
+// One floating box on <body>, so scrollable tables and cards can't clip it.
+function initTooltip() {
+  const tip = document.createElement("div");
+  tip.id = "tip";
+  tip.role = "tooltip";
+  tip.hidden = true;
+  tip.append(document.createElement("b"), document.createElement("span"));
+  document.body.append(tip);
+  let current = null;
+
+  const hide = () => {
+    current?.removeAttribute("aria-describedby");
+    current = null;
+    tip.hidden = true;
+  };
+  const place = () => {
+    const r = current.getBoundingClientRect();
+    const width = document.documentElement.clientWidth;
+    const height = window.innerHeight;
+    if (r.bottom < 0 || r.top > height) return hide();
+    tip.style.left = `${Math.max(8, Math.min(r.left + r.width / 2 - tip.offsetWidth / 2, width - tip.offsetWidth - 8))}px`;
+    const below = r.bottom + 8;
+    tip.style.top = `${below + tip.offsetHeight <= height ? below : Math.max(8, r.top - tip.offsetHeight - 8)}px`;
+  };
+  const show = (el) => {
+    hide();
+    current = el;
+    tip.firstChild.textContent = el.dataset.title;
+    tip.lastChild.textContent = el.dataset.text;
+    el.setAttribute("aria-describedby", "tip");
+    tip.hidden = false;
+    place();
+  };
+
+  const termOf = (e) => e.target.closest?.(".term");
+  // hover is for the mouse only: on touch, pointerout fires as soon as the finger lifts
+  document.addEventListener("pointerover", (e) => { const t = termOf(e); if (t && e.pointerType === "mouse") show(t); });
+  document.addEventListener("pointerout", (e) => { if (termOf(e) && e.pointerType === "mouse") hide(); });
+  document.addEventListener("focusin", (e) => { const t = termOf(e); if (t) show(t); });
+  document.addEventListener("focusout", (e) => { if (termOf(e)) hide(); });
+  document.addEventListener("click", (e) => { const t = termOf(e); if (t) show(t); else hide(); });
+  document.addEventListener("keydown", (e) => { if (e.key === "Escape") hide(); });
+  const follow = () => { if (current) place(); };
+  window.addEventListener("scroll", follow, { capture: true, passive: true });
+  window.addEventListener("resize", follow);
+}
+
 // Status of the GitHub Actions workflows, read live from the public API (not from dashboard.json:
 // the site is built inside those runs, before they finish).
 const REPO = "netangel/chess-coach";
@@ -335,6 +421,11 @@ async function main() {
     for (const fn of [renderToday, renderLatest, renderWeek, renderTrends, renderDiagnosis, renderJournal, renderFooter]) {
       try { fn(d); } catch (e) { console.error(fn.name, e); }
     }
+    try {
+      const glossary = await (await fetch("glossary.json", { cache: "no-store" })).json();
+      markTerms(glossary, d.themes || {});
+      initTooltip();
+    } catch (e) { console.error("glossary", e); }
   } catch (e) {
     $("subtitle").textContent = "Не удалось загрузить данные";
     console.error(e);

@@ -26,6 +26,7 @@ from .publish_study import study_url
 from .review import latest_reviews
 from .selfanalysis import SELF_PATH
 from .state import State, iso_week, to_date
+from .taxonomy import load_taxonomy
 
 SITE = ROOT / "site"
 DIST = ROOT / "dist"
@@ -224,6 +225,8 @@ def build_dashboard(cfg: Config, state: State, today: date) -> dict:
         "weeklySeries": metrics.get("weeklySeries", []),
         "diagnosis": diagnosis,
         "journal": journal,
+        # puzzle theme slug → skill key, for the tooltips on `fork`, `advantage`, …
+        "themes": {s.lichess_theme: k for k, s in load_taxonomy().items() if s.lichess_theme},
         "sync": {
             "lastSyncAt": state.lastSyncAt,
             "tokenExpiresAt": state.token.expiresAt,
