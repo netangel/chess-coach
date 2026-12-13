@@ -261,14 +261,14 @@
  },
  "reviews": {
   "successRate": {
-   "value": null,
-   "k": 0,
-   "n": 0
+   "value": 0.818,
+   "k": 9,
+   "n": 11
   },
   "retrySuccessRate": {
-   "value": null,
-   "k": 0,
-   "n": 0
+   "value": 0.667,
+   "k": 2,
+   "n": 3
   }
  },
  "selfAnalysis": {
@@ -288,7 +288,7 @@
   }
  },
  "done": {
-  "verdict": "Partial",
+  "verdict": "Done",
   "status": "complete",
   "focus": [
    "calculation.candidate-moves",
@@ -302,10 +302,10 @@
     "planned": 3
    },
    "trainingDays": {
-    "value": 4,
+    "value": 6,
     "target": 5,
-    "met": false,
-    "selfReported": 0
+    "met": true,
+    "selfReported": 6
    },
    "focusPuzzles": {
     "value": 24,
@@ -314,10 +314,10 @@
     "themes": "all"
    },
    "checkin": {
-    "closed": false,
-    "answered": 0,
+    "closed": true,
+    "answered": 11,
     "skipped": 0,
-    "met": false
+    "met": true
    },
    "gameReviews": {
     "value": 2,
@@ -327,11 +327,11 @@
     "unreviewed": []
    }
   },
-  "energy": null,
-  "note": null,
+  "energy": 3,
+  "note": "Мало времени на игру (пропустил пару вечеровб по семейным и рабочим обстоятельствам), поэтому только 2 игры в неделю. Понимаю, что надо больше играть. Буду стараться. В остальном ощущения положительные",
   "streak": {
-   "verdict": "Partial",
-   "weeks": 2
+   "verdict": "Done",
+   "weeks": 1
   }
  }
 }

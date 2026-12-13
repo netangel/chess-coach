@@ -1392,14 +1392,14 @@
  },
  "reviews": {
   "successRate": {
-   "value": 0.7,
-   "k": 7,
-   "n": 10
+   "value": 0.762,
+   "k": 16,
+   "n": 21
   },
   "retrySuccessRate": {
-   "value": null,
-   "k": 0,
-   "n": 0
+   "value": 0.667,
+   "k": 2,
+   "n": 3
   }
  },
  "selfAnalysis": {
@@ -1650,11 +1650,11 @@
   },
   {
    "week": "2026-W50",
-   "verdict": "Partial",
+   "verdict": "Done",
    "status": "complete",
    "streak": {
-    "verdict": "Partial",
-    "weeks": 2
+    "verdict": "Done",
+    "weeks": 1
    }
   }
  ]

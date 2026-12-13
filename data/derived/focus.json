@@ -44,9 +44,9 @@
     "attempts": 15
    },
    "baseline": {
-    "value": null,
-    "n": 0,
-    "items": 0
+    "value": 0.667,
+    "n": 3,
+    "items": 3
    },
    "current": {
     "value": null,
