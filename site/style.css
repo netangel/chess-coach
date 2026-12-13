@@ -147,3 +147,16 @@ details summary { cursor: pointer; color: var(--accent); }
 .measures li { padding: 6px 0; border-top: 1px solid var(--line); }
 .m-met { color: var(--accent); font-weight: 600; }
 .m-no-change { color: var(--warn); font-weight: 600; }
+
+/* tooltips on the coach's internal keys */
+.prose code.term { cursor: help; border-bottom: 1px dotted var(--accent); }
+.prose code.term:hover, .prose code.term:focus-visible { background: var(--accent); color: var(--card); outline: none; }
+#tip {
+  position: fixed; z-index: 10; max-width: min(300px, calc(100vw - 16px));
+  padding: 10px 12px; border-radius: 10px;
+  background: var(--card); color: var(--ink); border: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgb(0 0 0 / .18);
+  font-size: .85rem; line-height: 1.45; pointer-events: none;
+}
+#tip[hidden] { display: none; }
+#tip b { display: block; margin-bottom: 2px; color: var(--accent); }

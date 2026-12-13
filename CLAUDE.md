@@ -19,7 +19,8 @@ all training happens. Read `DESIGN.md` for the architecture. This file has the r
   `data/weeks.jsonl`) + `plan/` (each week's `focus`, `done_when`, `measures`). Don't hand-edit
   derived files; fix the code instead.
 - Skill keys come from `taxonomy.yaml` (`tactics.fork`, `middlegame.time-management`, …). Never
-  invent a key in a plan or diagnosis; add it to the taxonomy first.
+  invent a key in a plan or diagnosis; add it to the taxonomy first. A new key also needs its Russian
+  name in `SKILL_RU` (`site/app.js`) and a tooltip in `site/glossary.json`; the tests check both.
 - Once the nightly workflow runs on `main`, **only GitHub Actions commits `data/`**. On feature
   branches, don't commit pipeline output (`git restore data/` before committing) or merges will
   conflict with the bot's nightly commits. Pull `main` before working with fresh data.
