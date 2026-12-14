@@ -1,5 +1,7 @@
 // Dashboard: renders dashboard.json (built by `python -m pipeline site`). No dependencies.
 
+import { initBoards } from "./board.js";
+
 const SKILL_RU = {
   "tactics.fork": "Вилка",
   "tactics.pin": "Связка",
@@ -288,7 +290,7 @@ function renderFooter(d) {
     const days = Math.round((d.sync.tokenExpiresAt - Date.now()) / 86400000);
     token = days < 30 ? ` · <span class="warn">токен Lichess истекает через ${days} дн.</span>` : ` · токен действует ещё ${days} дн.`;
   }
-  $("footer").innerHTML = `Синхронизация: ${esc(sync)} · сборка ${esc(d.generatedAt)}${token}`;
+  $("footer").innerHTML = `Синхронизация: ${esc(sync)} · сборка ${esc(d.generatedAt)}${token} · фигуры: Colin M.L. Burnett, GPL`;
   $("subtitle").textContent = `${d.username} · ${PERF_RU[d.mainPerf] || d.mainPerf} 15+10${d.plan?.week ? ` · план ${d.plan.week}` : ""}`;
 }
 
@@ -422,6 +424,9 @@ async function main() {
     for (const fn of [renderToday, renderLatest, renderWeek, renderTrends, renderDiagnosis, renderJournal, renderFooter]) {
       try { fn(d); } catch (e) { console.error(fn.name, e); }
     }
+    // the coach's links must never replace the page you are reading
+    for (const a of document.querySelectorAll('.prose a[href^="http"]')) { a.target = "_blank"; a.rel = "noopener"; }
+    try { initBoards(d.boards); } catch (e) { console.error("boards", e); }
     try {
       const glossary = await (await fetch("glossary.json", { cache: "no-store" })).json();
       markTerms(glossary, d.themes || {});

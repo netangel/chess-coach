@@ -14,6 +14,7 @@ from pathlib import Path
 import markdown
 
 from . import week as week_
+from .boards import build_boards, piece_sprite
 from .config import ROOT, Config
 from .diagnose import DIAGNOSIS_PATH
 from .fetch import GAMES_PATH, PUZZLES_PATH, iter_ndjson
@@ -179,14 +180,18 @@ def build_dashboard(cfg: Config, state: State, today: date) -> dict:
     metrics = json.loads(METRICS_PATH.read_text()) if METRICS_PATH.exists() else {}
     diagnosis = json.loads(DIAGNOSIS_PATH.read_text()) if DIAGNOSIS_PATH.exists() else None
 
+    prose = []  # Markdown the coach wrote; its move links get boards
     plan = None
     if PLAN_PATH.exists():
         fm, body = split_front_matter(PLAN_PATH.read_text(encoding="utf-8"))
         plan = {**fm, "html": render_md(body)}
+        prose.append(body)
 
     journal = None
     if (jpath := latest_journal()) is not None:
-        journal = {"name": jpath.stem, "html": render_md(jpath.read_text(encoding="utf-8"))}
+        text = jpath.read_text(encoding="utf-8")
+        journal = {"name": jpath.stem, "html": render_md(text)}
+        prose.append(text)
 
     mistakes = load_mistakes(MISTAKES_PATH)
     study_id = state.study.studyId or cfg.lichess.review_study_id
@@ -225,6 +230,7 @@ def build_dashboard(cfg: Config, state: State, today: date) -> dict:
         "weeklySeries": metrics.get("weeklySeries", []),
         "diagnosis": diagnosis,
         "journal": journal,
+        "boards": build_boards(prose, iter_ndjson(GAMES_PATH)),
         # puzzle theme slug → skill key, for the tooltips on `fork`, `advantage`, …
         "themes": {s.lichess_theme: k for k, s in load_taxonomy().items() if s.lichess_theme},
         "sync": {
@@ -241,5 +247,6 @@ def build(cfg: Config, state: State, today: date | None = None, out: Path = DIST
     shutil.copytree(SITE, out)
     data = build_dashboard(cfg, state, today)
     (out / "dashboard.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    (out / "pieces.svg").write_text(piece_sprite(), encoding="utf-8")
     (out / ".nojekyll").write_text("")
     return out

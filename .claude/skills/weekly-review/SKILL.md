@@ -76,6 +76,9 @@ Sections:
      the coaching voice applies: a review without a written conclusion doesn't count.
    If notes from `journal/notes/` relate to the week, use them here (chess content only).
 4. **Примеры:** 2–3 critical moments from this week's games, with lichess links and the idea that was missed.
+   Link every move you discuss as `https://lichess.org/<id>/<color>#<ply>` (the `url` in
+   `mistakes.jsonl`): the dashboard draws such links as a board in place, and each example starts
+   with the board of its first link open. Keep the heading «Примеры».
    Prefer moments the player missed in the self-analysis.
 5. **Решение:** apply the two decision tables in `CLAUDE.md` (Coaching policy → week definition
    of done, focus measures) the same way every week:

@@ -8,7 +8,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["site/**", "plan/**", "journal/**", "pipeline/site.py"]
+    paths: ["site/**", "plan/**", "journal/**", "pipeline/site.py", "pipeline/boards.py"]
 
 permissions:
   contents: read
