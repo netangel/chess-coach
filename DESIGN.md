@@ -476,7 +476,14 @@ Single page, mobile-first (training happens on the phone):
    baseline → current → target with `n`. The check-in note is not shown.
 3. **Trends** — main-perf rating, blunders/game by phase, time-pressure share, puzzle win rate for focus themes, Storm best.
 4. **Diagnosis** — current top weaknesses with evidence and confidence.
-5. **Journal** — latest weekly review (rendered Markdown).
+5. **Journal** — latest weekly review (rendered Markdown). A link to a move
+   (`https://lichess.org/<id>/<color>#<ply>`) in the journal or the plan opens a small board
+   right under its paragraph, so the reader keeps the text in view (`boards.py`, `site/board.js`).
+   The board starts before ply N with the played move as an arrow and can play three lines: the
+   game, the opponent's best reply, and the better move (both engine lines from `data/analysis/`).
+   Every frame is precomputed at build time. Examples in «Примеры» start with their first board
+   drawn. Other links in the prose open a new tab. Piece artwork (cburnett, GPL) is taken from
+   python-chess at build time into `dist/pieces.svg`; it is not stored in this repo.
 6. Footer: last sync time, token expiry warning (< 30 days).
 
 Build: `site/` → `dist/` in `nightly.yml`, deployed with `actions/deploy-pages`. Data copied from `data/derived/` and `plan/`.
