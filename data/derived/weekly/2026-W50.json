@@ -275,16 +275,16 @@
   "games": 2,
   "reviewedGames": 2,
   "criticalMomentsFoundShare": {
-   "value": 0.682,
-   "k": 15,
+   "value": 0.273,
+   "k": 6,
    "n": 22
   },
-  "missedTactical": 7,
-  "missedOther": 0,
+  "missedTactical": 8,
+  "missedOther": 8,
   "unconfirmedMarkShare": {
-   "value": 0.192,
-   "k": 5,
-   "n": 26
+   "value": 0.375,
+   "k": 3,
+   "n": 8
   }
  },
  "done": {

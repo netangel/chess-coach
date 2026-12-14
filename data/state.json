@@ -5,11 +5,11 @@
     "count": 30
   },
   "puzzles": {
-    "lastDate": 1797021535998,
-    "count": 105
+    "lastDate": 1797257877280,
+    "count": 112
   },
-  "ratingsFetchedAt": 1797183845158,
-  "lastSyncAt": 1797183845261,
+  "ratingsFetchedAt": 1797275806754,
+  "lastSyncAt": 1797275806912,
   "token": {
     "expiresAt": null,
     "scopes": [
@@ -60,9 +60,12 @@
       "um7G8F2t-11": "2xYojXnD",
       "rCTLh1zD-10": "5Uqnbmrb",
       "le6QbAHJ-18": "Xr5t1JKN",
-      "BJcjXhAE-24": "eGYIJ1UC"
+      "BJcjXhAE-24": "eGYIJ1UC",
+      "le6QbAHJ-52": "z17xxvAX",
+      "dPNmKRLR-19": "Hxp0PeJM",
+      "le6QbAHJ-8": "pYGkAhrX"
     },
-    "publishedAt": 1797174028910,
+    "publishedAt": 1797275809410,
     "format": 2
   }
 }
