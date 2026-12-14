@@ -214,7 +214,12 @@ dashboard:
  "fen": "…", "playerColor": "white", "played": "Nxe5", "best": "d4", "pv": ["d4","exd4","Nxd4"],
  "class": "mistake", "winDrop": 25.1, "phase": "middlegame", "timePressure": false,
  "tags": ["tactics.hangingPiece"], "createdAt": 1764163200000,
- "review": {"box": 0, "due": "2026-11-27", "attempts": 0, "lastResult": null, "chapterId": null}}
+ "review": {"box": 0, "due": "2026-11-27", "attempts": 0, "lastResult": null, "chapterId": null},
+ "facts": {"played": {"san": "Nxe5", "check": false, "mate": false, "captures": "Pe5"},
+           "enPrise": [{"piece": "Ne5", "attackers": ["Qd6"], "defenders": [], "loses": 3}],
+           "best": {"san": "d4", "…": "…", "line": ["d4","exd4","Nxd4"], "material": 0,
+                    "endsInMate": false},
+           "reply": {"san": "Qxe5", "…": "…"}}}
 ```
 
 ### 6.3 Diagnosis — `data/derived/diagnosis.json`
@@ -286,6 +291,15 @@ Leitner box doesn't move.
 - **Phase**: Lichess `division` when present; fallback heuristic on non-pawn material.
 - **Time pressure**: `clockLeft < time_pressure_fraction * clockInitial`.
 - **Critical moments**: player's moves classed mistake/blunder, plus *missed wins* (the opponent's last move raised the player's win% by ≥ 20 to ≥ 65 from < 60, and the player's reply dropped it back below 60) → `mistakes.jsonl` (FEN before the move, best line). Skipped when already lost (win before ≤ 15) or still clearly winning (win after ≥ 80).
+- **Board facts** (`facts.py`, added 2026-12-13): each critical moment stores `facts`, what a
+  board can prove without an engine: the played move (check, mate, what it captures), the
+  player's pieces **en prise** after it (static exchange count on the square; the first capture
+  must be legal, x-rays and later pins ignored), and for the engine's best line and the
+  opponent's best reply: the first move's check/capture/mate, the line in SAN, the player's
+  material change over the line and whether it ends in mate. `python -m pipeline facts --week
+  2026-W50` (or `--game id`) prints them; records without stored facts are computed on the
+  fly (no reply line then). The coach's tactical explanations must come from these facts
+  (decided 2026-12-13, after a journal example called a defended rook "free").
 - **Tagging (heuristic, v1)**: derive simple motifs from the best line with python-chess: hanging piece (moved/left piece capturable for free), fork (best move attacks ≥ 2 higher-value pieces), missed mate (mate in ≤ 3 available), back-rank, conversion failure (win ≥ 75 → result not a win), defence failure. Unknown → `tactics.other`. Precision over recall; tags are hints for diagnosis, not ground truth.
 
 ### 7.3 Spaced repetition (`review.py`, `publish_study.py`)

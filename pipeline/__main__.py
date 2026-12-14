@@ -1,4 +1,4 @@
-"""CLI: python -m pipeline sync|snapshot|analyze|mistakes|compare|metrics|diagnose|study|all"""
+"""CLI: python -m pipeline <command>; `python -m pipeline -h` lists them."""
 
 from __future__ import annotations
 
@@ -187,6 +187,9 @@ def main(argv: list[str] | None = None) -> int:
     a.add_argument("--limit", type=int, help="max games to run through the engine")
     a.add_argument("--threads", type=int, help="override engine.threads for this run")
     sub.add_parser("mistakes", help="extract critical positions into data/mistakes.jsonl")
+    f = sub.add_parser("facts", help="checkable board facts for critical moments (no engine)")
+    f.add_argument("--game", action="append", default=[], help="game id (repeatable)")
+    f.add_argument("--week", help="ISO week of the games, e.g. 2026-W50")
     sub.add_parser("metrics", help="weekly + rolling aggregates and focus status")
     sub.add_parser("diagnose", help="ranked weaknesses into data/derived/diagnosis.json")
     c = sub.add_parser("compare", help="our analysis vs Lichess server analysis for a game")
@@ -221,6 +224,9 @@ def main(argv: list[str] | None = None) -> int:
         return cmd_analyze(args.game, args.force, args.limit, args.threads)
     if args.cmd == "mistakes":
         return cmd_mistakes()
+    if args.cmd == "facts":
+        print(mistakes.facts_report(games=args.game, week=args.week))
+        return 0
     if args.cmd == "metrics":
         return cmd_metrics()
     if args.cmd == "diagnose":

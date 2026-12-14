@@ -12,6 +12,7 @@ from pathlib import Path
 
 from .analyze import ANALYSIS_DIR, replay
 from .config import Config
+from .facts import moment_facts
 from .fetch import GAMES_PATH, iter_ndjson
 from .models import Mistake
 from .review import new_review
@@ -83,10 +84,39 @@ def extract_game(
                     gameCreatedAt=game["createdAt"],
                     createdAt=created,
                     review=new_review(today, boxes_days),
+                    facts=moment_facts(fen, move.uci(), positions[i]["pv"], positions[i + 1]["pv"]),
                 )
             )
         board.push(move)
     return out
+
+
+def mistake_facts(m: Mistake) -> dict:
+    """Stored facts, or facts computed from the record (no opponent reply line then)."""
+    return m.facts or moment_facts(m.fen, m.played, m.pv)
+
+
+def facts_report(
+    path: Path = MISTAKES_PATH, *, games: list[str] | None = None, week: str | None = None
+) -> str:
+    """Readable facts for the critical moments of some games or of one week."""
+    from .facts import describe
+    from .state import iso_week, to_date
+
+    out = []
+    for m in load_mistakes(path).values():
+        if games and m.gameId not in games:
+            continue
+        if week and iso_week(to_date(m.gameCreatedAt)) != week:
+            continue
+        move_no = (m.ply + 1) // 2
+        dots = "." if m.ply % 2 else "..."
+        out.append(
+            f"{m.gameId} {move_no}{dots}{m.played} ({m.cls}, win% {m.winBefore:.0f} → "
+            f"{m.winBefore - m.winDrop:.0f}) {m.url}"
+        )
+        out.extend(f"  {line}" for line in describe(mistake_facts(m)))
+    return "\n".join(out) if out else "no critical moments match"
 
 
 def load_mistakes(path: Path = MISTAKES_PATH) -> dict[str, Mistake]:

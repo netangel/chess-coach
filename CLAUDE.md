@@ -104,6 +104,9 @@ Every plan item should be traceable to one of these principles.
 - **Repetition of the same material** (Blokh's «Комбинационный удар», Woodpecker method): the
   Leitner review study and themed puzzles drill the same patterns until they are automatic.
 - **The engine is a checker, not a teacher.**
+- **The coach's explanations are checked too.** A tactical claim in the journal («висит», «мат»,
+  «под боем») comes from `python -m pipeline facts` or a python-chess check on the FEN, never
+  from reading the position by eye; otherwise only the engine's move, line and win% are given.
 
 Deliberately out of scope: memorising openings beyond principles, engine-first analysis, blitz
 as training, rating as a goal. Stage 2 book recommendations prefer this line (Dvoretsky,
