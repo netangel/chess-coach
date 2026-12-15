@@ -5,11 +5,11 @@
     "count": 30
   },
   "puzzles": {
-    "lastDate": 1797257877280,
-    "count": 112
+    "lastDate": 1797366307950,
+    "count": 134
   },
-  "ratingsFetchedAt": 1797327268409,
-  "lastSyncAt": 1797327268503,
+  "ratingsFetchedAt": 1797376036159,
+  "lastSyncAt": 1797376036314,
   "token": {
     "expiresAt": null,
     "scopes": [
