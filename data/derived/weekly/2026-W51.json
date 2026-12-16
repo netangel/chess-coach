@@ -2,51 +2,51 @@
  "week": "2026-W51",
  "games": {},
  "puzzles": {
-  "n": 29,
+  "n": 32,
   "winRate": {
-   "value": 0.345,
-   "k": 10,
-   "n": 29
+   "value": 0.406,
+   "k": 13,
+   "n": 32
   },
   "avgPuzzleRating": {
-   "value": 1678.0,
-   "n": 29
+   "value": 1674.0,
+   "n": 32
   },
   "themes": {
    "long": {
+    "value": 0.368,
+    "k": 7,
+    "n": 19
+   },
+   "endgame": {
     "value": 0.294,
     "k": 5,
     "n": 17
    },
-   "endgame": {
-    "value": 0.25,
-    "k": 4,
-    "n": 16
-   },
    "crushing": {
-    "value": 0.286,
-    "k": 4,
-    "n": 14
+    "value": 0.333,
+    "k": 5,
+    "n": 15
    },
    "advantage": {
-    "value": 0.462,
-    "k": 6,
-    "n": 13
+    "value": 0.533,
+    "k": 8,
+    "n": 15
    },
    "middlegame": {
-    "value": 0.4,
-    "k": 4,
-    "n": 10
+    "value": 0.5,
+    "k": 6,
+    "n": 12
    },
    "short": {
-    "value": 0.5,
-    "k": 4,
-    "n": 8
+    "value": 0.556,
+    "k": 5,
+    "n": 9
    },
    "fork": {
-    "value": 0.375,
-    "k": 3,
-    "n": 8
+    "value": 0.444,
+    "k": 4,
+    "n": 9
    },
    "master": {
     "value": 0.429,
@@ -58,15 +58,20 @@
     "k": 2,
     "n": 6
    },
+   "advancedPawn": {
+    "value": 0.25,
+    "k": 1,
+    "n": 4
+   },
    "attraction": {
     "value": 0.5,
     "k": 2,
     "n": 4
    },
-   "advancedPawn": {
-    "value": 0.0,
-    "k": 0,
-    "n": 3
+   "capturingDefender": {
+    "value": 0.75,
+    "k": 3,
+    "n": 4
    },
    "promotion": {
     "value": 0.0,
@@ -108,6 +113,11 @@
     "k": 1,
     "n": 2
    },
+   "pin": {
+    "value": 1.0,
+    "k": 2,
+    "n": 2
+   },
    "masterVsMaster": {
     "value": 0.0,
     "k": 0,
@@ -116,11 +126,6 @@
    "knightEndgame": {
     "value": 1.0,
     "k": 1,
-    "n": 1
-   },
-   "capturingDefender": {
-    "value": 0.0,
-    "k": 0,
     "n": 1
    },
    "queensideAttack": {
@@ -158,7 +163,7 @@
     "k": 0,
     "n": 1
    },
-   "pin": {
+   "pawnEndgame": {
     "value": 1.0,
     "k": 1,
     "n": 1
@@ -208,13 +213,13 @@
     "planned": 3
    },
    "trainingDays": {
-    "value": 2,
+    "value": 3,
     "target": 5,
     "met": false,
     "selfReported": 0
    },
    "focusPuzzles": {
-    "value": 29,
+    "value": 32,
     "target": 20,
     "met": true,
     "themes": "all"
