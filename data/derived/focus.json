@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-19",
+ "asOf": "2026-12-20",
  "week": "2026-W51",
  "focus": [
   "calculation.candidate-moves",
@@ -12,7 +12,7 @@
    "better": "lower",
    "since": "2026-W49",
    "evaluate": "2026-W51",
-   "due": false,
+   "due": true,
    "minN": {
     "games": 6
    },
@@ -22,9 +22,9 @@
     "items": 6
    },
    "current": {
-    "value": 4.5,
-    "n": 2,
-    "items": 2
+    "value": 4.33,
+    "n": 3,
+    "items": 3
    },
    "target": {
     "op": "mul",
@@ -39,7 +39,7 @@
    "better": "higher",
    "since": "2026-W49",
    "evaluate": "2026-W51",
-   "due": false,
+   "due": true,
    "minN": {
     "attempts": 15
    },
@@ -66,7 +66,7 @@
    "better": "higher",
    "since": "2026-W49",
    "evaluate": "2026-W51",
-   "due": false,
+   "due": true,
    "minN": {
     "winning_games": 3
    },
@@ -77,15 +77,15 @@
    },
    "current": {
     "value": 1.0,
-    "n": 2,
-    "items": 2
+    "n": 3,
+    "items": 3
    },
    "target": {
     "op": "add",
     "value": 0.2,
     "resolved": 0.533
    },
-   "status": "insufficient"
+   "status": "met"
   }
  ],
  "invalid": []
