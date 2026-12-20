@@ -314,9 +314,9 @@
     "themes": "all"
    },
    "checkin": {
-    "closed": false,
+    "closed": true,
     "answered": 0,
-    "skipped": 0,
+    "skipped": 35,
     "met": false
    },
    "gameReviews": {
@@ -330,8 +330,8 @@
     ]
    }
   },
-  "energy": null,
-  "note": null,
+  "energy": 3,
+  "note": "С четверга работал на лодке. На разборы не хватило времени. Вернусь к ним на след. неделе",
   "streak": {
    "verdict": "Partial",
    "weeks": 1
