@@ -1,6 +1,6 @@
 {
- "week": "2026-W50",
- "asOf": "2026-12-13",
+ "week": "2026-W51",
+ "asOf": "2026-12-20",
  "basis": {
   "games": "non-correspondence games of the last 365 days",
   "perfs": [
@@ -9,85 +9,94 @@
   "puzzles": "last 365 days"
  },
  "sampleSize": {
-  "games": 9,
-  "criticalPositions": 37,
-  "puzzles": 78
+  "games": 11,
+  "criticalPositions": 43,
+  "puzzles": 110
  },
  "weaknesses": [
   {
    "skill": "opening.early-deviations",
-   "score": 0.889,
+   "score": 0.955,
    "confidence": "medium",
    "evidence": [
-    "1.8 mistakes+blunders per game in the opening phase (n=9)"
+    "1.9 mistakes+blunders per game in the opening phase (n=11)"
+   ],
+   "url": null
+  },
+  {
+   "skill": "calculation.candidate-moves",
+   "score": 0.727,
+   "confidence": "medium",
+   "evidence": [
+    "8 missed wins (opponent's error not punished) in 11 games"
    ],
    "url": null
   },
   {
    "skill": "tactics.fork",
-   "score": 0.816,
+   "score": 0.598,
    "confidence": "low",
    "evidence": [
-    "puzzle win rate 33% on 'fork' vs 50% overall (n=12)",
-    "5 critical positions tagged tactics.fork in 4 of 9 games"
+    "puzzle win rate 38% on 'fork' vs 47% overall (n=21)",
+    "5 critical positions tagged tactics.fork in 4 of 11 games"
    ],
    "url": "https://lichess.org/training/fork"
   },
   {
    "skill": "middlegame.conversion",
-   "score": 0.776,
-   "confidence": "low",
+   "score": 0.531,
+   "confidence": "medium",
    "evidence": [
-    "converted 2 of 4 games with a winning position (≥75%)",
-    "puzzle win rate 39% on 'advantage' vs 50% overall (n=33)",
-    "2 critical positions tagged middlegame.conversion in 2 of 9 games"
+    "converted 4 of 6 games with a winning position (≥75%)",
+    "2 critical positions tagged middlegame.conversion in 2 of 11 games",
+    "puzzle win rate 44% on 'advantage' vs 47% overall (n=48)"
    ],
    "url": "https://lichess.org/training/advantage"
   },
   {
-   "skill": "calculation.candidate-moves",
-   "score": 0.556,
+   "skill": "tactics.discoveredAttack",
+   "score": 0.436,
+   "confidence": "low",
+   "evidence": [
+    "puzzle win rate 36% on 'discoveredAttack' vs 47% overall (n=11)"
+   ],
+   "url": "https://lichess.org/training/discoveredAttack"
+  },
+  {
+   "skill": "tactics.hangingPiece",
+   "score": 0.364,
    "confidence": "medium",
    "evidence": [
-    "5 missed wins (opponent's error not punished) in 9 games"
+    "6 critical positions tagged tactics.hangingPiece in 4 of 11 games"
+   ],
+   "url": "https://lichess.org/training/hangingPiece"
+  },
+  {
+   "skill": "tactics.other",
+   "score": 0.364,
+   "confidence": "medium",
+   "evidence": [
+    "19 critical positions tagged tactics.other in 8 of 11 games"
    ],
    "url": null
   },
   {
    "skill": "tactics.sacrifice",
-   "score": 0.5,
+   "score": 0.336,
    "confidence": "low",
    "evidence": [
-    "puzzle win rate 38% on 'sacrifice' vs 50% overall (n=16)"
+    "puzzle win rate 39% on 'sacrifice' vs 47% overall (n=18)"
    ],
    "url": "https://lichess.org/training/sacrifice"
   },
   {
-   "skill": "tactics.hangingPiece",
-   "score": 0.444,
-   "confidence": "medium",
-   "evidence": [
-    "6 critical positions tagged tactics.hangingPiece in 4 of 9 games"
-   ],
-   "url": "https://lichess.org/training/hangingPiece"
-  },
-  {
    "skill": "middlegame.defence",
-   "score": 0.333,
+   "score": 0.273,
    "confidence": "medium",
    "evidence": [
-    "7 critical positions tagged middlegame.defence in 3 of 9 games"
+    "7 critical positions tagged middlegame.defence in 3 of 11 games"
    ],
    "url": "https://lichess.org/training/equality"
-  },
-  {
-   "skill": "tactics.other",
-   "score": 0.333,
-   "confidence": "medium",
-   "evidence": [
-    "13 critical positions tagged tactics.other in 6 of 9 games"
-   ],
-   "url": null
   }
  ]
 }

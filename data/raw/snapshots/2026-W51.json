@@ -1,0 +1,405 @@
+{
+ "week": "2026-W51",
+ "takenAt": 1797782972705,
+ "storm": {
+  "high": {
+   "day": 0,
+   "week": 0,
+   "month": 0,
+   "allTime": 0
+  },
+  "days": []
+ },
+ "puzzleDashboard": {
+  "days": 30,
+  "global": {
+   "nb": 110,
+   "firstWins": 52,
+   "replayWins": 2,
+   "puzzleRatingAvg": 1660,
+   "performance": 1633
+  },
+  "themes": {
+   "middlegame": {
+    "theme": "\u041c\u0438\u0442\u0442\u0435\u043b\u044c\u0448\u043f\u0438\u043b\u044c",
+    "results": {
+     "nb": 55,
+     "firstWins": 25,
+     "replayWins": 1,
+     "puzzleRatingAvg": 1657,
+     "performance": 1612
+    }
+   },
+   "endgame": {
+    "theme": "\u042d\u043d\u0434\u0448\u043f\u0438\u043b\u044c",
+    "results": {
+     "nb": 47,
+     "firstWins": 23,
+     "replayWins": 1,
+     "puzzleRatingAvg": 1668,
+     "performance": 1657
+    }
+   },
+   "fork": {
+    "theme": "\u0412\u0438\u043b\u043a\u0430",
+    "results": {
+     "nb": 21,
+     "firstWins": 8,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1691,
+     "performance": 1572
+    }
+   },
+   "sacrifice": {
+    "theme": "\u0416\u0435\u0440\u0442\u0432\u0430",
+    "results": {
+     "nb": 18,
+     "firstWins": 7,
+     "replayWins": 1,
+     "puzzleRatingAvg": 1692,
+     "performance": 1581
+    }
+   },
+   "mate": {
+    "theme": "\u041c\u0430\u0442",
+    "results": {
+     "nb": 17,
+     "firstWins": 8,
+     "replayWins": 1,
+     "puzzleRatingAvg": 1684,
+     "performance": 1655
+    }
+   },
+   "deflection": {
+    "theme": "\u041e\u0442\u0432\u043b\u0435\u0447\u0435\u043d\u0438\u0435",
+    "results": {
+     "nb": 11,
+     "firstWins": 6,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1678,
+     "performance": 1723
+    }
+   },
+   "discoveredAttack": {
+    "theme": "\u0412\u0441\u043a\u0440\u044b\u0442\u043e\u0435 \u043d\u0430\u043f\u0430\u0434\u0435\u043d\u0438\u0435",
+    "results": {
+     "nb": 11,
+     "firstWins": 4,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1670,
+     "performance": 1534
+    }
+   },
+   "attraction": {
+    "theme": "\u0417\u0430\u0432\u043b\u0435\u0447\u0435\u043d\u0438\u0435",
+    "results": {
+     "nb": 10,
+     "firstWins": 6,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1677,
+     "performance": 1777
+    }
+   },
+   "pin": {
+    "theme": "\u0421\u0432\u044f\u0437\u043a\u0430",
+    "results": {
+     "nb": 10,
+     "firstWins": 5,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1644,
+     "performance": 1644
+    }
+   },
+   "advancedPawn": {
+    "theme": "\u041f\u0440\u043e\u0434\u0432\u0438\u043d\u0443\u0442\u0430\u044f \u043f\u0435\u0448\u043a\u0430",
+    "results": {
+     "nb": 8,
+     "firstWins": 2,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1661,
+     "performance": 1411
+    }
+   },
+   "opening": {
+    "theme": "\u0414\u0435\u0431\u044e\u0442",
+    "results": {
+     "nb": 8,
+     "firstWins": 4,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1632,
+     "performance": 1632
+    }
+   },
+   "exposedKing": {
+    "theme": "\u041e\u0442\u043a\u0440\u044b\u0442\u044b\u0439 \u043a\u043e\u0440\u043e\u043b\u044c",
+    "results": {
+     "nb": 6,
+     "firstWins": 4,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1671,
+     "performance": 1838
+    }
+   },
+   "kingsideAttack": {
+    "theme": "\u0410\u0442\u0430\u043a\u0430 \u043d\u0430 \u043a\u043e\u0440\u043e\u043b\u0435\u0432\u0441\u043a\u043e\u043c \u0444\u043b\u0430\u043d\u0433\u0435",
+    "results": {
+     "nb": 6,
+     "firstWins": 3,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1641,
+     "performance": 1641
+    }
+   },
+   "rookEndgame": {
+    "theme": "\u041b\u0430\u0434\u0435\u0439\u043d\u044b\u0439 \u044d\u043d\u0434\u0448\u043f\u0438\u043b\u044c",
+    "results": {
+     "nb": 6,
+     "firstWins": 3,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1702,
+     "performance": 1702
+    }
+   },
+   "capturingDefender": {
+    "theme": "\u0423\u043d\u0438\u0447\u0442\u043e\u0436\u0435\u043d\u0438\u0435 \u0437\u0430\u0449\u0438\u0442\u043d\u0438\u043a\u0430",
+    "results": {
+     "nb": 6,
+     "firstWins": 3,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1624,
+     "performance": 1624
+    }
+   },
+   "queensideAttack": {
+    "theme": "\u0410\u0442\u0430\u043a\u0430 \u043d\u0430 \u0444\u0435\u0440\u0437\u0435\u0432\u043e\u043c \u0444\u043b\u0430\u043d\u0433\u0435",
+    "results": {
+     "nb": 4,
+     "firstWins": 3,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1664,
+     "performance": 1914
+    }
+   },
+   "skewer": {
+    "theme": "\u041b\u0438\u043d\u0435\u0439\u043d\u044b\u0439 \u0443\u0434\u0430\u0440",
+    "results": {
+     "nb": 4,
+     "firstWins": 2,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1563,
+     "performance": 1563
+    }
+   },
+   "intermezzo": {
+    "theme": "\u041f\u0440\u043e\u043c\u0435\u0436\u0443\u0442\u043e\u0447\u043d\u044b\u0439 \u0445\u043e\u0434",
+    "results": {
+     "nb": 4,
+     "firstWins": 2,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1697,
+     "performance": 1697
+    }
+   },
+   "promotion": {
+    "theme": "\u041f\u0440\u0435\u0432\u0440\u0430\u0449\u0435\u043d\u0438\u0435",
+    "results": {
+     "nb": 4,
+     "firstWins": 0,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1666,
+     "performance": 1166
+    }
+   },
+   "clearance": {
+    "theme": "\u041e\u0441\u0432\u043e\u0431\u043e\u0436\u0434\u0435\u043d\u0438\u0435 \u043b\u0438\u043d\u0438\u0438 \u0438\u043b\u0438 \u043f\u043e\u043b\u044f",
+    "results": {
+     "nb": 3,
+     "firstWins": 2,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1682,
+     "performance": 1849
+    }
+   },
+   "queenEndgame": {
+    "theme": "\u0424\u0435\u0440\u0437\u0435\u0432\u044b\u0439 \u044d\u043d\u0434\u0448\u043f\u0438\u043b\u044c",
+    "results": {
+     "nb": 3,
+     "firstWins": 2,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1653,
+     "performance": 1820
+    }
+   },
+   "operaMate": {
+    "theme": "\u041e\u043f\u0435\u0440\u043d\u044b\u0439 \u043c\u0430\u0442",
+    "results": {
+     "nb": 3,
+     "firstWins": 1,
+     "replayWins": 1,
+     "puzzleRatingAvg": 1672,
+     "performance": 1505
+    }
+   },
+   "quietMove": {
+    "theme": "\u0422\u0438\u0445\u0438\u0439 \u0445\u043e\u0434",
+    "results": {
+     "nb": 3,
+     "firstWins": 0,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1704,
+     "performance": 1204
+    }
+   },
+   "queenRookEndgame": {
+    "theme": "\u0424\u0435\u0440\u0437\u0435\u0432\u043e-\u043b\u0430\u0434\u0435\u0439\u043d\u044b\u0439 \u044d\u043d\u0434\u0448\u043f\u0438\u043b\u044c",
+    "results": {
+     "nb": 2,
+     "firstWins": 2,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1632,
+     "performance": 2132
+    }
+   },
+   "epauletteMate": {
+    "theme": "\u042d\u043f\u043e\u043b\u0435\u0442\u043d\u044b\u0439 \u043c\u0430\u0442",
+    "results": {
+     "nb": 2,
+     "firstWins": 1,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1724,
+     "performance": 1724
+    }
+   },
+   "pawnEndgame": {
+    "theme": "\u041f\u0435\u0448\u0435\u0447\u043d\u044b\u0439 \u044d\u043d\u0434\u0448\u043f\u0438\u043b\u044c",
+    "results": {
+     "nb": 2,
+     "firstWins": 1,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1574,
+     "performance": 1574
+    }
+   },
+   "bishopEndgame": {
+    "theme": "\u0421\u043b\u043e\u043d\u043e\u0432\u044b\u0439 \u044d\u043d\u0434\u0448\u043f\u0438\u043b\u044c",
+    "results": {
+     "nb": 2,
+     "firstWins": 1,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1711,
+     "performance": 1711
+    }
+   },
+   "defensiveMove": {
+    "theme": "\u0417\u0430\u0449\u0438\u0442\u043d\u044b\u0439 \u0445\u043e\u0434",
+    "results": {
+     "nb": 2,
+     "firstWins": 0,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1619,
+     "performance": 1119
+    }
+   },
+   "zugzwang": {
+    "theme": "\u0426\u0443\u0433\u0446\u0432\u0430\u043d\u0433",
+    "results": {
+     "nb": 1,
+     "firstWins": 0,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1644,
+     "performance": 1144
+    }
+   },
+   "discoveredCheck": {
+    "theme": "\u0412\u0441\u043a\u0440\u044b\u0442\u044b\u0439 \u0448\u0430\u0445",
+    "results": {
+     "nb": 1,
+     "firstWins": 1,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1737,
+     "performance": 2237
+    }
+   },
+   "xRayAttack": {
+    "theme": "\u0420\u0435\u043d\u0442\u0433\u0435\u043d",
+    "results": {
+     "nb": 1,
+     "firstWins": 1,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1618,
+     "performance": 2118
+    }
+   },
+   "interference": {
+    "theme": "\u041f\u0435\u0440\u0435\u043a\u0440\u044b\u0442\u0438\u0435",
+    "results": {
+     "nb": 1,
+     "firstWins": 1,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1766,
+     "performance": 2266
+    }
+   },
+   "enPassant": {
+    "theme": "\u0412\u0437\u044f\u0442\u0438\u0435 \u043d\u0430 \u043f\u0440\u043e\u0445\u043e\u0434\u0435",
+    "results": {
+     "nb": 1,
+     "firstWins": 0,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1668,
+     "performance": 1168
+    }
+   },
+   "collinearMove": {
+    "theme": "\u041a\u043e\u043b\u043b\u0438\u043d\u0435\u0430\u0440\u043d\u044b\u0439 \u0445\u043e\u0434",
+    "results": {
+     "nb": 1,
+     "firstWins": 0,
+     "replayWins": 1,
+     "puzzleRatingAvg": 1744,
+     "performance": 1244
+    }
+   },
+   "trappedPiece": {
+    "theme": "\u041b\u043e\u0432\u043b\u044f \u0444\u0438\u0433\u0443\u0440\u044b",
+    "results": {
+     "nb": 1,
+     "firstWins": 0,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1553,
+     "performance": 1053
+    }
+   },
+   "knightEndgame": {
+    "theme": "\u041a\u043e\u043d\u0435\u0432\u043e\u0439 \u044d\u043d\u0434\u0448\u043f\u0438\u043b\u044c",
+    "results": {
+     "nb": 1,
+     "firstWins": 1,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1594,
+     "performance": 2094
+    }
+   },
+   "backRankMate": {
+    "theme": "\u041c\u0430\u0442 \u043d\u0430 \u043f\u043e\u0441\u043b\u0435\u0434\u043d\u0435\u0439 \u0433\u043e\u0440\u0438\u0437\u043e\u043d\u0442\u0430\u043b\u0438",
+    "results": {
+     "nb": 1,
+     "firstWins": 0,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1649,
+     "performance": 1149
+    }
+   },
+   "doubleCheck": {
+    "theme": "\u0414\u0432\u043e\u0439\u043d\u043e\u0439 \u0448\u0430\u0445",
+    "results": {
+     "nb": 1,
+     "firstWins": 1,
+     "replayWins": 0,
+     "puzzleRatingAvg": 1737,
+     "performance": 2237
+    }
+   }
+  }
+ }
+}
