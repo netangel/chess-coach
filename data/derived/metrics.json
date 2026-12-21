@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-20",
+ "asOf": "2026-12-21",
  "latestDataAt": 1797711295982,
  "mainPerf": "rapid",
  "games": {
@@ -1688,6 +1688,14 @@
    "selfAnalysis.criticalMomentsFoundShare": null,
    "puzzles.n": 32,
    "puzzles.winRate": 0.406
+  },
+  {
+   "week": "2026-W52",
+   "selfAnalysis.games": 0,
+   "selfAnalysis.reviewedGames": 0,
+   "selfAnalysis.criticalMomentsFoundShare": null,
+   "puzzles.n": 0,
+   "puzzles.winRate": null
   }
  ],
  "weekVerdicts": [
@@ -1717,6 +1725,12 @@
     "verdict": "Partial",
     "weeks": 1
    }
+  },
+  {
+   "week": "2026-W52",
+   "verdict": "Missed",
+   "status": "in_progress",
+   "streak": null
   }
  ]
 }

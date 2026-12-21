@@ -1,9 +1,8 @@
 {
- "asOf": "2026-12-20",
- "week": "2026-W51",
+ "asOf": "2026-12-21",
+ "week": "2026-W52",
  "focus": [
-  "calculation.candidate-moves",
-  "middlegame.conversion"
+  "calculation.candidate-moves"
  ],
  "measures": [
   {
@@ -11,8 +10,8 @@
    "metric": "rapid.blundersPerGame",
    "better": "lower",
    "since": "2026-W49",
-   "evaluate": "2026-W51",
-   "due": true,
+   "evaluate": "2026-W53",
+   "due": false,
    "minN": {
     "games": 6
    },
@@ -38,8 +37,8 @@
    "metric": "reviews.retrySuccessRate",
    "better": "higher",
    "since": "2026-W49",
-   "evaluate": "2026-W51",
-   "due": true,
+   "evaluate": "2026-W53",
+   "due": false,
    "minN": {
     "attempts": 15
    },
@@ -59,33 +58,6 @@
     "resolved": 0.7
    },
    "status": "measuring"
-  },
-  {
-   "skill": "middlegame.conversion",
-   "metric": "rapid.conversionRate",
-   "better": "higher",
-   "since": "2026-W49",
-   "evaluate": "2026-W51",
-   "due": true,
-   "minN": {
-    "winning_games": 3
-   },
-   "baseline": {
-    "value": 0.333,
-    "n": 3,
-    "items": 6
-   },
-   "current": {
-    "value": 1.0,
-    "n": 3,
-    "items": 3
-   },
-   "target": {
-    "op": "add",
-    "value": 0.2,
-    "resolved": 0.533
-   },
-   "status": "met"
   }
  ],
  "invalid": []
