@@ -1447,11 +1447,11 @@
    "games": 11,
    "reviewedGames": 4,
    "criticalMomentsFoundShare": {
-    "value": 0.379,
+    "value": 0.314,
     "k": 11,
-    "n": 29
+    "n": 35
    },
-   "missedTactical": 9,
+   "missedTactical": 15,
    "missedOther": 9,
    "unconfirmedMarkShare": {
     "value": 0.364,
@@ -1463,11 +1463,11 @@
    "games": 11,
    "reviewedGames": 4,
    "criticalMomentsFoundShare": {
-    "value": 0.379,
+    "value": 0.314,
     "k": 11,
-    "n": 29
+    "n": 35
    },
-   "missedTactical": 9,
+   "missedTactical": 15,
    "missedOther": 9,
    "unconfirmedMarkShare": {
     "value": 0.364,
@@ -1479,11 +1479,11 @@
    "games": 11,
    "reviewedGames": 4,
    "criticalMomentsFoundShare": {
-    "value": 0.379,
+    "value": 0.314,
     "k": 11,
-    "n": 29
+    "n": 35
    },
-   "missedTactical": 9,
+   "missedTactical": 15,
    "missedOther": 9,
    "unconfirmedMarkShare": {
     "value": 0.364,
@@ -1685,7 +1685,7 @@
    "rapid.accuracy": 72.2,
    "selfAnalysis.games": 2,
    "selfAnalysis.reviewedGames": 0,
-   "selfAnalysis.criticalMomentsFoundShare": null,
+   "selfAnalysis.criticalMomentsFoundShare": 0.0,
    "puzzles.n": 32,
    "puzzles.winRate": 0.406
   },

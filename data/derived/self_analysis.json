@@ -426,6 +426,98 @@
      49
     ]
    }
+  },
+  {
+   "gameId": "JqLfTQLh",
+   "perf": "rapid",
+   "createdAt": 1797455201221,
+   "week": "2026-W51",
+   "playerColor": "white",
+   "chapterUrl": "https://lichess.org/study/IElg3khy/XXgtAGoV",
+   "marks": [],
+   "conclusion": null,
+   "engineComments": 0,
+   "reviewed": false,
+   "engine": {
+    "critical": 2,
+    "found": 0,
+    "missed": [
+     {
+      "ply": 11,
+      "san": "Nf3",
+      "class": "blunder",
+      "tags": [
+       "tactics.other"
+      ],
+      "tactical": true
+     },
+     {
+      "ply": 13,
+      "san": "Qe2",
+      "class": "mistake",
+      "tags": [
+       "tactics.other"
+      ],
+      "tactical": true
+     }
+    ],
+    "unconfirmedMarks": []
+   }
+  },
+  {
+   "gameId": "G1NEzd44",
+   "perf": "rapid",
+   "createdAt": 1797711295982,
+   "week": "2026-W51",
+   "playerColor": "black",
+   "chapterUrl": "https://lichess.org/study/IElg3khy/pg5kbDe9",
+   "marks": [],
+   "conclusion": null,
+   "engineComments": 0,
+   "reviewed": false,
+   "engine": {
+    "critical": 4,
+    "found": 0,
+    "missed": [
+     {
+      "ply": 10,
+      "san": "Be7",
+      "class": "blunder",
+      "tags": [
+       "tactics.other"
+      ],
+      "tactical": true
+     },
+     {
+      "ply": 12,
+      "san": "O-O",
+      "class": "blunder",
+      "tags": [
+       "tactics.other"
+      ],
+      "tactical": true
+     },
+     {
+      "ply": 14,
+      "san": "d4",
+      "class": "blunder",
+      "tags": [
+       "tactics.other"
+      ],
+      "tactical": true
+     },
+     {
+      "ply": 36,
+      "san": "Bg4",
+      "class": "blunder",
+      "tags": [
+       "tactics.other"
+      ],
+      "tactical": true
+     }
+    ],
+    "unconfirmedMarks": []
+   }
   }
  ]
 }
