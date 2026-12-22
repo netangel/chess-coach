@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-21",
+ "asOf": "2026-12-22",
  "latestDataAt": 1797711295982,
  "mainPerf": "rapid",
  "games": {
@@ -1445,50 +1445,50 @@
  "selfAnalysis": {
   "last4Weeks": {
    "games": 11,
-   "reviewedGames": 4,
+   "reviewedGames": 5,
    "criticalMomentsFoundShare": {
-    "value": 0.314,
-    "k": 11,
+    "value": 0.429,
+    "k": 15,
     "n": 35
    },
-   "missedTactical": 15,
+   "missedTactical": 11,
    "missedOther": 9,
    "unconfirmedMarkShare": {
-    "value": 0.364,
-    "k": 8,
-    "n": 22
+    "value": 0.357,
+    "k": 10,
+    "n": 28
    }
   },
   "last12Months": {
    "games": 11,
-   "reviewedGames": 4,
+   "reviewedGames": 5,
    "criticalMomentsFoundShare": {
-    "value": 0.314,
-    "k": 11,
+    "value": 0.429,
+    "k": 15,
     "n": 35
    },
-   "missedTactical": 15,
+   "missedTactical": 11,
    "missedOther": 9,
    "unconfirmedMarkShare": {
-    "value": 0.364,
-    "k": 8,
-    "n": 22
+    "value": 0.357,
+    "k": 10,
+    "n": 28
    }
   },
   "allTime": {
    "games": 11,
-   "reviewedGames": 4,
+   "reviewedGames": 5,
    "criticalMomentsFoundShare": {
-    "value": 0.314,
-    "k": 11,
+    "value": 0.429,
+    "k": 15,
     "n": 35
    },
-   "missedTactical": 15,
+   "missedTactical": 11,
    "missedOther": 9,
    "unconfirmedMarkShare": {
-    "value": 0.364,
-    "k": 8,
-    "n": 22
+    "value": 0.357,
+    "k": 10,
+    "n": 28
    }
   }
  },
@@ -1684,8 +1684,8 @@
    "rapid.timePressureErrorShare": 0.0,
    "rapid.accuracy": 72.2,
    "selfAnalysis.games": 2,
-   "selfAnalysis.reviewedGames": 0,
-   "selfAnalysis.criticalMomentsFoundShare": 0.0,
+   "selfAnalysis.reviewedGames": 1,
+   "selfAnalysis.criticalMomentsFoundShare": 0.667,
    "puzzles.n": 32,
    "puzzles.winRate": 0.406
   },

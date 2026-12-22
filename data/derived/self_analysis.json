@@ -434,10 +434,29 @@
    "week": "2026-W51",
    "playerColor": "white",
    "chapterUrl": "https://lichess.org/study/IElg3khy/XXgtAGoV",
-   "marks": [],
-   "conclusion": null,
+   "marks": [
+    {
+     "ply": 17,
+     "san": "O-O-O",
+     "nag": "?!",
+     "comment": "Почему не Nxe5?"
+    },
+    {
+     "ply": 37,
+     "san": "Nxg6+",
+     "nag": "?",
+     "comment": "Размен коня на пешку? Лучше Qb3?"
+    },
+    {
+     "ply": 45,
+     "san": "Qxc8",
+     "nag": "?",
+     "comment": "Лучше было Ne8+"
+    }
+   ],
+   "conclusion": "самый слабы ход в Миттельшпиле No23: Qxc8, после этого черные получили возможность контр-атаковать ферзем. Мне надо было продолжать ставить шах конем. Шах важнее взятия фигуры (вывод на будущее)",
    "engineComments": 0,
-   "reviewed": false,
+   "reviewed": true,
    "engine": {
     "critical": 2,
     "found": 0,
@@ -461,7 +480,10 @@
       "tactical": true
      }
     ],
-    "unconfirmedMarks": []
+    "unconfirmedMarks": [
+     37,
+     45
+    ]
    }
   },
   {
@@ -471,51 +493,33 @@
    "week": "2026-W51",
    "playerColor": "black",
    "chapterUrl": "https://lichess.org/study/IElg3khy/pg5kbDe9",
-   "marks": [],
+   "marks": [
+    {
+     "ply": 10,
+     "san": "Be7",
+     "nag": "?!",
+     "comment": "Лучше пешкой: xc4"
+    },
+    {
+     "ply": 14,
+     "san": "d4",
+     "nag": "?!",
+     "comment": "Можно было бы взять слона все-таки..."
+    },
+    {
+     "ply": 36,
+     "san": "Bg4",
+     "nag": "?",
+     "comment": "Теряю слона, если бы противник не ошибся. Лучше Rxf3"
+    }
+   ],
    "conclusion": null,
    "engineComments": 0,
    "reviewed": false,
    "engine": {
     "critical": 4,
-    "found": 0,
-    "missed": [
-     {
-      "ply": 10,
-      "san": "Be7",
-      "class": "blunder",
-      "tags": [
-       "tactics.other"
-      ],
-      "tactical": true
-     },
-     {
-      "ply": 12,
-      "san": "O-O",
-      "class": "blunder",
-      "tags": [
-       "tactics.other"
-      ],
-      "tactical": true
-     },
-     {
-      "ply": 14,
-      "san": "d4",
-      "class": "blunder",
-      "tags": [
-       "tactics.other"
-      ],
-      "tactical": true
-     },
-     {
-      "ply": 36,
-      "san": "Bg4",
-      "class": "blunder",
-      "tags": [
-       "tactics.other"
-      ],
-      "tactical": true
-     }
-    ],
+    "found": 4,
+    "missed": [],
     "unconfirmedMarks": []
    }
   }
