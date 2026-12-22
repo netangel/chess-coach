@@ -1445,7 +1445,7 @@
  "selfAnalysis": {
   "last4Weeks": {
    "games": 11,
-   "reviewedGames": 5,
+   "reviewedGames": 6,
    "criticalMomentsFoundShare": {
     "value": 0.429,
     "k": 15,
@@ -1461,7 +1461,7 @@
   },
   "last12Months": {
    "games": 11,
-   "reviewedGames": 5,
+   "reviewedGames": 6,
    "criticalMomentsFoundShare": {
     "value": 0.429,
     "k": 15,
@@ -1477,7 +1477,7 @@
   },
   "allTime": {
    "games": 11,
-   "reviewedGames": 5,
+   "reviewedGames": 6,
    "criticalMomentsFoundShare": {
     "value": 0.429,
     "k": 15,
@@ -1684,7 +1684,7 @@
    "rapid.timePressureErrorShare": 0.0,
    "rapid.accuracy": 72.2,
    "selfAnalysis.games": 2,
-   "selfAnalysis.reviewedGames": 1,
+   "selfAnalysis.reviewedGames": 2,
    "selfAnalysis.criticalMomentsFoundShare": 0.667,
    "puzzles.n": 32,
    "puzzles.winRate": 0.406

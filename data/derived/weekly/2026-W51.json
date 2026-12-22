@@ -273,7 +273,7 @@
  },
  "selfAnalysis": {
   "games": 2,
-  "reviewedGames": 1,
+  "reviewedGames": 2,
   "criticalMomentsFoundShare": {
    "value": 0.667,
    "k": 4,
@@ -320,13 +320,11 @@
     "met": false
    },
    "gameReviews": {
-    "value": 1,
+    "value": 2,
     "target": 2,
-    "met": false,
+    "met": true,
     "games": 2,
-    "unreviewed": [
-     "G1NEzd44"
-    ]
+    "unreviewed": []
    }
   },
   "energy": 3,
