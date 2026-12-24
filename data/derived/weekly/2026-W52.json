@@ -2,17 +2,103 @@
  "week": "2026-W52",
  "games": {},
  "puzzles": {
-  "n": 0,
+  "n": 7,
   "winRate": {
-   "value": null,
-   "k": 0,
-   "n": 0
+   "value": 0.429,
+   "k": 3,
+   "n": 7
   },
   "avgPuzzleRating": {
-   "value": null,
-   "n": 0
+   "value": 1609.0,
+   "n": 7
   },
-  "themes": {}
+  "themes": {
+   "short": {
+    "value": 0.25,
+    "k": 1,
+    "n": 4
+   },
+   "endgame": {
+    "value": 0.667,
+    "k": 2,
+    "n": 3
+   },
+   "middlegame": {
+    "value": 0.333,
+    "k": 1,
+    "n": 3
+   },
+   "long": {
+    "value": 0.667,
+    "k": 2,
+    "n": 3
+   },
+   "mateIn2": {
+    "value": 0.5,
+    "k": 1,
+    "n": 2
+   },
+   "crushing": {
+    "value": 0.5,
+    "k": 1,
+    "n": 2
+   },
+   "advantage": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2
+   },
+   "queenEndgame": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   },
+   "xRayAttack": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "mateIn3": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "backRankMate": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "attraction": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   },
+   "fork": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   },
+   "sacrifice": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   },
+   "advancedPawn": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "opening": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   },
+   "discoveredAttack": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   }
+  }
  },
  "reviews": {
   "successRate": {
@@ -56,13 +142,13 @@
     "planned": 3
    },
    "trainingDays": {
-    "value": 0,
+    "value": 1,
     "target": 5,
     "met": false,
     "selfReported": 0
    },
    "focusPuzzles": {
-    "value": 0,
+    "value": 7,
     "target": 20,
     "met": false,
     "themes": "all"
