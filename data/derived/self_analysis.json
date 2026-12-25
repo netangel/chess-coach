@@ -522,6 +522,49 @@
     "missed": [],
     "unconfirmedMarks": []
    }
+  },
+  {
+   "gameId": "OUtMUDHI",
+   "perf": "rapid",
+   "createdAt": 1798147071884,
+   "week": "2026-W52",
+   "playerColor": "black",
+   "chapterUrl": "https://lichess.org/study/IElg3khy/vJzhDEmQ",
+   "marks": [
+    {
+     "ply": 20,
+     "san": "c5",
+     "nag": "??",
+     "comment": "Потеря ферзя, лучше было Qd6"
+    },
+    {
+     "ply": 22,
+     "san": "Nf6",
+     "nag": "??",
+     "comment": "Уже точно теряю ферзя, лучше Qd6"
+    }
+   ],
+   "conclusion": null,
+   "engineComments": 0,
+   "reviewed": false,
+   "engine": {
+    "critical": 2,
+    "found": 1,
+    "missed": [
+     {
+      "ply": 10,
+      "san": "f6",
+      "class": "blunder",
+      "tags": [
+       "tactics.other"
+      ],
+      "tactical": true
+     }
+    ],
+    "unconfirmedMarks": [
+     22
+    ]
+   }
   }
  ]
 }

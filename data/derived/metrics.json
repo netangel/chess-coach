@@ -1,6 +1,6 @@
 {
- "asOf": "2026-12-24",
- "latestDataAt": 1798036251884,
+ "asOf": "2026-12-25",
+ "latestDataAt": 1798147071884,
  "mainPerf": "rapid",
  "games": {
   "rapid": {
@@ -17,16 +17,16 @@
      "n": 22
     },
     "blundersPerGame": {
-     "opening": 1.36,
+     "opening": 1.27,
      "middlegame": 0.73,
      "endgame": 1.18,
-     "total": 3.27
+     "total": 3.18
     },
     "mistakesPerGame": {
-     "opening": 0.55,
+     "opening": 0.45,
      "middlegame": 0.09,
      "endgame": 0.09,
-     "total": 0.73
+     "total": 0.64
     },
     "inaccuraciesPerGame": {
      "opening": 1.73,
@@ -35,7 +35,7 @@
      "total": 2.27
     },
     "errorsByPhase": {
-     "opening": 21,
+     "opening": 19,
      "middlegame": 9,
      "endgame": 14
     },
@@ -52,16 +52,16 @@
     "timePressureErrorShare": {
      "value": 0.0,
      "k": 0,
-     "n": 44
+     "n": 42
     },
     "clockShareAtMove": {
      "20": {
-      "value": 0.476,
+      "value": 0.49,
       "n": 9
      },
      "30": {
-      "value": 0.472,
-      "n": 5
+      "value": 0.441,
+      "n": 6
      },
      "40": {
       "value": 0.375,
@@ -83,54 +83,54 @@
      "n": 11
     },
     "acpl": {
-     "value": 98.5,
+     "value": 94.6,
      "n": 11
     },
     "accuracy": {
-     "value": 66.7,
+     "value": 67.0,
      "n": 11
     },
     "byOpening": []
    },
    "last12Months": {
-    "n": 11,
+    "n": 12,
     "results": {
      "win": 4,
      "draw": 1,
-     "loss": 6
+     "loss": 7
     },
     "score": {
-     "value": 0.409,
+     "value": 0.375,
      "k": 9,
-     "n": 22
+     "n": 24
     },
     "blundersPerGame": {
-     "opening": 1.36,
-     "middlegame": 0.73,
-     "endgame": 1.18,
-     "total": 3.27
+     "opening": 1.33,
+     "middlegame": 0.67,
+     "endgame": 1.08,
+     "total": 3.08
     },
     "mistakesPerGame": {
-     "opening": 0.55,
-     "middlegame": 0.09,
-     "endgame": 0.09,
-     "total": 0.73
+     "opening": 0.58,
+     "middlegame": 0.08,
+     "endgame": 0.08,
+     "total": 0.75
     },
     "inaccuraciesPerGame": {
-     "opening": 1.73,
-     "middlegame": 0.27,
-     "endgame": 0.27,
-     "total": 2.27
+     "opening": 1.75,
+     "middlegame": 0.25,
+     "endgame": 0.25,
+     "total": 2.25
     },
     "errorsByPhase": {
-     "opening": 21,
+     "opening": 23,
      "middlegame": 9,
      "endgame": 14
     },
     "gamesWithBlunderShare": {
      "value": 1.0,
-     "k": 11,
-     "n": 11
+     "k": 12,
+     "n": 12
     },
     "errorsWhileWinning": {
      "value": 2.5,
@@ -140,16 +140,16 @@
     "timePressureErrorShare": {
      "value": 0.0,
      "k": 0,
-     "n": 44
+     "n": 46
     },
     "clockShareAtMove": {
      "20": {
-      "value": 0.476,
-      "n": 9
+      "value": 0.495,
+      "n": 10
      },
      "30": {
-      "value": 0.472,
-      "n": 5
+      "value": 0.441,
+      "n": 6
      },
      "40": {
       "value": 0.375,
@@ -162,63 +162,63 @@
      "n": 6
     },
     "saveRate": {
-     "value": 0.4,
+     "value": 0.364,
      "k": 4,
-     "n": 10
+     "n": 11
     },
     "missedWins": {
      "value": 8,
-     "n": 11
+     "n": 12
     },
     "acpl": {
-     "value": 98.5,
-     "n": 11
+     "value": 94.6,
+     "n": 12
     },
     "accuracy": {
-     "value": 66.7,
-     "n": 11
+     "value": 67.6,
+     "n": 12
     },
     "byOpening": []
    },
    "allTime": {
-    "n": 11,
+    "n": 12,
     "results": {
      "win": 4,
      "draw": 1,
-     "loss": 6
+     "loss": 7
     },
     "score": {
-     "value": 0.409,
+     "value": 0.375,
      "k": 9,
-     "n": 22
+     "n": 24
     },
     "blundersPerGame": {
-     "opening": 1.36,
-     "middlegame": 0.73,
-     "endgame": 1.18,
-     "total": 3.27
+     "opening": 1.33,
+     "middlegame": 0.67,
+     "endgame": 1.08,
+     "total": 3.08
     },
     "mistakesPerGame": {
-     "opening": 0.55,
-     "middlegame": 0.09,
-     "endgame": 0.09,
-     "total": 0.73
+     "opening": 0.58,
+     "middlegame": 0.08,
+     "endgame": 0.08,
+     "total": 0.75
     },
     "inaccuraciesPerGame": {
-     "opening": 1.73,
-     "middlegame": 0.27,
-     "endgame": 0.27,
-     "total": 2.27
+     "opening": 1.75,
+     "middlegame": 0.25,
+     "endgame": 0.25,
+     "total": 2.25
     },
     "errorsByPhase": {
-     "opening": 21,
+     "opening": 23,
      "middlegame": 9,
      "endgame": 14
     },
     "gamesWithBlunderShare": {
      "value": 1.0,
-     "k": 11,
-     "n": 11
+     "k": 12,
+     "n": 12
     },
     "errorsWhileWinning": {
      "value": 2.5,
@@ -228,16 +228,16 @@
     "timePressureErrorShare": {
      "value": 0.0,
      "k": 0,
-     "n": 44
+     "n": 46
     },
     "clockShareAtMove": {
      "20": {
-      "value": 0.476,
-      "n": 9
+      "value": 0.495,
+      "n": 10
      },
      "30": {
-      "value": 0.472,
-      "n": 5
+      "value": 0.441,
+      "n": 6
      },
      "40": {
       "value": 0.375,
@@ -250,21 +250,21 @@
      "n": 6
     },
     "saveRate": {
-     "value": 0.4,
+     "value": 0.364,
      "k": 4,
-     "n": 10
+     "n": 11
     },
     "missedWins": {
      "value": 8,
-     "n": 11
+     "n": 12
     },
     "acpl": {
-     "value": 98.5,
-     "n": 11
+     "value": 94.6,
+     "n": 12
     },
     "accuracy": {
-     "value": 66.7,
-     "n": 11
+     "value": 67.6,
+     "n": 12
     },
     "byOpening": []
    }
@@ -538,41 +538,41 @@
  },
  "puzzles": {
   "last4Weeks": {
-   "n": 117,
+   "n": 122,
    "winRate": {
-    "value": 0.47,
-    "k": 55,
-    "n": 117
+    "value": 0.475,
+    "k": 58,
+    "n": 122
    },
    "avgPuzzleRating": {
-    "value": 1645.0,
-    "n": 117
+    "value": 1632.0,
+    "n": 122
    },
    "themes": {
     "middlegame": {
-     "value": 0.448,
+     "value": 0.456,
      "k": 26,
-     "n": 58
+     "n": 57
     },
     "long": {
-     "value": 0.436,
-     "k": 24,
-     "n": 55
+     "value": 0.439,
+     "k": 25,
+     "n": 57
     },
     "endgame": {
-     "value": 0.5,
-     "k": 25,
-     "n": 50
+     "value": 0.509,
+     "k": 28,
+     "n": 55
     },
     "short": {
-     "value": 0.56,
-     "k": 28,
-     "n": 50
+     "value": 0.547,
+     "k": 29,
+     "n": 53
     },
     "advantage": {
-     "value": 0.42,
+     "value": 0.404,
      "k": 21,
-     "n": 50
+     "n": 52
     },
     "crushing": {
      "value": 0.533,
@@ -580,9 +580,9 @@
      "n": 45
     },
     "fork": {
-     "value": 0.364,
-     "k": 8,
-     "n": 22
+     "value": 0.391,
+     "k": 9,
+     "n": 23
     },
     "master": {
      "value": 0.571,
@@ -590,48 +590,48 @@
      "n": 21
     },
     "sacrifice": {
-     "value": 0.368,
-     "k": 7,
-     "n": 19
-    },
-    "discoveredAttack": {
-     "value": 0.333,
-     "k": 4,
-     "n": 12
-    },
-    "attraction": {
-     "value": 0.545,
+     "value": 0.353,
      "k": 6,
-     "n": 11
-    },
-    "deflection": {
-     "value": 0.545,
-     "k": 6,
-     "n": 11
+     "n": 17
     },
     "mateIn2": {
-     "value": 0.5,
-     "k": 5,
-     "n": 10
+     "value": 0.538,
+     "k": 7,
+     "n": 13
     },
-    "veryLong": {
+    "discoveredAttack": {
      "value": 0.3,
      "k": 3,
      "n": 10
     },
-    "pin": {
+    "deflection": {
      "value": 0.5,
      "k": 5,
      "n": 10
     },
     "opening": {
-     "value": 0.444,
+     "value": 0.4,
      "k": 4,
-     "n": 9
+     "n": 10
+    },
+    "attraction": {
+     "value": 0.5,
+     "k": 5,
+     "n": 10
     },
     "advancedPawn": {
      "value": 0.333,
      "k": 3,
+     "n": 9
+    },
+    "veryLong": {
+     "value": 0.333,
+     "k": 3,
+     "n": 9
+    },
+    "pin": {
+     "value": 0.444,
+     "k": 4,
      "n": 9
     },
     "mateIn3": {
@@ -639,17 +639,12 @@
      "k": 5,
      "n": 8
     },
-    "kingsideAttack": {
-     "value": 0.5,
-     "k": 3,
-     "n": 6
-    },
     "exposedKing": {
-     "value": 0.667,
-     "k": 4,
-     "n": 6
+     "value": 0.714,
+     "k": 5,
+     "n": 7
     },
-    "rookEndgame": {
+    "skewer": {
      "value": 0.5,
      "k": 3,
      "n": 6
@@ -659,35 +654,35 @@
      "k": 3,
      "n": 6
     },
+    "rookEndgame": {
+     "value": 0.5,
+     "k": 3,
+     "n": 6
+    },
+    "kingsideAttack": {
+     "value": 0.6,
+     "k": 3,
+     "n": 5
+    },
+    "queenEndgame": {
+     "value": 0.6,
+     "k": 3,
+     "n": 5
+    },
+    "intermezzo": {
+     "value": 0.4,
+     "k": 2,
+     "n": 5
+    },
     "queensideAttack": {
      "value": 0.75,
      "k": 3,
-     "n": 4
-    },
-    "queenEndgame": {
-     "value": 0.5,
-     "k": 2,
-     "n": 4
-    },
-    "skewer": {
-     "value": 0.5,
-     "k": 2,
-     "n": 4
-    },
-    "intermezzo": {
-     "value": 0.5,
-     "k": 2,
      "n": 4
     },
     "promotion": {
      "value": 0.0,
      "k": 0,
      "n": 4
-    },
-    "operaMate": {
-     "value": 0.333,
-     "k": 1,
-     "n": 3
     },
     "clearance": {
      "value": 0.667,
@@ -703,11 +698,6 @@
      "value": 0.333,
      "k": 1,
      "n": 3
-    },
-    "mateIn4": {
-     "value": 0.0,
-     "k": 0,
-     "n": 2
     },
     "queenRookEndgame": {
      "value": 1.0,
@@ -729,6 +719,11 @@
      "k": 1,
      "n": 2
     },
+    "operaMate": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2
+    },
     "xRayAttack": {
      "value": 1.0,
      "k": 2,
@@ -744,17 +739,17 @@
      "k": 1,
      "n": 2
     },
-    "collinearMove": {
-     "value": 0.0,
-     "k": 0,
-     "n": 1
-    },
     "interference": {
      "value": 1.0,
      "k": 1,
      "n": 1
     },
     "zugzwang": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1
+    },
+    "mateIn4": {
      "value": 0.0,
      "k": 0,
      "n": 1
@@ -780,6 +775,16 @@
      "n": 1
     },
     "trappedPiece": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1
+    },
+    "arabianMate": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1
+    },
+    "morphysMate": {
      "value": 0.0,
      "k": 0,
      "n": 1
@@ -787,61 +792,66 @@
    }
   },
   "last12Months": {
-   "n": 117,
+   "n": 130,
    "winRate": {
-    "value": 0.47,
-    "k": 55,
-    "n": 117
+    "value": 0.477,
+    "k": 62,
+    "n": 130
    },
    "avgPuzzleRating": {
-    "value": 1645.0,
-    "n": 117
+    "value": 1635.0,
+    "n": 130
    },
    "themes": {
     "middlegame": {
-     "value": 0.448,
-     "k": 26,
-     "n": 58
+     "value": 0.459,
+     "k": 28,
+     "n": 61
     },
     "long": {
-     "value": 0.436,
-     "k": 24,
-     "n": 55
+     "value": 0.441,
+     "k": 26,
+     "n": 59
     },
     "endgame": {
-     "value": 0.5,
-     "k": 25,
-     "n": 50
+     "value": 0.517,
+     "k": 30,
+     "n": 58
     },
     "short": {
-     "value": 0.56,
-     "k": 28,
-     "n": 50
+     "value": 0.552,
+     "k": 32,
+     "n": 58
     },
     "advantage": {
-     "value": 0.42,
-     "k": 21,
-     "n": 50
+     "value": 0.418,
+     "k": 23,
+     "n": 55
     },
     "crushing": {
-     "value": 0.533,
-     "k": 24,
-     "n": 45
+     "value": 0.532,
+     "k": 25,
+     "n": 47
     },
     "fork": {
-     "value": 0.364,
-     "k": 8,
-     "n": 22
+     "value": 0.4,
+     "k": 10,
+     "n": 25
     },
     "master": {
-     "value": 0.571,
-     "k": 12,
-     "n": 21
+     "value": 0.591,
+     "k": 13,
+     "n": 22
     },
     "sacrifice": {
-     "value": 0.368,
+     "value": 0.35,
      "k": 7,
-     "n": 19
+     "n": 20
+    },
+    "mateIn2": {
+     "value": 0.533,
+     "k": 8,
+     "n": 15
     },
     "discoveredAttack": {
      "value": 0.333,
@@ -849,19 +859,19 @@
      "n": 12
     },
     "attraction": {
-     "value": 0.545,
+     "value": 0.5,
      "k": 6,
+     "n": 12
+    },
+    "opening": {
+     "value": 0.364,
+     "k": 4,
      "n": 11
     },
     "deflection": {
      "value": 0.545,
      "k": 6,
      "n": 11
-    },
-    "mateIn2": {
-     "value": 0.5,
-     "k": 5,
-     "n": 10
     },
     "veryLong": {
      "value": 0.3,
@@ -873,32 +883,32 @@
      "k": 5,
      "n": 10
     },
-    "opening": {
-     "value": 0.444,
-     "k": 4,
-     "n": 9
-    },
     "advancedPawn": {
      "value": 0.333,
      "k": 3,
      "n": 9
+    },
+    "exposedKing": {
+     "value": 0.75,
+     "k": 6,
+     "n": 8
     },
     "mateIn3": {
      "value": 0.625,
      "k": 5,
      "n": 8
     },
+    "rookEndgame": {
+     "value": 0.571,
+     "k": 4,
+     "n": 7
+    },
     "kingsideAttack": {
      "value": 0.5,
      "k": 3,
      "n": 6
     },
-    "exposedKing": {
-     "value": 0.667,
-     "k": 4,
-     "n": 6
-    },
-    "rookEndgame": {
+    "skewer": {
      "value": 0.5,
      "k": 3,
      "n": 6
@@ -908,24 +918,19 @@
      "k": 3,
      "n": 6
     },
+    "queenEndgame": {
+     "value": 0.6,
+     "k": 3,
+     "n": 5
+    },
+    "intermezzo": {
+     "value": 0.4,
+     "k": 2,
+     "n": 5
+    },
     "queensideAttack": {
      "value": 0.75,
      "k": 3,
-     "n": 4
-    },
-    "queenEndgame": {
-     "value": 0.5,
-     "k": 2,
-     "n": 4
-    },
-    "skewer": {
-     "value": 0.5,
-     "k": 2,
-     "n": 4
-    },
-    "intermezzo": {
-     "value": 0.5,
-     "k": 2,
      "n": 4
     },
     "promotion": {
@@ -1032,65 +1037,80 @@
      "value": 0.0,
      "k": 0,
      "n": 1
+    },
+    "arabianMate": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1
+    },
+    "morphysMate": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1
     }
    }
   },
   "allTime": {
-   "n": 144,
+   "n": 157,
    "winRate": {
-    "value": 0.479,
-    "k": 69,
-    "n": 144
+    "value": 0.484,
+    "k": 76,
+    "n": 157
    },
    "avgPuzzleRating": {
-    "value": 1654.0,
-    "n": 144
+    "value": 1645.0,
+    "n": 157
    },
    "themes": {
     "middlegame": {
-     "value": 0.486,
-     "k": 35,
-     "n": 72
+     "value": 0.493,
+     "k": 37,
+     "n": 75
     },
     "short": {
-     "value": 0.561,
-     "k": 37,
-     "n": 66
+     "value": 0.554,
+     "k": 41,
+     "n": 74
     },
     "endgame": {
-     "value": 0.476,
-     "k": 30,
+     "value": 0.493,
+     "k": 35,
+     "n": 71
+    },
+    "long": {
+     "value": 0.438,
+     "k": 28,
+     "n": 64
+    },
+    "advantage": {
+     "value": 0.444,
+     "k": 28,
      "n": 63
     },
     "crushing": {
      "value": 0.508,
-     "k": 31,
-     "n": 61
-    },
-    "long": {
-     "value": 0.433,
-     "k": 26,
-     "n": 60
-    },
-    "advantage": {
-     "value": 0.448,
-     "k": 26,
-     "n": 58
+     "k": 32,
+     "n": 63
     },
     "fork": {
-     "value": 0.385,
-     "k": 10,
-     "n": 26
+     "value": 0.414,
+     "k": 12,
+     "n": 29
     },
     "master": {
-     "value": 0.52,
-     "k": 13,
-     "n": 25
+     "value": 0.538,
+     "k": 14,
+     "n": 26
     },
     "sacrifice": {
-     "value": 0.4,
+     "value": 0.381,
      "k": 8,
-     "n": 20
+     "n": 21
+    },
+    "mateIn2": {
+     "value": 0.529,
+     "k": 9,
+     "n": 17
     },
     "veryLong": {
      "value": 0.375,
@@ -1112,15 +1132,20 @@
      "k": 7,
      "n": 13
     },
-    "mateIn2": {
+    "attraction": {
      "value": 0.5,
      "k": 6,
      "n": 12
     },
-    "attraction": {
-     "value": 0.545,
-     "k": 6,
+    "opening": {
+     "value": 0.364,
+     "k": 4,
      "n": 11
+    },
+    "exposedKing": {
+     "value": 0.7,
+     "k": 7,
+     "n": 10
     },
     "advancedPawn": {
      "value": 0.3,
@@ -1137,24 +1162,24 @@
      "k": 6,
      "n": 9
     },
-    "opening": {
-     "value": 0.444,
-     "k": 4,
-     "n": 9
-    },
-    "exposedKing": {
-     "value": 0.625,
-     "k": 5,
-     "n": 8
+    "skewer": {
+     "value": 0.429,
+     "k": 3,
+     "n": 7
     },
     "intermezzo": {
-     "value": 0.667,
+     "value": 0.571,
      "k": 4,
-     "n": 6
+     "n": 7
     },
     "rookEndgame": {
-     "value": 0.5,
-     "k": 3,
+     "value": 0.571,
+     "k": 4,
+     "n": 7
+    },
+    "queenEndgame": {
+     "value": 0.667,
+     "k": 4,
      "n": 6
     },
     "capturingDefender": {
@@ -1162,19 +1187,9 @@
      "k": 3,
      "n": 6
     },
-    "skewer": {
-     "value": 0.4,
-     "k": 2,
-     "n": 5
-    },
     "quietMove": {
      "value": 0.0,
      "k": 0,
-     "n": 5
-    },
-    "queenEndgame": {
-     "value": 0.6,
-     "k": 3,
      "n": 5
     },
     "promotion": {
@@ -1281,6 +1296,16 @@
      "value": 0.0,
      "k": 0,
      "n": 1
+    },
+    "arabianMate": {
+     "value": 1.0,
+     "k": 1,
+     "n": 1
+    },
+    "morphysMate": {
+     "value": 0.0,
+     "k": 0,
+     "n": 1
     }
    }
   }
@@ -1318,6 +1343,10 @@
    [
     "2026-12-19",
     1136
+   ],
+   [
+    "2026-12-24",
+    1095
    ]
   ],
   "puzzle": [
@@ -1420,6 +1449,10 @@
    [
     "2026-12-23",
     1618
+   ],
+   [
+    "2026-12-24",
+    1606
    ]
   ]
  },
@@ -1451,48 +1484,48 @@
    "games": 11,
    "reviewedGames": 6,
    "criticalMomentsFoundShare": {
-    "value": 0.429,
-    "k": 15,
-    "n": 35
+    "value": 0.432,
+    "k": 16,
+    "n": 37
    },
-   "missedTactical": 11,
+   "missedTactical": 12,
    "missedOther": 9,
    "unconfirmedMarkShare": {
-    "value": 0.357,
-    "k": 10,
-    "n": 28
+    "value": 0.367,
+    "k": 11,
+    "n": 30
    }
   },
   "last12Months": {
-   "games": 11,
+   "games": 12,
    "reviewedGames": 6,
    "criticalMomentsFoundShare": {
-    "value": 0.429,
-    "k": 15,
-    "n": 35
+    "value": 0.432,
+    "k": 16,
+    "n": 37
    },
-   "missedTactical": 11,
+   "missedTactical": 12,
    "missedOther": 9,
    "unconfirmedMarkShare": {
-    "value": 0.357,
-    "k": 10,
-    "n": 28
+    "value": 0.367,
+    "k": 11,
+    "n": 30
    }
   },
   "allTime": {
-   "games": 11,
+   "games": 12,
    "reviewedGames": 6,
    "criticalMomentsFoundShare": {
-    "value": 0.429,
-    "k": 15,
-    "n": 35
+    "value": 0.432,
+    "k": 16,
+    "n": 37
    },
-   "missedTactical": 11,
+   "missedTactical": 12,
    "missedOther": 9,
    "unconfirmedMarkShare": {
-    "value": 0.357,
-    "k": 10,
-    "n": 28
+    "value": 0.367,
+    "k": 11,
+    "n": 30
    }
   }
  },
@@ -1695,11 +1728,15 @@
   },
   {
    "week": "2026-W52",
-   "selfAnalysis.games": 0,
+   "rapid.games": 1,
+   "rapid.blundersPerGame": 1.0,
+   "rapid.timePressureErrorShare": 0.0,
+   "rapid.accuracy": 77.1,
+   "selfAnalysis.games": 1,
    "selfAnalysis.reviewedGames": 0,
-   "selfAnalysis.criticalMomentsFoundShare": null,
-   "puzzles.n": 7,
-   "puzzles.winRate": 0.429
+   "selfAnalysis.criticalMomentsFoundShare": 0.5,
+   "puzzles.n": 20,
+   "puzzles.winRate": 0.5
   }
  ],
  "weekVerdicts": [
