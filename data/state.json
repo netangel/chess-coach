@@ -1,15 +1,15 @@
 {
   "schemaVersion": 1,
   "games": {
-    "lastCreatedAt": 1798147071884,
-    "count": 33
+    "lastCreatedAt": 1798205460612,
+    "count": 34
   },
   "puzzles": {
     "lastDate": 1798134071736,
     "count": 157
   },
-  "ratingsFetchedAt": 1798194817361,
-  "lastSyncAt": 1798194817488,
+  "ratingsFetchedAt": 1798279160753,
+  "lastSyncAt": 1798279160919,
   "token": {
     "expiresAt": null,
     "scopes": [

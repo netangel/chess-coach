@@ -542,11 +542,17 @@
      "san": "Nf6",
      "nag": "??",
      "comment": "Уже точно теряю ферзя, лучше Qd6"
+    },
+    {
+     "ply": 30,
+     "san": "dxe4",
+     "nag": "?",
+     "comment": "лучше Kxc6?"
     }
    ],
-   "conclusion": null,
+   "conclusion": "две ошибки (ненужных хода) подряд 10 и 11 ходы привели к потере ферзя.",
    "engineComments": 0,
-   "reviewed": false,
+   "reviewed": true,
    "engine": {
     "critical": 2,
     "found": 1,
@@ -562,7 +568,82 @@
      }
     ],
     "unconfirmedMarks": [
-     22
+     22,
+     30
+    ]
+   }
+  },
+  {
+   "gameId": "tr3xHXMA",
+   "perf": "rapid",
+   "createdAt": 1798205460612,
+   "week": "2026-W52",
+   "playerColor": "white",
+   "chapterUrl": "https://lichess.org/study/IElg3khy/W1NnJaTW",
+   "marks": [
+    {
+     "ply": 7,
+     "san": "c4",
+     "nag": "?!",
+     "comment": "какой-то бестолковый ход, лучше c3"
+    },
+    {
+     "ply": 11,
+     "san": "Nf7",
+     "nag": "??",
+     "comment": "Потеря коня, лучше: Qh5+"
+    },
+    {
+     "ply": 15,
+     "san": "Nd2",
+     "nag": "?!",
+     "comment": "Лучше Bd2"
+    },
+    {
+     "ply": 25,
+     "san": "h3",
+     "nag": "?!",
+     "comment": "Лучше b4"
+    },
+    {
+     "ply": 31,
+     "san": "b4",
+     "nag": "?",
+     "comment": "Лучше Bg3"
+    },
+    {
+     "ply": 33,
+     "san": "Kc2",
+     "nag": "?",
+     "comment": "Лучше Kb2"
+    },
+    {
+     "ply": 37,
+     "san": "h4",
+     "nag": "??",
+     "comment": "надо было выигрывать коня! Bxf6 !!!"
+    }
+   ],
+   "conclusion": "две глупые ошибки, потерял коня в начале партии 6.Nf7 и не взял чужого коня 19.h4",
+   "engineComments": 0,
+   "reviewed": true,
+   "engine": {
+    "critical": 5,
+    "found": 4,
+    "missed": [
+     {
+      "ply": 47,
+      "san": "Kb1",
+      "class": "blunder",
+      "tags": [
+       "middlegame.defence",
+       "tactics.mateIn1"
+      ],
+      "tactical": true
+     }
+    ],
+    "unconfirmedMarks": [
+     15
     ]
    }
   }

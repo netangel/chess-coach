@@ -2,59 +2,59 @@
  "week": "2026-W52",
  "games": {
   "rapid": {
-   "n": 1,
+   "n": 2,
    "results": {
     "win": 0,
     "draw": 0,
-    "loss": 1
+    "loss": 2
    },
    "score": {
     "value": 0.0,
     "k": 0,
-    "n": 2
+    "n": 4
    },
    "blundersPerGame": {
     "opening": 1.0,
-    "middlegame": 0.0,
+    "middlegame": 1.5,
     "endgame": 0.0,
-    "total": 1.0
+    "total": 2.5
    },
    "mistakesPerGame": {
-    "opening": 1.0,
-    "middlegame": 0.0,
+    "opening": 0.5,
+    "middlegame": 0.5,
     "endgame": 0.0,
     "total": 1.0
    },
    "inaccuraciesPerGame": {
     "opening": 2.0,
-    "middlegame": 0.0,
+    "middlegame": 1.0,
     "endgame": 0.0,
-    "total": 2.0
+    "total": 3.0
    },
    "errorsByPhase": {
-    "opening": 2,
-    "middlegame": 0,
+    "opening": 3,
+    "middlegame": 4,
     "endgame": 0
    },
    "gamesWithBlunderShare": {
     "value": 1.0,
-    "k": 1,
-    "n": 1
+    "k": 2,
+    "n": 2
    },
    "errorsWhileWinning": {
-    "value": null,
-    "k": 0,
-    "n": 0
+    "value": 1.0,
+    "k": 1,
+    "n": 1
    },
    "timePressureErrorShare": {
     "value": 0.0,
     "k": 0,
-    "n": 2
+    "n": 7
    },
    "clockShareAtMove": {
     "20": {
-     "value": 0.672,
-     "n": 1
+     "value": 0.472,
+     "n": 2
     },
     "30": {
      "value": 0.284,
@@ -66,26 +66,26 @@
     }
    },
    "conversionRate": {
-    "value": null,
-    "k": 0,
-    "n": 0
-   },
-   "saveRate": {
     "value": 0.0,
     "k": 0,
     "n": 1
    },
+   "saveRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2
+   },
    "missedWins": {
-    "value": 0,
-    "n": 1
+    "value": 1,
+    "n": 2
    },
    "acpl": {
-    "value": 52.0,
-    "n": 1
+    "value": 104.5,
+    "n": 2
    },
    "accuracy": {
-    "value": 77.1,
-    "n": 1
+    "value": 63.9,
+    "n": 2
    },
    "byOpening": []
   }
@@ -237,36 +237,36 @@
   }
  },
  "selfAnalysis": {
-  "games": 1,
-  "reviewedGames": 0,
+  "games": 2,
+  "reviewedGames": 2,
   "criticalMomentsFoundShare": {
-   "value": 0.5,
-   "k": 1,
-   "n": 2
+   "value": 0.714,
+   "k": 5,
+   "n": 7
   },
-  "missedTactical": 1,
+  "missedTactical": 2,
   "missedOther": 0,
   "unconfirmedMarkShare": {
-   "value": 0.5,
-   "k": 1,
-   "n": 2
+   "value": 0.3,
+   "k": 3,
+   "n": 10
   }
  },
  "done": {
-  "verdict": "Missed",
+  "verdict": "Partial",
   "status": "in_progress",
   "focus": [
    "calculation.candidate-moves"
   ],
   "criteria": {
    "games": {
-    "value": 1,
+    "value": 2,
     "target": 2,
-    "met": false,
+    "met": true,
     "planned": 3
    },
    "trainingDays": {
-    "value": 2,
+    "value": 3,
     "target": 5,
     "met": false,
     "selfReported": 0
@@ -284,13 +284,11 @@
     "met": false
    },
    "gameReviews": {
-    "value": 0,
+    "value": 2,
     "target": 2,
-    "met": false,
-    "games": 1,
-    "unreviewed": [
-     "OUtMUDHI"
-    ]
+    "met": true,
+    "games": 2,
+    "unreviewed": []
    }
   },
   "energy": null,
