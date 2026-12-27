@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-26",
+ "asOf": "2026-12-27",
  "latestDataAt": 1798205460612,
  "mainPerf": "rapid",
  "games": {
@@ -538,41 +538,41 @@
  },
  "puzzles": {
   "last4Weeks": {
-   "n": 116,
+   "n": 108,
    "winRate": {
-    "value": 0.466,
-    "k": 54,
-    "n": 116
+    "value": 0.472,
+    "k": 51,
+    "n": 108
    },
    "avgPuzzleRating": {
-    "value": 1632.0,
-    "n": 116
+    "value": 1624.0,
+    "n": 108
    },
    "themes": {
-    "middlegame": {
-     "value": 0.455,
-     "k": 25,
-     "n": 55
-    },
     "long": {
-     "value": 0.426,
+     "value": 0.451,
      "k": 23,
-     "n": 54
+     "n": 51
     },
-    "advantage": {
-     "value": 0.404,
-     "k": 21,
-     "n": 52
+    "middlegame": {
+     "value": 0.46,
+     "k": 23,
+     "n": 50
     },
     "endgame": {
-     "value": 0.5,
-     "k": 26,
-     "n": 52
+     "value": 0.51,
+     "k": 25,
+     "n": 49
     },
     "short": {
-     "value": 0.54,
-     "k": 27,
-     "n": 50
+     "value": 0.522,
+     "k": 24,
+     "n": 46
+    },
+    "advantage": {
+     "value": 0.409,
+     "k": 18,
+     "n": 44
     },
     "crushing": {
      "value": 0.512,
@@ -580,14 +580,14 @@
      "n": 41
     },
     "fork": {
-     "value": 0.391,
-     "k": 9,
-     "n": 23
+     "value": 0.4,
+     "k": 8,
+     "n": 20
     },
     "master": {
-     "value": 0.6,
-     "k": 12,
-     "n": 20
+     "value": 0.611,
+     "k": 11,
+     "n": 18
     },
     "sacrifice": {
      "value": 0.333,
@@ -599,26 +599,6 @@
      "k": 7,
      "n": 12
     },
-    "advancedPawn": {
-     "value": 0.333,
-     "k": 3,
-     "n": 9
-    },
-    "deflection": {
-     "value": 0.444,
-     "k": 4,
-     "n": 9
-    },
-    "veryLong": {
-     "value": 0.333,
-     "k": 3,
-     "n": 9
-    },
-    "pin": {
-     "value": 0.444,
-     "k": 4,
-     "n": 9
-    },
     "opening": {
      "value": 0.333,
      "k": 3,
@@ -629,42 +609,62 @@
      "k": 5,
      "n": 9
     },
+    "pin": {
+     "value": 0.5,
+     "k": 4,
+     "n": 8
+    },
+    "deflection": {
+     "value": 0.375,
+     "k": 3,
+     "n": 8
+    },
+    "veryLong": {
+     "value": 0.375,
+     "k": 3,
+     "n": 8
+    },
     "discoveredAttack": {
      "value": 0.25,
      "k": 2,
      "n": 8
     },
-    "exposedKing": {
-     "value": 0.714,
-     "k": 5,
-     "n": 7
+    "advancedPawn": {
+     "value": 0.375,
+     "k": 3,
+     "n": 8
     },
     "mateIn3": {
      "value": 0.571,
      "k": 4,
      "n": 7
     },
-    "capturingDefender": {
-     "value": 0.5,
-     "k": 3,
-     "n": 6
-    },
     "rookEndgame": {
      "value": 0.5,
      "k": 3,
      "n": 6
     },
-    "intermezzo": {
-     "value": 0.4,
-     "k": 2,
-     "n": 5
+    "exposedKing": {
+     "value": 0.833,
+     "k": 5,
+     "n": 6
     },
     "skewer": {
      "value": 0.4,
      "k": 2,
      "n": 5
     },
+    "capturingDefender": {
+     "value": 0.6,
+     "k": 3,
+     "n": 5
+    },
     "kingsideAttack": {
+     "value": 0.5,
+     "k": 2,
+     "n": 4
+    },
+    "intermezzo": {
      "value": 0.5,
      "k": 2,
      "n": 4
@@ -678,11 +678,6 @@
      "value": 0.0,
      "k": 0,
      "n": 4
-    },
-    "clearance": {
-     "value": 0.667,
-     "k": 2,
-     "n": 3
     },
     "quietMove": {
      "value": 0.0,
@@ -705,6 +700,11 @@
      "n": 2
     },
     "backRankMate": {
+     "value": 0.5,
+     "k": 1,
+     "n": 2
+    },
+    "clearance": {
      "value": 0.5,
      "k": 1,
      "n": 2
@@ -733,11 +733,6 @@
      "value": 0.5,
      "k": 1,
      "n": 2
-    },
-    "interference": {
-     "value": 1.0,
-     "k": 1,
-     "n": 1
     },
     "zugzwang": {
      "value": 0.0,
@@ -1774,8 +1769,11 @@
   {
    "week": "2026-W52",
    "verdict": "Partial",
-   "status": "in_progress",
-   "streak": null
+   "status": "complete",
+   "streak": {
+    "verdict": "Partial",
+    "weeks": 2
+   }
   }
  ]
 }
