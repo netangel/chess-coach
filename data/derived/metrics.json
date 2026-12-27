@@ -1468,14 +1468,14 @@
  },
  "reviews": {
   "successRate": {
-   "value": 0.762,
-   "k": 16,
-   "n": 21
+   "value": 0.69,
+   "k": 29,
+   "n": 42
   },
   "retrySuccessRate": {
-   "value": 0.667,
-   "k": 2,
-   "n": 3
+   "value": 0.75,
+   "k": 3,
+   "n": 4
   }
  },
  "selfAnalysis": {

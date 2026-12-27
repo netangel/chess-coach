@@ -1,6 +1,6 @@
 {
  "asOf": "2026-12-27",
- "week": "2026-W52",
+ "week": "2026-W53",
  "focus": [
   "calculation.candidate-moves"
  ],
@@ -43,9 +43,9 @@
     "attempts": 15
    },
    "baseline": {
-    "value": 0.667,
-    "n": 3,
-    "items": 3
+    "value": 0.75,
+    "n": 4,
+    "items": 4
    },
    "current": {
     "value": null,
