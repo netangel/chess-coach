@@ -1,6 +1,6 @@
 {
- "week": "2026-W51",
- "asOf": "2026-12-20",
+ "week": "2026-W52",
+ "asOf": "2026-12-27",
  "basis": {
   "games": "non-correspondence games of the last 365 days",
   "perfs": [
@@ -9,94 +9,103 @@
   "puzzles": "last 365 days"
  },
  "sampleSize": {
-  "games": 11,
-  "criticalPositions": 43,
-  "puzzles": 110
+  "games": 13,
+  "criticalPositions": 50,
+  "puzzles": 130
  },
  "weaknesses": [
   {
    "skill": "opening.early-deviations",
-   "score": 0.955,
+   "score": 0.923,
    "confidence": "medium",
    "evidence": [
-    "1.9 mistakes+blunders per game in the opening phase (n=11)"
+    "1.8 mistakes+blunders per game in the opening phase (n=13)"
    ],
    "url": null
   },
   {
    "skill": "calculation.candidate-moves",
-   "score": 0.727,
+   "score": 0.692,
    "confidence": "medium",
    "evidence": [
-    "8 missed wins (opponent's error not punished) in 11 games"
+    "9 missed wins (opponent's error not punished) in 13 games"
    ],
    "url": null
   },
   {
-   "skill": "tactics.fork",
-   "score": 0.598,
-   "confidence": "low",
-   "evidence": [
-    "puzzle win rate 38% on 'fork' vs 47% overall (n=21)",
-    "5 critical positions tagged tactics.fork in 4 of 11 games"
-   ],
-   "url": "https://lichess.org/training/fork"
-  },
-  {
    "skill": "middlegame.conversion",
-   "score": 0.531,
+   "score": 0.664,
    "confidence": "medium",
    "evidence": [
-    "converted 4 of 6 games with a winning position (≥75%)",
-    "2 critical positions tagged middlegame.conversion in 2 of 11 games",
-    "puzzle win rate 44% on 'advantage' vs 47% overall (n=48)"
+    "converted 4 of 7 games with a winning position (≥75%)",
+    "puzzle win rate 42% on 'advantage' vs 48% overall (n=55)",
+    "3 critical positions tagged middlegame.conversion in 3 of 13 games"
    ],
    "url": "https://lichess.org/training/advantage"
   },
   {
    "skill": "tactics.discoveredAttack",
-   "score": 0.436,
+   "score": 0.576,
    "confidence": "low",
    "evidence": [
-    "puzzle win rate 36% on 'discoveredAttack' vs 47% overall (n=11)"
+    "puzzle win rate 33% on 'discoveredAttack' vs 48% overall (n=12)"
    ],
    "url": "https://lichess.org/training/discoveredAttack"
   },
   {
-   "skill": "tactics.hangingPiece",
-   "score": 0.364,
-   "confidence": "medium",
+   "skill": "tactics.fork",
+   "score": 0.521,
+   "confidence": "low",
    "evidence": [
-    "6 critical positions tagged tactics.hangingPiece in 4 of 11 games"
+    "puzzle win rate 40% on 'fork' vs 48% overall (n=25)",
+    "5 critical positions tagged tactics.fork in 4 of 13 games"
    ],
-   "url": "https://lichess.org/training/hangingPiece"
-  },
-  {
-   "skill": "tactics.other",
-   "score": 0.364,
-   "confidence": "medium",
-   "evidence": [
-    "19 critical positions tagged tactics.other in 8 of 11 games"
-   ],
-   "url": null
+   "url": "https://lichess.org/training/fork"
   },
   {
    "skill": "tactics.sacrifice",
-   "score": 0.336,
+   "score": 0.508,
    "confidence": "low",
    "evidence": [
-    "puzzle win rate 39% on 'sacrifice' vs 47% overall (n=18)"
+    "puzzle win rate 35% on 'sacrifice' vs 48% overall (n=20)"
    ],
    "url": "https://lichess.org/training/sacrifice"
   },
   {
    "skill": "middlegame.defence",
-   "score": 0.273,
+   "score": 0.385,
    "confidence": "medium",
    "evidence": [
-    "7 critical positions tagged middlegame.defence in 3 of 11 games"
+    "10 critical positions tagged middlegame.defence in 5 of 13 games"
    ],
    "url": "https://lichess.org/training/equality"
+  },
+  {
+   "skill": "tactics.hangingPiece",
+   "score": 0.385,
+   "confidence": "medium",
+   "evidence": [
+    "7 critical positions tagged tactics.hangingPiece in 5 of 13 games"
+   ],
+   "url": "https://lichess.org/training/hangingPiece"
+  },
+  {
+   "skill": "tactics.other",
+   "score": 0.385,
+   "confidence": "medium",
+   "evidence": [
+    "22 critical positions tagged tactics.other in 10 of 13 games"
+   ],
+   "url": null
+  },
+  {
+   "skill": "tactics.mateIn1",
+   "score": 0.154,
+   "confidence": "medium",
+   "evidence": [
+    "2 critical positions tagged tactics.mateIn1 in 2 of 13 games"
+   ],
+   "url": "https://lichess.org/training/mateIn1"
   }
  ]
 }
