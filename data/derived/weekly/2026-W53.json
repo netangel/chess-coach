@@ -1,18 +1,208 @@
 {
  "week": "2026-W53",
- "games": {},
+ "games": {
+  "rapid": {
+   "n": 1,
+   "results": {
+    "win": 0,
+    "draw": 0,
+    "loss": 1
+   },
+   "score": {
+    "value": 0.0,
+    "k": 0,
+    "n": 2
+   },
+   "blundersPerGame": {
+    "opening": 0.0,
+    "middlegame": 3.0,
+    "endgame": 0.0,
+    "total": 3.0
+   },
+   "mistakesPerGame": {
+    "opening": 1.0,
+    "middlegame": 1.0,
+    "endgame": 0.0,
+    "total": 2.0
+   },
+   "inaccuraciesPerGame": {
+    "opening": 0.0,
+    "middlegame": 1.0,
+    "endgame": 0.0,
+    "total": 1.0
+   },
+   "errorsByPhase": {
+    "opening": 1,
+    "middlegame": 4,
+    "endgame": 0
+   },
+   "gamesWithBlunderShare": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "errorsWhileWinning": {
+    "value": null,
+    "k": 0,
+    "n": 0
+   },
+   "timePressureErrorShare": {
+    "value": 0.0,
+    "k": 0,
+    "n": 5
+   },
+   "clockShareAtMove": {
+    "20": {
+     "value": 0.579,
+     "n": 1
+    },
+    "30": {
+     "value": null,
+     "n": 0
+    },
+    "40": {
+     "value": null,
+     "n": 0
+    }
+   },
+   "conversionRate": {
+    "value": null,
+    "k": 0,
+    "n": 0
+   },
+   "saveRate": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   },
+   "missedWins": {
+    "value": 0,
+    "n": 1
+   },
+   "acpl": {
+    "value": 73.0,
+    "n": 1
+   },
+   "accuracy": {
+    "value": 71.3,
+    "n": 1
+   },
+   "byOpening": []
+  }
+ },
  "puzzles": {
-  "n": 0,
+  "n": 8,
   "winRate": {
-   "value": null,
-   "k": 0,
-   "n": 0
+   "value": 0.75,
+   "k": 6,
+   "n": 8
   },
   "avgPuzzleRating": {
-   "value": null,
-   "n": 0
+   "value": 1607.0,
+   "n": 8
   },
-  "themes": {}
+  "themes": {
+   "middlegame": {
+    "value": 0.75,
+    "k": 3,
+    "n": 4
+   },
+   "advantage": {
+    "value": 0.5,
+    "k": 2,
+    "n": 4
+   },
+   "long": {
+    "value": 0.333,
+    "k": 1,
+    "n": 3
+   },
+   "endgame": {
+    "value": 0.667,
+    "k": 2,
+    "n": 3
+   },
+   "fork": {
+    "value": 0.5,
+    "k": 1,
+    "n": 2
+   },
+   "short": {
+    "value": 1.0,
+    "k": 2,
+    "n": 2
+   },
+   "mateIn2": {
+    "value": 1.0,
+    "k": 2,
+    "n": 2
+   },
+   "veryLong": {
+    "value": 1.0,
+    "k": 2,
+    "n": 2
+   },
+   "sacrifice": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   },
+   "opening": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "skewer": {
+    "value": 0.0,
+    "k": 0,
+    "n": 1
+   },
+   "oneMove": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "mateIn1": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "discoveredAttack": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "advancedPawn": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "crushing": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "promotion": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "rookEndgame": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "attraction": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   },
+   "backRankMate": {
+    "value": 1.0,
+    "k": 1,
+    "n": 1
+   }
+  }
  },
  "reviews": {
   "successRate": {
@@ -27,7 +217,7 @@
   }
  },
  "selfAnalysis": {
-  "games": 0,
+  "games": 1,
   "reviewedGames": 0,
   "criticalMomentsFoundShare": {
    "value": null,
@@ -50,19 +240,19 @@
   ],
   "criteria": {
    "games": {
-    "value": 0,
+    "value": 1,
     "target": 2,
     "met": false,
     "planned": 3
    },
    "trainingDays": {
-    "value": 0,
+    "value": 1,
     "target": 5,
     "met": false,
     "selfReported": 0
    },
    "focusPuzzles": {
-    "value": 0,
+    "value": 8,
     "target": 20,
     "met": false,
     "themes": "all"
@@ -77,8 +267,10 @@
     "value": 0,
     "target": 2,
     "met": false,
-    "games": 0,
-    "unreviewed": []
+    "games": 1,
+    "unreviewed": [
+     "I9JiNR4P"
+    ]
    }
   },
   "energy": null,

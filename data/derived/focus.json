@@ -1,5 +1,5 @@
 {
- "asOf": "2026-12-28",
+ "asOf": "2026-12-29",
  "week": "2026-W53",
  "focus": [
   "calculation.candidate-moves"
@@ -21,16 +21,16 @@
     "items": 6
    },
    "current": {
-    "value": 3.6,
-    "n": 5,
-    "items": 5
+    "value": 3.5,
+    "n": 6,
+    "items": 6
    },
    "target": {
     "op": "mul",
     "value": 0.7,
     "resolved": 2.331
    },
-   "status": "insufficient"
+   "status": "no-change"
   },
   {
    "skill": "calculation.candidate-moves",
